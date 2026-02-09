@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_helpdesk_root" name="Soporte al cliente" sequence="20" web_icon="support_tickets,static/description/icon.png"/>
+
+    <menuitem id="menu_helpdesk_dashboard" name="Información general" parent="menu_helpdesk_root" action="action_helpdesk_dashboard" sequence="1"/>
+
+    <menuitem id="menu_helpdesk_ticket_parent" name="Tickets" parent="menu_helpdesk_root" sequence="10"/>
+
+    <menuitem id="menu_helpdesk_ticket_all" name="Todos los tickets" parent="menu_helpdesk_ticket_parent" action="action_helpdesk_ticket" sequence="1"/>
+
+    <!-- Reporting Menu -->
+    <record id="action_helpdesk_analysis" model="ir.actions.act_window">
+        <field name="name">Ticket Analysis</field>
+        <field name="res_model">support.ticket</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No data to analyze yet
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_helpdesk_reporting" name="Reportes" parent="menu_helpdesk_root" sequence="50"/>
+    <menuitem id="menu_helpdesk_analysis" name="Análisis de Tickets" parent="menu_helpdesk_reporting" action="action_helpdesk_analysis" sequence="1"/>
+
+    <!-- Menú de Configuración -->
+    <menuitem id="menu_helpdesk_config" name="Configuración" parent="menu_helpdesk_root" sequence="100"/>
+
+    <menuitem id="menu_helpdesk_teams" name="Equipos" parent="menu_helpdesk_config" action="action_helpdesk_team" sequence="1"/>
+    <menuitem id="menu_helpdesk_stages" name="Etapas" parent="menu_helpdesk_config" action="action_helpdesk_stage" sequence="2"/>
+</odoo>

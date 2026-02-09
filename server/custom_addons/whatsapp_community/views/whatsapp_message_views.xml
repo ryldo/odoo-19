@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Enhanced Form View with Better Status Visualization -->
+    <record id="whatsapp_message_view_form" model="ir.ui.view">
+        <field name="name">whatsapp.message.view.form</field>
+        <field name="model">whatsapp.message</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false">
+                <header>
+                    <button name="action_send_whatsapp" string="Retry Send" type="object" invisible="state != 'error'" class="btn-primary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="outgoing,sent,delivered,read"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_document" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="not res_model or res_id == 0">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">View Origin</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Message Header with Icon -->
+                    <div class="oe_title">
+                        <h1>
+                            <i class="fa fa-whatsapp text-success me-2"/>
+                            <field name="mobile_number" widget="phone" class="o_text_overflow" placeholder="+51 999 999 999"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Message Details">
+                            <field name="wa_account_id" options="{'no_create': True}"/>
+                            <field name="wa_template_id" invisible="not wa_template_id" readonly="1"/>
+                            <field name="create_date" string="Sent/Received On" readonly="1"/>
+                        </group>
+                        <group string="Status Information">
+                            <field name="msg_uid" groups="base.group_no_one" string="Meta Message ID"/>
+                            <field name="failure_reason" invisible="state != 'error'" widget="text" class="text-danger fw-bold"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page name="body" string="Message Content">
+                            <field name="body" widget="html" readonly="1" options="{'style-inline': true}" placeholder="No message content available"/>
+                        </page>
+                        <page name="technical" string="Technical Info" groups="base.group_no_one">
+                            <group>
+                                <group>
+                                    <field name="res_model"/>
+                                    <field name="res_id"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Enhanced Tree View with Better Decorations -->
+    <record id="whatsapp_message_view_tree" model="ir.ui.view">
+        <field name="name">whatsapp.message.view.tree</field>
+        <field name="model">whatsapp.message</field>
+        <field name="arch" type="xml">
+            <list create="false">
+                <field name="create_date"/>
+                <field name="wa_account_id"/>
+                <field name="mobile_number"/>
+                <field name="body"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- New Kanban View for Visual Message Tracking -->
+    <record id="whatsapp_message_view_kanban" model="ir.ui.view">
+        <field name="name">whatsapp.message.view.kanban</field>
+        <field name="model">whatsapp.message</field>
+        <field name="arch" type="xml">
+            <kanban create="false" sample="1" class="o_kanban_mobile">
+                <field name="mobile_number"/>
+                <field name="body"/>
+                <field name="state"/>
+                <field name="create_date"/>
+                <field name="wa_account_id"/>
+                <field name="failure_reason"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="o_kanban_record_top">
+                                <div class="o_kanban_record_headings">
+                                    <strong class="o_kanban_record_title">
+                                        <i class="fa fa-whatsapp text-success me-1"/>
+                                        <field name="mobile_number"/>
+                                    </strong>
+                                    <small class="o_kanban_record_subtitle text-muted">
+                                        <field name="create_date" widget="datetime"/>
+                                    </small>
+                                </div>
+                                <div class="o_kanban_record_top_right">
+                                    <field name="state" widget="label_selection" options="{'classes': {'sent': 'success', 'delivered': 'success', 'read': 'info', 'error': 'danger', 'outgoing': 'warning'}}"/>
+                                </div>
+                            </div>
+                            <div class="o_kanban_record_body">
+                                <field name="body" widget="text" class="text-muted"/>
+                            </div>
+                            <div class="o_kanban_record_bottom" t-if="record.failure_reason.raw_value">
+                                <div class="text-danger small">
+                                    <i class="fa fa-exclamation-triangle me-1"/>
+                                    <field name="failure_reason"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Enhanced Search View with More Filters -->
+    <record id="whatsapp_message_view_search" model="ir.ui.view">
+        <field name="name">whatsapp.message.view.search</field>
+        <field name="model">whatsapp.message</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="mobile_number"/>
+                <field name="body"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action with Kanban View -->
+    <record id="action_whatsapp_message" model="ir.actions.act_window">
+        <field name="name">WhatsApp Messages</field>
+        <field name="res_model">whatsapp.message</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No WhatsApp messages yet
+            </p>
+            <p>
+                Start sending WhatsApp messages from any record with a phone number using the WhatsApp button in the chatter.
+            </p>
+        </field>
+    </record>
+</odoo>
+<!-- Force Update -->

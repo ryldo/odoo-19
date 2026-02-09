@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- VISTA FORMULARIO ADMINISTRADOR -->
+    <record id="view_fuel_log_form_admin" model="ir.ui.view">
+        <field name="name">fuel.log.form.admin</field>
+        <field name="model">fuel.log</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm_fuel_delivery" string="⛽ AGREGAR COMBUSTIBLE" type="object" class="btn-primary" invisible="state == 'done'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Folio de Despacho"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Asignación de Unidad">
+                            <field name="date" readonly="state == 'done'"/>
+                            <field name="vehicle_id" options="{'no_create': True}" readonly="state == 'done'"/>
+                            <field name="employee_id" options="{'no_create': True}" readonly="state == 'done'"/>
+                            <field name="start_reading" readonly="1" string="Último Horómetro"/>
+                        </group>
+                        <group string="Despacho de Combustible">
+                            <field name="start_fuel_level" string="Combustible en Tanque (Saldo)"/>
+                            <field name="fuel_added" string="Combustible que se le ENTREGA (+)" decoration-bf="1" class="text-primary" readonly="state == 'done'"/>
+                            <hr colspan="2"/>
+                            <field name="total_fuel" string="TOTAL COMBUSTIBLE PARA TRABAJAR" decoration-success="1" class="text-success" style="font-size: 1.3em; font-weight: bold;"/>
+                        </group>
+                    </group>
+                    <group string="Notas y Observaciones">
+                        <field name="notes" nolabel="1" placeholder="Ingrese aquí comentarios relevantes..."/>
+                    </group>
+                    <group string="Cierre de Jornada (Manual Admin)" invisible="state == 'done'">
+                        <p class="text-muted" colspan="2">
+                            * Use esta sección solo si el operador no puede realizar el cierre (ej. falta de señal).
+                        </p>
+                        <field name="end_reading" string="Horómetro/KM de Cierre" required="0"/>
+                        <div class="oe_edit_only" colspan="2">
+                            <button name="action_close_log" string="🏁 TERMINAR Y VALIDAR JORNADA" type="object" class="btn-primary btn-lg w-100 mt-2" invisible="state == 'done'" confirm="¿Está seguro de que desea realizar el cierre definitivo de esta jornada?"/>
+                        </div>
+                    </group>
+
+                    <!-- Sección de Cierre: Solo visible cuando ya se cerró la jornada -->
+                    <notebook invisible="state == 'draft'">
+                        <page string="Resumen de Jornada Finalizada">
+                            <group>
+                                <group string="Lecturas">
+                                    <field name="end_reading" readonly="1" string="Horómetro de Retorno"/>
+                                    <field name="usage_amount" readonly="1" string="Total Horas/KM Trabajadas"/>
+                                </group>
+                                <group string="Consumos">
+                                    <field name="theoretical_consumption" readonly="1" string="Consumo Aplicado (Gal)"/>
+                                    <field name="remaining_fuel" readonly="1" string="Saldo que Queda en Tanque" decoration-bf="1" class="text-primary"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- VISTA FORMULARIO OPERADOR -->
+    <record id="view_fuel_log_form_operator" model="ir.ui.view">
+        <field name="name">fuel.log.form.operator</field>
+        <field name="model">fuel.log</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="true">
+                <header>
+                    <button name="action_close_log" string="✅ TERMINAR MI TURNO" type="object" class="btn-success btn-lg" invisible="state == 'done'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" role="alert" invisible="state == 'done'">
+                        Hola <strong><field name="employee_id" readonly="1" options="{'no_open': True}"/></strong>, ingrese su lectura final.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="vehicle_id" readonly="1"/>
+                            <field name="start_reading" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="date" readonly="1"/>
+                            <field name="start_fuel_level" string="Combustible Inicial en Tanque" readonly="1"/>
+                            <field name="fuel_added" string="Combustible Entregado Hoy (+)" readonly="1"/>
+                        </group>
+                    </group>
+                    <div style="background: #f0f7ff; padding: 15px; border: 1px solid #b8daff; border-radius: 5px;">
+                        <group>
+                            <field name="end_reading" 
+                                   string="INGRESE AQUÍ SU CORTE / KM FINAL" 
+                                   required="1" 
+                                   readonly="state == 'done'"
+                                   style="font-size: 20px; color: #004085; font-weight: bold;"/>
+                        </group>
+                    </div>
+                    <group string="OBSERVACIONES O INCIDENTES" class="mt-3">
+                        <field name="notes" nolabel="1" 
+                               readonly="state == 'done'"
+                               placeholder="Si no hubo nada, deje el mensaje 'Ninguno'. Si pasó algo, bórrelo y escriba aquí..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_fuel_log_tree" model="ir.ui.view">
+        <field name="name">fuel.log.tree</field>
+        <field name="model">fuel.log</field>
+        <field name="arch" type="xml">
+            <list decoration-info="state == 'draft'" decoration-muted="state == 'done'">
+                <field name="date" string="Fecha"/>
+                <field name="employee_id" string="Operador"/>
+                <field name="vehicle_id" string="Vehículo"/>
+                <field name="start_fuel_level" string="Saldo Anterior (Gal)"/>
+                <field name="fuel_added" string="Abastecimiento Today (+)" sum="Total Abastecido"/>
+                <field name="usage_amount" string="Horas/KM" sum="Total Horas/KM"/>
+                <field name="theoretical_consumption" string="Consumo (Gal)" sum="Total Galones"/>
+                <field name="remaining_fuel" string="Saldo Final" widget="badge" decoration-warning="remaining_fuel &lt; 10"/>
+                <field name="notes" string="Observaciones" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'done'" string="Estado"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fuel_log_search" model="ir.ui.view">
+        <field name="name">fuel.log.search</field>
+        <field name="model">fuel.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="vehicle_id"/>
+                <field name="employee_id"/>
+                <separator/>
+                <filter string="Jornadas de Horas" name="filter_hours" domain="[('measurement_type', '=', 'hours')]"/>
+                <filter string="Jornadas de Kilómetros" name="filter_km" domain="[('measurement_type', '=', 'km')]"/>
+                <separator/>
+                <filter string="En Curso" name="filter_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Finalizadas" name="filter_done" domain="[('state', '=', 'done')]"/>
+                <group>
+                    <filter string="Tipo de Medición (Horas/KM)" name="group_measurement" context="{'group_by': 'measurement_type'}"/>
+                    <filter string="Vehículo" name="group_vehicle" context="{'group_by': 'vehicle_id'}"/>
+                    <filter string="Operador" name="group_operator" context="{'group_by': 'employee_id'}"/>
+                    <filter string="Fecha" name="group_date" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- VISTA PIVOT (ESTADÍSTICA PARA CEO) -->
+    <record id="view_fuel_log_pivot" model="ir.ui.view">
+        <field name="name">fuel.log.pivot</field>
+        <field name="model">fuel.log</field>
+        <field name="arch" type="xml">
+            <pivot string="Análisis de Combustible" sample="1">
+                <field name="date" interval="month" type="row"/>
+                <field name="vehicle_id" type="row"/>
+                <field name="fuel_added" type="measure"/>
+                <field name="theoretical_consumption" type="measure"/>
+                <field name="usage_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- VISTA GRÁFICA (TENDENCIAS) -->
+    <record id="view_fuel_log_graph" model="ir.ui.view">
+        <field name="name">fuel.log.graph</field>
+        <field name="model">fuel.log</field>
+        <field name="arch" type="xml">
+            <graph string="Tendencia de Consumo" type="bar" sample="1">
+                <field name="vehicle_id"/>
+                <field name="fuel_added" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- ACCIONES -->
+    <record id="action_fuel_log_operator" model="ir.actions.act_window">
+        <field name="name">Mi Turno de Hoy</field>
+        <field name="res_model">fuel.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('employee_id.user_id', '=', uid), ('state', '=', 'draft')]</field>
+        <field name="view_ids" eval="[(5, 0, 0), 
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_fuel_log_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_fuel_log_form_operator')})]"/>
+    </record>
+
+    <!-- ACCIONES ACTUALIZADAS CON REPORTES -->
+    <record id="action_fuel_log_admin" model="ir.actions.act_window">
+        <field name="name">Control de Abastecimiento</field>
+        <field name="res_model">fuel.log</field>
+        <field name="view_mode">list,pivot,graph,form</field>
+        <field name="search_view_id" ref="view_fuel_log_search"/>
+        <field name="context">{'search_default_group_measurement': 1}</field>
+        <field name="view_ids" eval="[(5, 0, 0), 
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_fuel_log_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_fuel_log_form_admin')})]"/>
+    </record>
+
+    <!-- MENÚS -->
+    <menuitem id="menu_combustible1_root" 
+              name="Logística Combustible" 
+              web_icon="fleet,static/description/icon.png" 
+              groups="group_combustible_base" 
+              sequence="10"/>
+    <!-- Este menú SOLO lo ve el Operador -->
+    <menuitem id="menu_fuel_log_operator" 
+              name="MI TURNO (Operador)" 
+              parent="menu_combustible1_root" 
+              action="action_fuel_log_operator" 
+              groups="group_combustible_operador"
+              sequence="1"/>
+    
+    <!-- Menú de Vehículos: Ahora es un menú principal directo -->
+    <menuitem id="menu_combustible_vehicle" 
+              name="Vehículos" 
+              parent="menu_combustible1_root" 
+              action="action_combustible_vehicle" 
+              groups="group_combustible_manager"
+              sequence="10"/>
+    
+    <!-- Menú de Abastecimiento: Renombrado desde Bitácora Completa -->
+    <menuitem id="menu_fuel_log_admin_sub" 
+              name="Abastecimiento" 
+              parent="menu_combustible1_root" 
+              action="action_fuel_log_admin" 
+              groups="group_combustible_manager"
+              sequence="20"/>
+</odoo>

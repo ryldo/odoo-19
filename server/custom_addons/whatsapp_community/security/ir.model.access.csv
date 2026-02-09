@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_wa_account_admin,wa.account.admin,model_whatsapp_account,whatsapp_community.group_whatsapp_community_admin,1,1,1,1
+access_wa_template_admin,wa.template.admin,model_whatsapp_template,whatsapp_community.group_whatsapp_community_admin,1,1,1,1
+access_wa_message_admin,wa.message.admin,model_whatsapp_message,whatsapp_community.group_whatsapp_community_admin,1,1,1,1
+access_wa_variable_admin,wa.variable.admin,model_whatsapp_template_variable,whatsapp_community.group_whatsapp_community_admin,1,1,1,1
+access_wa_account_user,wa.account.user,model_whatsapp_account,whatsapp_community.group_whatsapp_community_user,1,0,0,0
+access_wa_template_user,wa.template.user,model_whatsapp_template,whatsapp_community.group_whatsapp_community_user,1,0,0,0
+access_wa_message_user,wa.message.user,model_whatsapp_message,whatsapp_community.group_whatsapp_community_user,1,1,1,0
+access_wa_composer_user,wa.composer.user,model_whatsapp_composer,whatsapp_community.group_whatsapp_community_user,1,1,1,1
+access_wa_variable_user,wa.variable.user,model_whatsapp_template_variable,whatsapp_community.group_whatsapp_community_user,1,0,0,0

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_invoice_document_pe" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@id='qrcode']" position="replace">
+            <div id="qrcode" class="border-top mt-4 pt-4" invisible="not res_company.country_id.code == 'PE' or not o.l10n_pe_edi_qr_code">
+                <div class="row">
+                    <div class="col-3">
+                        <img t_if="o.l10n_pe_edi_qr_code" 
+                             t_att-src="'/report/barcode/?barcode_type=QR&amp;value=%s&amp;width=200&amp;height=200' % quote_plus(o.l10n_pe_edi_qr_code)" 
+                             style="width:150px;height:150px;"/>
+                    </div>
+                    <div class="col-9">
+                        <div style="font-size: 10px;">
+                            <strong>Resumen Hash:</strong> <span t_field="o.l10n_pe_edi_hash"/><br/>
+                            <p>Representación impresa de la <span t_field="o.l10n_latam_document_type_id.name"/> Electrónica.<br/>
+                            Consulte su documento en: <span t_field="res_company.l10n_pe_edi_ose_url"/></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

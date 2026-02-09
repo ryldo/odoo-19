@@ -1,0 +1,7 @@
+
+Consideraciones
+- Compras Internacionales
+    En el 8.1 debe registrar el pago del IGV a SUNAT
+    - TIpo de documento: 46
+    - Serie: Es el numero del formulario
+    - Numero: es el numero de Operacion

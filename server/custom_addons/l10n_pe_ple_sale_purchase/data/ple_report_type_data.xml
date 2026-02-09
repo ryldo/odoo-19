@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+  <!-- PLE sale  -->
+  <record id="l10n_pe_ple_report_code_140100" model="ple.report.code">
+    <field name="name">14.1</field>
+    <field name="code">140100</field>
+    <field name="color">7</field>
+    <field name="description">REGISTRO DE VENTAS E INGRESOS</field>
+    <field name="sequence">141</field>
+  </record>
+  <record id="l10n_pe_ple_report_code_140200" model="ple.report.code">
+    <field name="name">14.2</field>
+    <field name="code">140200</field>
+    <field name="color">7</field>
+    <field name="description">REGISTRO DE VENTAS E INGRESOS SIMPLIFICADO</field>
+    <field name="sequence">142</field>
+  </record>
+
+  <!-- SIRE sale  -->
+  <record id="l10n_pe_ple_report_code_140400" model="ple.report.code">
+    <field name="name">14.4</field>
+    <field name="code">140400</field>
+    <field name="color">7</field>
+    <field name="description">REGISTRO DE VENTAS E INGRESOS</field>
+    <field name="sequence">144</field>
+  </record>
+
+  <!-- SIRE purchase  -->
+  <record id="l10n_pe_ple_report_code_080400" model="ple.report.code">
+    <field name="name">8.4</field>
+    <field name="code">080400</field>
+    <field name="color">7</field>
+    <field name="description">REGISTRO DE COMPRAS</field>
+    <field name="sequence">84</field>
+  </record>
+
+  <!-- PLE purchase  -->
+  <record id="l10n_pe_ple_report_code_080100" model="ple.report.code">
+    <field name="name">8.1</field>
+    <field name="code">080100</field>
+    <field name="color">7</field>
+    <field name="description">REGISTRO DE COMPRAS</field>
+    <field name="sequence">81</field>
+  </record>
+  <record id="l10n_pe_ple_report_code_080200" model="ple.report.code">
+    <field name="name">8.2</field>
+    <field name="code">080200</field>
+    <field name="color">7</field>
+    <field
+            name="description"
+        >REGISTRO DE COMPRAS - INFORMACIÓN DE OPERACIONES CON SUJETOS NO DOMICILIADOS</field>
+    <field name="sequence">82</field>
+  </record>
+  <record id="l10n_pe_ple_report_code_080300" model="ple.report.code">
+    <field name="name">8.3</field>
+    <field name="code">080300</field>
+    <field name="color">7</field>
+    <field name="description">REGISTRO DE COMPRAS SIMPLIFICADO</field>
+    <field name="sequence">83</field>
+  </record>
+
+</odoo>

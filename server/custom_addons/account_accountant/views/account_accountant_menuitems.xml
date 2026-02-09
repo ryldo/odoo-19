@@ -1,0 +1,32 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <!-- Rename Invoicing App to Accounting -->
+    <menuitem id="account.menu_finance" name="Accounting"/>
+
+    <!-- Override Accounting Menu to ensure visibility and attach to main app -->
+    <menuitem id="account.menu_finance_entries" parent="account.menu_finance" groups="account.group_account_user,account.group_account_manager,account.group_account_readonly"/>
+
+    <!-- Point Reconcile to the new safe action -->
+    <!-- <menuitem id="menu_account_reconcile" name="Conciliar" parent="account.menu_finance_entries" action="account_accountant.action_bank_statement_line_transactions_menu" sequence="65" groups="account.group_account_manager"/> -->
+
+    <menuitem id="menu_action_move_journal_line_form" name="Asientos Contables" action="account.action_move_journal_line" parent="account.menu_finance_entries" groups="account.group_account_manager" sequence="1"/>
+    <menuitem id="menu_action_account_moves_all_a" name="Apuntes Contables" action="account.action_account_moves_all_a" parent="account.menu_finance_entries" groups="account.group_account_manager" sequence="10"/>
+
+    <menuitem id="menu_action_view_move_line_reconcile" name="Apuntes por conciliar" action="action_view_move_line_reconcile" parent="account.menu_finance_entries" sequence="70" groups="account.group_account_manager"/>
+    <menuitem id="menu_action_auto_reconcile_wizard" name="Conciliación automática" action="action_open_auto_reconcile_wizard" parent="account.menu_finance_entries" sequence="71" groups="account.group_account_manager"/>
+
+    <!-- Lock Dates is usually defined in wizard/account_change_lock_date.xml with id menu_action_change_lock_date -->
+    <!-- We don't need to redefine it if it's already there, but we ensure it's visible -->
+
+    <menuitem id="menu_action_secure_entries" name="Protect Entries" action="account.action_view_account_secure_entries_wizard" parent="account.menu_finance_entries" sequence="75" groups="account.group_account_manager"/>
+
+    <!-- Force Visibility of Hidden Configuration Menus and Ensure Correct Parent -->
+    <menuitem id="account.menu_action_currency_form" parent="account.account_account_menu" groups="account.group_account_manager"/>
+    <menuitem id="account.menu_action_account_fiscal_position_form" parent="account.account_account_menu" groups="account.group_account_manager"/>
+
+    <!--
+    <menuitem id="account_tag_menu" parent="account.account_account_menu" action="account_tag_action" groups="base.group_no_one"/>
+    <menuitem id="menu_account_group" parent="account.account_account_menu" action="action_account_group_tree" groups="base.group_no_one"/>
+    <menuitem id="menu_account_fiscal_year" parent="account.account_account_menu" action="actions_account_fiscal_year" groups="account_accountant.group_fiscal_year"/>
+    -->
+</odoo>

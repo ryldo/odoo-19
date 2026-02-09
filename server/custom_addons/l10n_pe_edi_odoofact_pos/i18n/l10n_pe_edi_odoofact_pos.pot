@@ -1,0 +1,329 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_pe_edi_odoofact_pos
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-02-21 23:29+0000\n"
+"PO-Revision-Date: 2025-02-21 23:29+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/payment-screen/payment_screen.js:0
+msgid ", is not valid."
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/receipt_screen/receipt/receipt_design_template_views.xml:0
+msgid ". Visit"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/payment-screen/payment_screen.js:0
+msgid "ALERT"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/receipt_screen/receipt/receipt_design_template_views.xml:0
+msgid "AMOUNT IN LETTERS:"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#: model:ir.model.fields,field_description:l10n_pe_edi_odoofact_pos.field_pos_config__invoice_journal_ids
+#: model:ir.model.fields,field_description:l10n_pe_edi_odoofact_pos.field_res_config_settings__pos_invoice_journal_ids
+msgid "Accounting Invoice Journal"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#: model_terms:ir.ui.view,arch_db:l10n_pe_edi_odoofact_pos.res_config_settings_view_form
+msgid "Auto check to button Invoice on POS Payment Screen"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#: model:ir.model.fields,field_description:l10n_pe_edi_odoofact_pos.field_pos_config__auto_check_invoice
+#: model:ir.model.fields,field_description:l10n_pe_edi_odoofact_pos.field_res_config_settings__pos_auto_check_invoice
+msgid "Auto create Invoice"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/receipt_screen/receipt/receipt_design_template_views.xml:0
+msgid "CHANGE"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/receipt_screen/receipt/receipt_design_template_views.xml:0
+msgid "CLIENT"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/receipt_screen/receipt/receipt_design_template_views.xml:0
+msgid "CURRENCY:"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#: model:ir.model.fields,field_description:l10n_pe_edi_odoofact_pos.field_pos_config__default_partner_id
+#: model:ir.model.fields,field_description:l10n_pe_edi_odoofact_pos.field_res_config_settings__pos_default_partner_id
+msgid "Client by default"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#: model:ir.model,name:l10n_pe_edi_odoofact_pos.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#: model:ir.model,name:l10n_pe_edi_odoofact_pos.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#: model:ir.model,name:l10n_pe_edi_odoofact_pos.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/receipt_screen/receipt/receipt_design_template_views.xml:0
+msgid "DATE DUE:"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/receipt_screen/receipt/receipt_design_template_views.xml:0
+msgid "DATE INVOICE:"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/receipt_screen/receipt/receipt_design_template_views.xml:0
+msgid "DESCRIPTION"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/receipt_screen/receipt/receipt_design_template_views.xml:0
+msgid "DISCOUNT"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/receipt_screen/receipt/receipt_design_template_views.xml:0
+msgid "DNI :"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#: model_terms:ir.ui.view,arch_db:l10n_pe_edi_odoofact_pos.res_config_settings_view_form
+msgid "Default client"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#: model:ir.model.fields,field_description:l10n_pe_edi_odoofact_pos.field_pos_config__l10n_pe_edi_send_invoice
+#: model:ir.model.fields,field_description:l10n_pe_edi_odoofact_pos.field_res_config_settings__pos_l10n_pe_edi_send_invoice
+msgid "Electronic Invoicing"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/receipt_screen/receipt/receipt_design_template_views.xml:0
+msgid "IGV 18%"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/receipt_screen/receipt/receipt_design_template_views.xml:0
+msgid "IGV:"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/reprint_receipt/ticket_screen.xml:0
+msgid "INVOICE NUMBER"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#: model:ir.model,name:l10n_pe_edi_odoofact_pos.model_l10n_latam_identification_type
+msgid "Identification Types"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#: model:ir.model.fields,field_description:l10n_pe_edi_odoofact_pos.field_account_journal__l10n_document_internal_type
+msgid "Internal Type"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/reprint_receipt/ticket_screen.js:0
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/reprint_receipt/ticket_screen.xml:0
+#: model:ir.model.fields,field_description:l10n_pe_edi_odoofact_pos.field_pos_order__account_move_name
+msgid "Invoice Number"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#: model:ir.model.fields,help:l10n_pe_edi_odoofact_pos.field_pos_config__invoice_journal_ids
+#: model:ir.model.fields,help:l10n_pe_edi_odoofact_pos.field_res_config_settings__pos_invoice_journal_ids
+msgid "Invoice journals for Electronic invoices."
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/payment-screen/payment_screen.xml:0
+#: model:ir.model,name:l10n_pe_edi_odoofact_pos.model_account_journal
+msgid "Journal"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#: model:ir.model.fields,field_description:l10n_pe_edi_odoofact_pos.field_pos_order__invoice_journal_id
+msgid "Journal account"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#: model:ir.model,name:l10n_pe_edi_odoofact_pos.model_l10n_latam_document_type
+msgid "Latam Document Type"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/receipt_screen/receipt/receipt_design_template_views.xml:0
+msgid "P.U."
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/receipt_screen/receipt/receipt_design_template_views.xml:0
+msgid "PAYMENT METHOD :"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#: model:ir.model,name:l10n_pe_edi_odoofact_pos.model_l10n_pe_edi_supplier
+msgid "PSE/OSE Supplier"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#: model_terms:ir.ui.view,arch_db:l10n_pe_edi_odoofact_pos.res_config_settings_view_form
+msgid "Peruvian Electronic Invoicing"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/payment-screen/payment_screen.js:0
+msgid "Please select a Document type."
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#: model:ir.model,name:l10n_pe_edi_odoofact_pos.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#: model:ir.model,name:l10n_pe_edi_odoofact_pos.model_pos_order
+msgid "Point of Sale Orders"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#: model:ir.model,name:l10n_pe_edi_odoofact_pos.model_pos_session
+msgid "Point of Sale Session"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/receipt_screen/receipt/receipt_design_template_views.xml:0
+msgid "Printed representation of"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/receipt_screen/receipt/receipt_design_template_views.xml:0
+msgid "QTY."
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/receipt_screen/receipt/receipt_design_template_views.xml:0
+msgid "RUC :"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/partner_list/partner_list.xml:0
+msgid "RUC/DNI"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/receipt_screen/receipt/receipt_design_template_views.xml:0
+msgid "SUB-TOTAL"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/payment-screen/payment_screen.js:0
+msgid "Select the Identification type of the client: "
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#: model_terms:ir.ui.view,arch_db:l10n_pe_edi_odoofact_pos.res_config_settings_view_form
+msgid ""
+"Select the client by default for Electronic invoices. It could bue used for "
+"Documents type 'Boleta'"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#: model_terms:ir.ui.view,arch_db:l10n_pe_edi_odoofact_pos.res_config_settings_view_form
+msgid "Select the journals for Electronic invoices"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/receipt_screen/receipt/receipt_design_template_views.xml:0
+msgid "TOTAL"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/receipt_screen/receipt/receipt_design_template_views.xml:0
+msgid "TOTAL TO PAY"
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/payment-screen/payment_screen.js:0
+msgid "The DNI of the client: "
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/payment-screen/payment_screen.js:0
+msgid "The RUC of the client: "
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/payment-screen/payment_screen.js:0
+msgid "The document type 'Ballot' is valid only for clients with valid DNI."
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#. odoo-javascript
+#: code:addons/l10n_pe_edi_odoofact_pos/static/src/app/screens/payment-screen/payment_screen.js:0
+msgid "The document type 'Invoice' is valid only for clients with valid RUC."
+msgstr ""
+
+#. module: l10n_pe_edi_odoofact_pos
+#: model:ir.model.fields,help:l10n_pe_edi_odoofact_pos.field_pos_config__default_partner_id
+#: model:ir.model.fields,help:l10n_pe_edi_odoofact_pos.field_res_config_settings__pos_default_partner_id
+msgid "This client will be set by default in the order"
+msgstr ""

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <!-- Account.Entry Edition -->
+        <record id="account_move_form" model="ir.ui.view">
+            <field name="name">account.move.form</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form" />
+            <field name="arch" type="xml">
+                <group name="accounting_info_group" position="after">
+                    <group string="Detraction data" name="detraction_group">
+                        <field name="l10n_pe_edi_detraction_payment_date" required="l10n_pe_edi_detraction_payment_number" />
+                        <field name="l10n_pe_edi_detraction_payment_number" />
+                    </group>
+                </group>
+                <field name="invoice_incoterm_id" position="after">
+                    <field name="l10n_pe_edi_purchase_invoice_clasification_id" options="{'no_create': True,'no_open': True}" />
+                </field>
+                <page name="other_info" position="before">
+                    <page id="non-domiciled" string="Non-Domiciled" name="non_domiciled" invisible="move_type not in ['in_invoice','in_refund']">
+                        <group id="non_domiciled_group">
+                            <group name="misc_group">
+                                <field name="l10n_pe_edi_support_invoice_id" domain="[('move_type', 'in', ['in_invoice','in_refund'])]" />
+                                <field name="l10n_pe_edi_dua_year" />
+                                <field name="l10n_pe_edi_dua_dependency" />
+                            </group>
+                            <group>
+                                <field name="l10n_pe_edi_resident_relation_id" />
+                                <field name="l10n_pe_edi_agreement_to_avoid_double_taxation_id" />
+                                <field name="l10n_pe_edi_exemption_applied_id" />
+                                <field name="l10n_pe_edi_rent_type_id" />
+                                <field name="l10n_pe_edi_modality_service_id" />
+                                <field name="company_id" groups="base.group_multi_company" required="1" />
+                            </group>
+                        </group>
+                        <!-- Internal note -->
+                        <field name="narration" placeholder="Add an internal note..." nolabel="1" height="50" />
+                    </page>
+                </page>
+            </field>
+        </record>
+    </data>
+</odoo>

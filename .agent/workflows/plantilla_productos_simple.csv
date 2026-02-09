@@ -1,0 +1,8 @@
+Referencia,Nombre,Precio de Venta,Precio de Compra,Stock,Categoría,Impuestos Venta,Impuestos Compra,Tipo de Producto
+PROD001,Laptop HP Pavilion 15,2500.00,2000.00,50,Productos Almacenables,IGV 18%,IGV 18% (Compras),Almacenable
+PROD002,Mouse Inalámbrico Logitech,45.00,30.00,100,Productos Almacenables,IGV 18%,IGV 18% (Compras),Almacenable
+PROD003,Teclado Mecánico RGB,180.00,120.00,75,Productos Almacenables,IGV 18%,IGV 18% (Compras),Almacenable
+PROD004,Monitor LED 24 pulgadas,450.00,350.00,30,Productos Almacenables,IGV 18%,IGV 18% (Compras),Almacenable
+PROD005,Escritorio Ejecutivo,650.00,480.00,20,Productos Almacenables,IGV 18%,IGV 18% (Compras),Almacenable
+SERV001,Servicio de Instalación,150.00,0.00,0,Servicios,IGV 18%,,Servicio
+SERV002,Soporte Técnico por Hora,80.00,0.00,0,Servicios,IGV 18%,,Servicio

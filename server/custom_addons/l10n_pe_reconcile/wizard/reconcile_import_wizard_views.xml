@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_l10n_pe_reconcile_import_wizard_form" model="ir.ui.view">
+        <field name="name">l10n_pe.reconcile.import.wizard.form</field>
+        <field name="model">l10n_pe.reconcile.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Importar Extracto Bancario">
+                <group>
+                    <field name="worktable_id" invisible="1"/>
+                    <field name="paste_data" placeholder="Pegue aquí el contenido de su Excel..."/>
+                </group>
+                <footer>
+                    <button name="action_import" string="Importar Líneas" type="object" class="oe_highlight"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_l10n_pe_reconcile_import_wizard" model="ir.actions.act_window">
+        <field name="name">Importar Extracto (Excel)</field>
+        <field name="res_model">l10n_pe.reconcile.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- ========================================================= -->
+    <!--            CUSTOMER STATEMENT LINE VIEWS                  -->
+    <!-- ========================================================= -->
+
+    <record id="view_customer_statement_line_list" model="ir.ui.view">
+        <field name="name">customer.statement.line.list</field>
+        <field name="model">customer.statement.line</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="date"/>
+                <field name="move" invisible="True"/>
+                <field name="document_type"/>
+                <field name="invoice_serie"/>
+                <field name="invoice_number"/>
+                <field name="reference" invisible="True"/>
+                <field name="partner_document_type"/>
+                <field name="partner_document_number"/>
+                <field name="partner_name"/>
+                <field name="due_date"/>
+                <field name="debit" invisible="True"/>
+                <field name="credit" invisible="True"/>
+                <field name="balance" invisible="True"/>
+                <!-- amounts -->
+                <field name="amount_base"/>
+                <field name="amount_exportation"/>
+                <field name="amount_igv"/>
+                <field name="amount_exonerated"/>
+                <field name="amount_unaffected"/>
+                <field name="amount_isc"/>
+                <field name="amount_icbper"/>
+                <field name="amount_others"/>
+                <field name="amount_total"/>
+                <field name="currency_rate"/>
+                <field name="currency_name"/>
+                <!-- reversal -->
+                <field name="reversed_type"/>
+                <field name="reversed_date"/>
+                <field name="reversed_serie"/>
+                <field name="reversed_number"/>
+                <!-- Other -->
+                <field name="usd_equivalent"/>
+                <field name="pay_condition"/>
+                <field name="account_base"/>
+                <field name="account_icbper"/>
+                <field name="account_others"/>
+                <field name="account_total"/>
+                <field name="igv_percent"/>
+                <field name="glosa"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_customer_statement_line_form" model="ir.ui.view">
+        <field name="name">customer.statement.line.form</field>
+        <field name="model">customer.statement.line</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="statement_id"/>
+                        <field name="date"/>
+                        <field name="move" invisible="True"/>
+                        <field name="document_type"/>
+                        <field name="invoice_serie"/>
+                        <field name="invoice_number"/>
+                        <field name="reference" invisible="True"/>
+                        <field name="partner_document_type"/>
+                        <field name="partner_document_number"/>
+                        <field name="partner_name"/>
+                        <field name="due_date"/>
+                        <field name="debit" invisible="True"/>
+                        <field name="credit" invisible="True"/>
+                        <field name="balance" invisible="True"/>
+                        <!-- amounts -->
+                        <field name="amount_base"/>
+                        <field name="amount_exportation"/>
+                        <field name="amount_igv"/>
+                        <field name="amount_exonerated"/>
+                        <field name="amount_unaffected"/>
+                        <field name="amount_isc"/>
+                        <field name="amount_icbper"/>
+                        <field name="amount_others"/>
+                        <field name="amount_total"/>
+                        <field name="currency_rate"/>
+                        <field name="currency_name"/>
+                        <!-- reversal -->
+                        <field name="reversed_type"/>
+                        <field name="reversed_date"/>
+                        <field name="reversed_serie"/>
+                        <field name="reversed_number"/>
+                        <!-- Other -->
+                        <field name="usd_equivalent"/>
+                        <field name="pay_condition"/>
+                        <field name="account_base"/>
+                        <field name="account_icbper"/>
+                        <field name="account_others"/>
+                        <field name="account_total"/>
+                        <field name="igv_percent"/>
+                        <field name="glosa"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- ========================================================= -->
+    <!--             VENDOR STATEMENT LINE VIEWS                   -->
+    <!-- ========================================================= -->
+
+    <record id="view_vendor_statement_line_list" model="ir.ui.view">
+        <field name="name">vendor.statement.line.list</field>
+        <field name="model">vendor.statement.line</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="date"/>
+                <field name="move"/>
+                <field name="reference"/>
+                <field name="due_date"/>
+                <field name="debit"/>
+                <field name="credit"/>
+                <field name="balance"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_vendor_statement_line_form" model="ir.ui.view">
+        <field name="name">vendor.statement.line.form</field>
+        <field name="model">vendor.statement.line</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="statement_id"/>
+                        <field name="date"/>
+                        <field name="move"/>
+                        <field name="reference"/>
+                        <field name="due_date"/>
+                        <field name="debit"/>
+                        <field name="credit"/>
+                        <field name="balance"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

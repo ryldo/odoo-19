@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- EDI Shop Configuration -->
+        <record id="l10n_pe_edi_shop_principal" model="l10n_pe_edi.shop">
+            <field name="name">Local Principal</field>
+            <field name="code">0000</field>
+            <field name="l10n_pe_edi_ose_url">https://api.nubefact.com/api/v1/292c4df1-1bfb-423e-855b-e807342b330a</field>
+            <field name="l10n_pe_edi_ose_token">65727c5bdbec46f7b77fc9999615a7353a4dbb2dc6544d0faf6f9d942bf9d8e8</field>
+            <field name="send_email" eval="True"/>
+        </record>
+    </data>
+</odoo>

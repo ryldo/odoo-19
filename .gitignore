@@ -1,0 +1,34 @@
+# Binarios y Entornos
+/PostgreSQL/
+/python/
+/nssm/
+/vcredist/
+*.exe
+*.dll
+*.so
+*.bin
+
+# Logs y Temporales
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# IDEs
+.vscode/
+.idea/
+
+# Session Data (Si se guarda en disco)
+/sessions/
+
+# Backups (Ya tenemos uno manual, no queremos versionar dumps gigantes a cada rato)
+# Pero como es el primero, lo permitiremos por ahora o lo forzaremos con git add -f
+# /backups/
+
+# Modules Node, venv y .env
+node_modules/
+*.node
+.venv/
+.env

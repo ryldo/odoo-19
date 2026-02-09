@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_whatsapp_community_root" name="WhatsApp" web_icon="whatsapp_community,static/description/icon.png" sequence="50"/>
+
+    <menuitem id="menu_whatsapp_community_messages" name="Messages" parent="menu_whatsapp_community_root" action="action_whatsapp_message" sequence="10"/>
+
+    <menuitem id="menu_whatsapp_community_configuration" name="Configuration" parent="menu_whatsapp_community_root" sequence="100"/>
+
+    <menuitem id="menu_whatsapp_community_account" name="WhatsApp Accounts" parent="menu_whatsapp_community_configuration" action="action_whatsapp_account" sequence="10"/>
+
+    <menuitem id="menu_whatsapp_community_template" name="WhatsApp Templates" parent="menu_whatsapp_community_configuration" action="action_whatsapp_template" sequence="20"/>
+</odoo>

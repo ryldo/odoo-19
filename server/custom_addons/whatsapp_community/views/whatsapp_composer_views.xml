@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="whatsapp_composer_view_form" model="ir.ui.view">
+        <field name="name">whatsapp.composer.view.form</field>
+        <field name="model">whatsapp.composer</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="wa_account_id"/>
+                            <field name="mobile_number"/>
+                        </group>
+                        <group>
+                            <field name="wa_template_id" domain="[('model', '=', res_model), ('status', '=', 'approved')]"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert" invisible="not wa_template_id">
+                        Preview: <field name="body" readonly="1"/>
+                    </div>
+                    <field name="res_model" invisible="1"/>
+                    <field name="res_id" invisible="1"/>
+                    <footer>
+                        <button name="action_send_whatsapp" string="Send Message" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

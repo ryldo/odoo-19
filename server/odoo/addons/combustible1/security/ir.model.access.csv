@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fuel_log_base,fuel.log_base,model_fuel_log,group_combustible_base,1,0,0,0
+access_fuel_log_op,fuel.log_op,model_fuel_log,group_combustible_operador,1,1,0,0
+access_fuel_log_mgr,fuel.log_mgr,model_fuel_log,group_combustible_manager,1,1,1,1
+access_vehicle_base,vehicle_base,model_combustible_vehicle,group_combustible_base,1,0,0,0
+access_vehicle_mgr,vehicle_mgr,model_combustible_vehicle,group_combustible_manager,1,1,1,1
+access_fuel_extra_mgr,fuel.extra_mgr,model_fuel_extra,group_combustible_manager,1,1,1,1
+access_fuel_extra_log_mgr,fuel.extra_log_mgr,model_fuel_extra_log,group_combustible_manager,1,1,1,1
+access_product_brand_mgr,product.brand_mgr,model_product_brand,group_combustible_manager,1,1,1,1
+access_product_brand_base,product.brand_base,model_product_brand,base.group_user,1,0,0,0
+access_fuel_performance_stats_mgr,fuel.performance.stats_mgr,model_fuel_performance_stats,group_combustible_manager,1,1,1,1
+access_fuel_performance_stats_base,fuel.performance.stats_base,model_fuel_performance_stats,base.group_user,1,0,0,0

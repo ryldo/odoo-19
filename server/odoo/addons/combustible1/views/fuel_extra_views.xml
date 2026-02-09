@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ==========================================
+         MAESTRO DE ENTIDADES EXTRA (REGISTRO)
+         ========================================== -->
+    <record id="view_fuel_extra_tree" model="ir.ui.view">
+        <field name="name">fuel.extra.tree</field>
+        <field name="model">fuel.extra</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="identifier"/>
+                <field name="name"/>
+                <field name="activity"/>
+                <field name="fuel_type_id" string="Combustible"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fuel_extra_form" model="ir.ui.view">
+        <field name="name">fuel.extra.form</field>
+        <field name="model">fuel.extra</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="identifier" string="Identificador / Placa"/>
+                        <h1><field name="identifier" placeholder="Ej: P-102 or EQ-99"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name" string="Nombre / Descripción"/>
+                            <field name="activity" string="Actividad"/>
+                        </group>
+                        <group>
+                            <field name="fuel_type_id" placeholder="Ej: 0002 PETROLEO"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ==========================================
+         BITÁCORA DE ABASTECIMIENTO (TRANSACCIONES)
+         ========================================== -->
+    <record id="view_fuel_extra_log_tree" model="ir.ui.view">
+        <field name="name">fuel.extra.log.tree</field>
+        <field name="model">fuel.extra.log</field>
+        <field name="arch" type="xml">
+            <list decoration-info="state == 'draft'" decoration-success="state == 'done'">
+                <field name="date"/>
+                <field name="employee_id" string="Operador"/>
+                <field name="extra_id" string="Extra (Entidad)"/>
+                <field name="fuel_type_id" string="Combustible"/>
+                <field name="qty_delivered" string="Abastecimiento (GL)" sum="Total Entregado"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fuel_extra_log_form" model="ir.ui.view">
+        <field name="name">fuel.extra.log.form</field>
+        <field name="model">fuel.extra.log</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm_delivery" string="CONFIRMAR ABASTECIMIENTO" type="object" class="oe_highlight" invisible="state == 'done'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Vale de Abastecimiento Extra"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="DATOS DE ENTREGA">
+                            <field name="employee_id" options="{'no_create': True}" readonly="state == 'done'"/>
+                            <field name="extra_id" options="{'no_create': True}" readonly="state == 'done'"/>
+                            <field name="date" readonly="state == 'done'"/>
+                        </group>
+                        <group string="CANTIDAD Y ALMACÉN">
+                            <field name="fuel_type_id" placeholder="Ej: 0002 PETROLEO" readonly="state == 'done'"/>
+                            <field name="qty_delivered" placeholder="0" readonly="state == 'done'" style="font-size: 1.5em;"/>
+                            <field name="location_id" options="{'no_create': True}" readonly="state == 'done'"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ACCIONES -->
+    <record id="action_fuel_extra_master" model="ir.actions.act_window">
+        <field name="name">Registro de Extras (Entidades)</field>
+        <field name="res_model">fuel.extra</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_fuel_extra_log" model="ir.actions.act_window">
+        <field name="name">Abastecimiento de Extras</field>
+        <field name="res_model">fuel.extra.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- MENÚS REORGANIZADOS: Solo accesibles por el Manager -->
+    <menuitem id="menu_fuel_extra_root" name="Extras" parent="menu_combustible1_root" sequence="25" groups="group_combustible_manager"/>
+    
+    <menuitem id="menu_fuel_extra_log_sub" 
+              name="Abastecimiento Extras" 
+              parent="menu_fuel_extra_root" 
+              action="action_fuel_extra_log" 
+              sequence="1"/>
+
+    <menuitem id="menu_fuel_extra_master_sub" 
+              name="Máquinas / Personas" 
+              parent="menu_fuel_extra_root" 
+              action="action_fuel_extra_master" 
+              sequence="10"/>
+
+</odoo>

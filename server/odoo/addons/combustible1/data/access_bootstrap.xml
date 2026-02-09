@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Asignamos el grupo de Operador al usuario Pablito Perez -->
+    <function model="res.users" name="write">
+        <function model="res.users" name="search">
+            <value eval="[('login', '=', 'pablitoperez@gmail.com')]"/>
+        </function>
+        <value eval="{'group_ids': [(4, ref('combustible1.group_combustible_operador'))]}"/>
+    </function>
+
+    <!-- Asignamos el grupo de Operador al usuario Juan Perez -->
+    <function model="res.users" name="write">
+        <function model="res.users" name="search">
+            <value eval="[('name', 'ilike', 'Juan Perez')]"/>
+        </function>
+        <value eval="{'group_ids': [(4, ref('combustible1.group_combustible_operador'))]}"/>
+    </function>
+</odoo>

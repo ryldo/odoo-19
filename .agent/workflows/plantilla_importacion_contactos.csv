@@ -1,0 +1,7 @@
+name,vat,l10n_latam_identification_type_id/id,country_id/id,customer_rank,supplier_rank
+Juan Pérez García,12345678,base.it_dni,base.pe,1,0
+María López Sánchez,87654321,base.it_dni,base.pe,1,0
+Comercial Los Andes S.A.C.,20100070970,base.it_ruc,base.pe,1,0
+Distribuidora del Sur E.I.R.L.,20100170681,base.it_ruc,base.pe,1,1
+Pedro Martínez,45678912,base.it_dni,base.pe,0,1
+Inversiones del Norte S.A.,20123456789,base.it_ruc,base.pe,1,0

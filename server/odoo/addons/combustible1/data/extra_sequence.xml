@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Secuencia para Maestros de Extras -->
+        <record id="seq_fuel_extra" model="ir.sequence">
+            <field name="name">Secuencia Registro Entidades Extras</field>
+            <field name="code">fuel.extra</field>
+            <field name="prefix">MST-EXT/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Secuencia para Vales de Abastecimiento Extras -->
+        <record id="seq_fuel_extra_log" model="ir.sequence">
+            <field name="name">Secuencia Abastecimiento Extras</field>
+            <field name="code">fuel.extra.log</field>
+            <field name="prefix">AB-EXT/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

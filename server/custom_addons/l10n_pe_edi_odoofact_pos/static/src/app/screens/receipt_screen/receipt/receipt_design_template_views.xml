@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--To add the customer details in the settings page-->
+<templates id="template" xml:space="preserve">
+    <t t-name="OrderReceiptHeader" t-inherit="point_of_sale.ReceiptHeader"
+       t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('pos-receipt-contact')]" position="replace">
+            <div class="pos-receipt-contact">
+                <t t-if="props.data.move" t-set="receipt" t-value="props.data.move" />
+                <t t-if='props.data.company.contact_address'>
+                    <div style="text-transform: uppercase;"><t t-esc='props.data.company.contact_address' /></div>
+                </t>
+
+                <!-- <t t-esc="props.data.company.country.state_id"/> -->
+                <div class="pos-receipt-center-align" style="text-transform: uppercase;">
+                    <span t-if='props.data.company.street'><t  t-esc='props.data.company.street' />, </span>
+                    <span t-if='props.data.company.l10n_pe_district'><t t-esc="props.data.company.l10n_pe_district.name" /> - </span>
+                    <span t-if='props.data.company.city_id'><t t-esc="props.data.company.city_id.name" /> - </span>
+                    <span t-if='props.data.company.state_id'><t t-esc="props.data.company.state_id.name"/></span>
+                </div>
+
+                <t t-if="props.data.company.vat">
+                    <div style="font-size: 12px;font-weight: bold;" ><t t-esc="props.data.company.country_id?.vat_label || 'Tax ID'"/>: <t t-esc="props.data.company.vat" /></div>
+                </t>
+
+                <t t-if='receipt.type_of_invoice_document'>
+                    <div style="font-size: 12px;font-weight: bold;"><t t-esc='receipt.type_of_invoice_document' /></div>
+                </t>
+
+                <t t-if='receipt.invoice_number'>
+                    <div style="font-size: 12px;font-weight: bold;"><t t-esc='receipt.invoice_number' /></div>
+                </t>
+
+                <t t-if="props.data.header">
+                    <t t-out="props.data.header" />
+                </t>
+                <div t-if="props.data.cashier" class="cashier">
+                    <div>--------------------------------</div>
+                    <div t-esc="props.data.cashier" />
+                </div>
+            </div>
+        </xpath>
+    </t>
+    <t t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension" owl="1">
+        <xpath expr="//Orderline" position="attributes">
+            <attribute name="t-if">0</attribute>
+        </xpath>
+        <xpath expr="//OrderWidget" position="after">
+            <table  id="totals" style="width:100%; font-size:small; font-weight: normal;" >
+                <t t-if="props.data.invoice" t-set="receipt" t-value="props.data.invoice"/>
+                <t t-set="partner" t-value="props.data.partner"/>
+                <t t-if="partner">
+                    <span  style="font-size: 12px;font-weight: bold;" >CLIENT</span>
+                    <tr t-if="partner.vat">
+                        <t t-if="partner.vat.length == 8">
+                            <th class="text-left" style="font-weight: normal; ">
+                                DNI : <t t-esc="partner.vat"/>
+                            </th>
+                        </t>
+                        <t t-if="partner.vat.length == 11">
+                            <th class="text-left" style="font-weight: normal; ">
+                                RUC : <t t-esc="partner.vat"/>
+                            </th>
+                        </t>
+                    </tr>
+                    <tr t-if="partner.name">
+                        <th style="font-weight: normal;" colspan="2" class="text-left">
+                            <t t-esc="partner.name"/>
+                        </th>
+                    </tr>
+
+                    <tr t-if="partner.street">
+                        <th style="font-weight: normal;" colspan="2" class="text-left">
+                            <span><t t-esc="partner.street"/></span>
+                        </th>
+                    </tr>
+                </t>
+
+                <tr>
+                    <t t-if='receipt.date_invoice'>
+                        <th style="font-weight: normal;" class="text-left" width="50%">
+                            <span style="font-size: 12px;font-weight: bold;">DATE INVOICE:</span> <t t-esc="receipt.date_invoice"/>
+                        </th>
+                    </t>
+                </tr>
+                <tr>
+                    <t t-if='receipt.invoice_date_due'>
+                        <th style="font-weight: normal;" class="text-left" width="50%">
+                            <span style="font-size: 12px;font-weight: bold;">DATE DUE:</span> <t t-esc="receipt.invoice_date_due"/>
+                        </th>
+                    </t>
+                </tr>
+                <tr>
+                    <t t-if='receipt.currency_name'>
+                        <th style="font-weight: normal;" class="text-left" width="50%">
+                            <span style="font-size: 12px;font-weight: bold;">CURRENCY:</span> <t t-esc="receipt.currency_name"/>
+                        </th>
+                    </t>
+                </tr>
+                    <tr>
+                    <t t-if='receipt.igv_percent'>
+                        <th style="font-weight: normal;" class="text-left" width="50%">
+                            <span style="font-size: 12px;font-weight: bold;">IGV:</span> <t t-esc="receipt.igv_percent"/>%
+                            
+                        </th>
+                    </t>
+                </tr>
+            </table>
+            <br/>
+            <table style="width:100%; font-size:small; font-weight: normal;">
+                <thead>
+                    <tr style="border-top:1px dashed black; border-bottom:1px dashed black" class="top-dashed bottom-dashed">
+                        <th class="text-center" style="font-weight: bold;">QTY.</th>
+                        <th class="text-center" style="font-weight: bold;">DESCRIPTION</th>
+                        <th class="text-center" style="font-weight: bold;">P.U.</th>
+                        <th class="text-center" style="font-weight: bold;">TOTAL</th>
+                    </tr>
+                </thead>
+                <colgroup>
+                    <col width='15%' />
+                    <col width='45%' />
+                    <col width='20%' />
+                    <col width='20%' />
+                </colgroup>
+                <tbody>
+                    <tr t-foreach="props.data.orderlines" t-as="line" t-key="line_index">
+                        <td class="text-center">
+                            <t t-esc="line.qty"/>
+                        </td>
+                        <td>
+                            <t t-esc="line.productName"/>
+                        </td>
+                        <td class="text-start">
+                            <t t-esc="removeCurrencySymbol(line.unitPrice)"/>
+                        </td>
+                        <td class="text-end">
+                            <t t-esc="removeCurrencySymbol(line.price)"/>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </xpath>
+        <xpath expr="(//div[@class='text-center' and contains(text(),'--------------------------------')])[2]" position="replace"/>
+        <xpath expr="//div[hasclass('pos-receipt-amount')]" position="replace">
+            <br/>
+            <div style="border-top: 1px dashed black; font-size:small">
+                    <span>SUB-TOTAL</span>
+                <span t-esc="props.formatCurrency(props.data.total_without_tax)" class="pos-receipt-right-align"/>
+            </div>
+            <div style="border-top: 1px dashed black; font-size:small">
+                <span>DISCOUNT</span>
+                <span t-esc="props.formatCurrency(props.data.total_discount)"  class="pos-receipt-right-align"/>
+            </div>
+
+            <div style="border-top: 1px dashed black; font-size:small">
+                <span>IGV 18%</span>
+                <span t-esc="props.formatCurrency(props.data.amount_tax)"  class="pos-receipt-right-align"/>
+            </div>
+            <div  style="border-top: 1px dashed black; font-size:small">
+                <span>TOTAL TO PAY</span>
+                <span t-esc="props.formatCurrency(props.data.amount_total)" class="pos-receipt-right-align"/>
+            </div>
+            <br />
+            <div style="text-align:lenf;font-size: small;">
+                <t t-if="receipt.amount_in_words">
+                    <span style="font-size: 12px;font-weight: bold;">AMOUNT IN LETTERS: </span>
+                    <span><t t-esc="receipt.amount_in_words" /></span>
+                </t>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('paymentlines')]" position="replace">
+            <div t-if="receipt.invoice_number" style="text-align:lenf;font-size: small;">
+                <span style="font-size: 12px;font-weight: bold;">PAYMENT METHOD :</span>
+            </div>
+            <div class="paymentlines" t-foreach="props.data.paymentlines" t-as="line" t-key="line_index">
+                <t t-esc="line.name" />
+                <span t-esc="props.formatCurrency(line.amount, false)" class="pos-receipt-right-align"/>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('receipt-change')]" position="replace">
+            <div t-if="receipt.invoice_number" >
+                <span style="text-align:lenf;font-size: small;">CHANGE</span>
+                <span t-esc="props.formatCurrency(props.data.change)" class="pos-receipt-right-align"/>
+            </div>
+            <div class="pos-receipt-amount receipt-change">
+            </div>
+            <br/>
+
+            <t  t-if="receipt.invoice_number">
+                <div  class="text-left"  style="font-size:small">
+                    <strong>
+                        POLÍTICA DE CAMBIOS Y DEVOLUCIONES DE PRODUCTO<br/>
+                        Todo cambio o devolución de producto requiere la presentación del comprobante de compra dentro de los siete (7) días después de emitido.<br/>
+                        El producto debe ser devuelto en las mismas condiciones en las que fue recibido, es decir, no debe de presentar signos de haber sido usado y debe de contar con empaques originales, como cajas, bolsas y/o manuales entregados al momento de la venta.<br/>
+                        No se aceptan devoluciones de dinero.<br/>
+                        En caso el cliente desee cambiar el producto le será entregada una Nota de Crédito, la cual debe de hacer efectiva en un tiempo máximo de 3 meses después de emitida.<br/>
+                        No se aceptan cambios ni devoluciones de producto que haya tenido contacto con fluidos corporales como cánulas o sondas, así como, medias de várices o fajas que tengan contacto con zonas íntimas del cliente.<br/>
+                        Los productos que cuenten con etiqueta rosada no son sujetos a cambio ni devolución pues son de liquidación.<br/>
+                        Gracias por su compra.<br/>
+                    </strong>
+
+                    <p  style="font-size:small">Printed representation of <span  style="font-size:small" t-esc="receipt.invoice_number"/>. Visit <strong><span  style="font-size:small" t-if="receipt.control_url" t-esc="receipt.control_url" />.</strong></p>
+                </div>
+            </t>
+
+            <div t-if="receipt.barcode" class="qr-code">
+                <img id="posqrcode_odoofact" t-att-src="'data:image/png;base64,' + receipt.barcode" class="pos-receipt-qrcode" style="width:120px;height:120px;"/>
+            </div>
+
+            <br/>
+            <t  t-if="receipt.authorization_message">
+                <div class="text-left" style="font-size: small">
+                    <t t-esc="receipt.authorization_message"/>
+                </div>
+            </t>
+        </xpath>
+        <xpath expr="//div[hasclass('pos-receipt-taxes')]" position="replace"/>
+    </t>
+</templates>

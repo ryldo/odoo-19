@@ -1,0 +1,9 @@
+Nombre,DNI/RUC,Tipo,Es Cliente,Es Proveedor
+Juan Pérez García,12345678,DNI,Sí,No
+María López Sánchez,87654321,DNI,Sí,No
+Comercial Los Andes S.A.C.,20100070970,RUC,Sí,No
+Distribuidora del Sur E.I.R.L.,20100170681,RUC,Sí,Sí
+Pedro Martínez Torres,45678912,DNI,No,Sí
+Inversiones del Norte S.A.,20123456789,RUC,Sí,No
+Ana García Rodríguez,98765432,DNI,Sí,No
+Servicios Integrales Lima S.A.,20678901234,RUC,Sí,No

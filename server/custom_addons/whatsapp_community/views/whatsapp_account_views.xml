@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Enhanced Account Configuration Form -->
+    <record id="whatsapp_account_view_form" model="ir.ui.view">
+        <field name="name">whatsapp.account.view.form</field>
+        <field name="model">whatsapp.account</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <!-- Optional: Add test connection button if method exists -->
+                    <button name="action_test_connection" string="Test Connection" type="object" class="btn-secondary" invisible="not id"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="%(action_whatsapp_message)d" type="action" class="oe_stat_button" icon="fa-whatsapp" context="{'search_default_wa_account_id': id}">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Messages</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Account Status Widget -->
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <widget name="web_ribbon" title="Active" bg_color="text-bg-success" invisible="not active"/>
+
+                    <div class="oe_title">
+                        <label for="name" string="Account Name"/>
+                        <h1>
+                            <i class="fa fa-whatsapp text-success me-2"/>
+                            <field name="name" placeholder="e.g., Sales WhatsApp Business" class="o_text_overflow"/>
+                        </h1>
+                    </div>
+
+                    <!-- Configuration Alert -->
+                    <div class="alert alert-info mb-3" role="alert">
+                        <i class="fa fa-info-circle me-2"/>
+                        <strong>Meta Business API Configuration</strong>
+                        <br/>
+                        Configure your WhatsApp Business Account credentials from Meta Developer Portal. 
+                        All fields are required for proper integration.
+                    </div>
+
+                    <group>
+                        <group string="📱 Meta Business Configuration">
+                            <field name="app_id" placeholder="Your Meta App ID" help="Find this in your Meta App Dashboard"/>
+                            <field name="app_secret" password="True" placeholder="••••••••••••••••" help="App Secret from Meta Developer Portal (keep secure)"/>
+                            <field name="account_id" placeholder="WhatsApp Business Account ID" help="Your WhatsApp Business Account ID from Meta"/>
+                            <field name="phone_number_id" placeholder="Phone Number ID" help="The Phone Number ID associated with your WhatsApp number"/>
+                        </group>
+
+                        <group string="🔐 Access &amp; Security">
+                            <field name="access_token" password="True" placeholder="••••••••••••••••" help="Permanent Access Token from Meta Graph API"/>
+                            <field name="webhook_verify_token" placeholder="Custom verification token" help="Custom token for webhook verification (you define this)"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+
+                    <group string="👥 Team Notifications">
+                        <field name="notify_user_ids" widget="many2many_tags" options="{'no_create': True, 'color_field': 'color'}" placeholder="Select users to notify on inbound messages" help="These users will receive notifications when new WhatsApp messages arrive"/>
+                    </group>
+
+                    <!-- Configuration Guide -->
+                    <notebook>
+                        <page name="setup_guide" string="Setup Guide">
+                            <group>
+                                <div class="alert alert-success">
+                                    <h4>
+                                        <i class="fa fa-book me-2"/>
+Quick Setup Guide</h4>
+                                    <ol class="mb-0">
+                                        <li>Create a Meta Business App at <a href="https://developers.facebook.com" target="_blank">developers.facebook.com</a>
+                                        </li>
+                                        <li>Add WhatsApp product to your app</li>
+                                        <li>Get your App ID and App Secret from App Settings</li>
+                                        <li>Configure a WhatsApp Business Account and get the Account ID</li>
+                                        <li>Add a phone number and get the Phone Number ID</li>
+                                        <li>Generate a permanent Access Token (System User recommended)</li>
+                                        <li>Configure webhook with your custom verify token</li>
+                                        <li>Test the connection using the "Test Connection" button above</li>
+                                    </ol>
+                                </div>
+                            </group>
+                        </page>
+                        <page name="webhook_info" string="Webhook Configuration">
+                            <group>
+                                <div class="alert alert-warning">
+                                    <h4>
+                                        <i class="fa fa-plug me-2"/>
+Webhook URL</h4>
+                                    <p>Configure this URL in your Meta App webhook settings:</p>
+                                    <code class="d-block p-2 bg-light border rounded">
+                                        https://your-odoo-domain.com/whatsapp/webhook
+                                    </code>
+                                    <p class="mt-2 mb-0">
+                                        <strong>Verify Token:</strong> Use the token you configured in "Webhook Verify Token" field above.
+                                    </p>
+                                </div>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Enhanced Tree View -->
+    <record id="whatsapp_account_view_tree" model="ir.ui.view">
+        <field name="name">whatsapp.account.view.tree</field>
+        <field name="model">whatsapp.account</field>
+        <field name="arch" type="xml">
+            <list sample="1" decoration-muted="not active">
+                <field name="name" string="Account Name"/>
+                <field name="phone_number_id" string="Phone Number ID"/>
+                <field name="account_id" string="Business Account" optional="hide"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Search View for Accounts -->
+    <record id="whatsapp_account_view_search" model="ir.ui.view">
+        <field name="name">whatsapp.account.view.search</field>
+        <field name="model">whatsapp.account</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Account Name"/>
+                <field name="phone_number_id" string="Phone Number"/>
+                <field name="account_id" string="Business Account ID"/>
+                <separator/>
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action with Help Text -->
+    <record id="action_whatsapp_account" model="ir.actions.act_window">
+        <field name="name">WhatsApp Accounts</field>
+        <field name="res_model">whatsapp.account</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first WhatsApp Business Account
+            </p>
+            <p>
+                Connect your Meta WhatsApp Business API to start sending messages directly from Odoo.
+                You'll need credentials from the Meta Developer Portal.
+            </p>
+        </field>
+    </record>
+</odoo>

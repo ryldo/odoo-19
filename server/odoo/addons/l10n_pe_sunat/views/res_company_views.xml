@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_company_form_l10n_pe_sunat" model="ir.ui.view">
+        <field name="name">res.company.form.l10n.pe.sunat</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="SUNAT (Perú)" invisible="country_id != 174"> <!-- 174 is usually PE -->
+                    <group>
+                        <group string="Credenciales SOL">
+                            <field name="l10n_pe_edi_sol_user"/>
+                            <field name="l10n_pe_edi_sol_password" password="True"/>
+                        </group>
+                        <group string="Servicio y Certificado">
+                            <field name="l10n_pe_edi_ose_url"/>
+                            <field name="l10n_pe_edi_certificate_id"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,1 @@
+Found View: account.bank.statement.line.kanban.bank_rec_widget (ID: 2023, Model: account.bank.statement.line) - Ref: account_accountant.view_bank_statement_line_kanban_bank_rec_widget

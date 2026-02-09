@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- VISTA GRÁFICO ESTADÍSTICAS -->
+    <record id="view_fuel_performance_stats_graph" model="ir.ui.view">
+        <field name="name">fuel.performance.stats.graph</field>
+        <field name="model">fuel.performance.stats</field>
+        <field name="arch" type="xml">
+            <graph string="Tendencia de Consumo Real" type="bar" sample="1">
+                <field name="date" interval="day"/>
+                <field name="real_consumption_rate" type="measure"/>
+                <field name="theoretical_rate" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- VISTA PIVOT ESTADÍSTICAS -->
+    <record id="view_fuel_performance_stats_pivot" model="ir.ui.view">
+        <field name="name">fuel.performance.stats.pivot</field>
+        <field name="model">fuel.performance.stats</field>
+        <field name="arch" type="xml">
+            <pivot string="Análisis de Rendimiento">
+                <field name="vehicle_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="real_consumption_rate" type="measure"/>
+                <field name="theoretical_rate" type="measure"/>
+                <field name="deviation_percentage" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <!-- ACCIÓN PARA VER GRÁFICO FILTRADO POR VEHÍCULO -->
+    <record id="action_fuel_performance_stats_graph" model="ir.actions.act_window">
+        <field name="name">Gráfico de Rendimiento</field>
+        <field name="res_model">fuel.performance.stats</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="domain">[('vehicle_id', '=', active_id)]</field>
+        <field name="context">{'search_default_vehicle_id': active_id}</field>
+    </record>
+
+    <!-- VISTA DE PESTAÑA EN VEHÍCULO -->
+    <record id="view_combustible_vehicle_form_efficiency" model="ir.ui.view">
+        <field name="name">combustible.vehicle.form.efficiency</field>
+        <field name="model">combustible.vehicle</field>
+        <field name="inherit_id" ref="combustible1.view_combustible_vehicle_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="📈 Análisis de Eficiencia" name="efficiency_analysis">
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <div class="card shadow-sm border-0 mb-3" style="border-radius: 15px; background: #f8f9fa;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-primary"><i class="fa fa-tachometer me-2"></i>Indicadores Actuales de Campo</h5>
+                                    <group>
+                                        <field name="avg_real_consumption" readonly="1" string="Consumo Real (Promedio)"/>
+                                        <field name="consumption_rate" readonly="1" string="Consumo Teórico (Manual)"/>
+                                        <field name="performance_status" widget="badge" 
+                                               decoration-success="performance_status == 'excellent'" 
+                                               decoration-info="performance_status == 'normal'"
+                                               decoration-warning="performance_status == 'warning'"
+                                               decoration-danger="performance_status == 'critical'"/>
+                                    </group>
+                                    <div class="mt-2 text-center">
+                                        <button name="action_update_performance_stats" string="🔄 Recalcular" type="object" class="btn btn-outline-info btn-sm me-2"/>
+                                        <button name="%(action_fuel_performance_stats_graph)d" string="📊 Ver Historial Gráfico" type="action" class="btn btn-primary btn-sm"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="alert alert-info" style="border-radius: 15px;">
+                                <strong>¿Cómo se calcula esto?</strong><br/>
+                                El sistema analiza los últimos 10 cierres de jornada. 
+                                Divide el total de galones entregados entre las horas o km trabajados. 
+                                La diferencia entre lo que dice el manual y lo que se gasta en campo define tu eficiencia.
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="mt-4 mb-3">Historial de Rendimiento (Tendencia)</h4>
+                    <field name="performance_history_ids" readonly="1">
+                        <list create="false" delete="false" edit="false">
+                            <field name="date" string="Cálculo"/>
+                            <field name="total_usage" string="Hrs/KM"/>
+                            <field name="total_fuel_added" string="Galones"/>
+                            <field name="real_consumption_rate" string="Real (GPH/KM)"/>
+                            <field name="theoretical_rate" string="Teórico"/>
+                            <field name="deviation_percentage" widget="badge" 
+                                   decoration-success="deviation_percentage &lt;= 0"
+                                   decoration-warning="deviation_percentage &gt; 0 and deviation_percentage &lt; 20"
+                                   decoration-danger="deviation_percentage &gt;= 20"
+                                   string="Desvío %"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form_l10n_pe_sunat" model="ir.ui.view">
+        <field name="name">purchase.order.form.l10n.pe.sunat</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_ref']" position="after">
+                <field name="l10n_latam_document_type_id" 
+                       invisible="country_code != 'PE'"
+                       options="{'no_create': True, 'no_open': True}"/>
+                <field name="l10n_latam_document_number" 
+                       invisible="country_code != 'PE' or not l10n_latam_document_type_id"
+                       placeholder="F001-00000001"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

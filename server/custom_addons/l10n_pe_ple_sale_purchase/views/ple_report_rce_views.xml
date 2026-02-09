@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <!-- SIRE Report -->
+    <record id="l10n_pe_ple_report_rce_form" model="ir.ui.view">
+        <field name="name">SIRE report</field>
+        <field name="model">l10n_pe.ple.report.rce</field>
+        <field name="inherit_id" ref="l10n_pe_ple_reports.l10n_pe_ple_report_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook//page[@id='line_tab']//field[@name='line_ids']" position="replace">
+                <field name="line_ids">
+                    <list string="SIRE Items">
+                        <!-- Displayed fields -->
+                        <field name="period" string="Period" optional="hide" />
+                        <field name="cuo_number" string="CUO" />
+                        <field name="cuo_sequence" string="Seq" />
+                        <field name="invoice_date" string="Date" />
+                        <field name="invoice_date_due" string="Date Due" optional="hide" />
+                        <field name="document_type" string="Type" />
+                        <field name="invoice_serie" string="Serie" />
+                        <field name="invoice_number" string="Number" />
+                        <field name="partner_document_type" string="Type" />
+                        <field name="partner_document_number" string="Doc. Number" />
+                        <field name="partner_name" string="Client" />
+                        <!-- <field name="amount_exportation" string="Exportation" sum="Exportation" optional="hide" /> -->
+                        <!-- <field name="amount_base" string="Base" sum="Base" />
+                        <field name="amount_discount_base" string="Discount base" sum="Discount base" optional="hide" />
+                        <field name="amount_igv" string="IGV" sum="IGV" />
+                        <field name="amount_discount_igv" string="Discount IGV" sum="Discount IGV" optional="hide" />
+                        <field name="amount_exonerated" string="Exonerated" sum="Exonerated" optional="hide" />
+                        <field name="amount_unaffected" string="Unaffected" sum="Unaffected" optional="hide" />
+                        <field name="amount_isc" string="ISC" sum="ISC" optional="hide" />
+                        <field name="amount_icbper" string="ICBPER" sum="ICBPER" />
+                        <field name="amount_others" string="Other" sum="Other" optional="hide" />
+                        <field name="amount_total" string="Total" sum="Total" />
+                        <field name="currency_name" string="Currency" />
+                        <field name="currency_rate" string="Rate" optional="hide" />
+                        <field name="reversed_date" string="Date" optional="hide" />
+                        <field name="reversed_type" string="Type" optional="hide" />
+                        <field name="reversed_serie" string="Serie" optional="hide" />
+                        <field name="reversed_number" string="Number" optional="hide" />
+                        <field name="state_line" string="State" widget="badge" decoration-success="state_line == '1'" decoration-danger="state_line == '2'" decoration-info="state_line == '8'" decoration-warning="state_line == '9'" />
+                        <field name="move_id" invisible="True" />
+                        <field name="move_line_id" invisible="True" />
+                        <field name="date_to" invisible="True" />
+                        <field name="state" string="Report state" widget="badge" decoration-success="state == 'posted'" decoration-info="state == 'draft'" decoration-warning="state == 'in_progress'" invisible="True" />
+                        <field name="manual" optional="hide" readonly="True" force_save="True" /> -->
+                    </list>
+                    <form>
+                        <group>
+                            <group>
+                                <field name="move_id" required='True' string="Invoice" domain="[('move_type','in',['out_invoice','out_refund','out_receipt']),('state','!=','draft'),('date','&lt;=',date_to),('name','!=','/')]" />
+                                <field name="move_line_id" invisible="True" />
+                                <field name="date_to" invisible="True" />
+                                <field name="cuo_number" string="CUO" />
+                                <field name="cuo_sequence" string="Seq" />
+                            </group>
+                            <group>
+                                <field name="company_id" />
+                                <field name="period" string="Period" />
+                                <field name="state_line" string="State" widget="badge" decoration-success="state_line == '1'" decoration-danger="state_line == '2'" decoration-info="state_line == '8'" decoration-warning="state_line == '9'" />
+                                <field name="state" widget="badge" decoration-success="state == 'posted'" decoration-info="state == 'draft'" decoration-warning="state == 'in_progress'" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="invoice_data" string="Invoice Data">
+                                <group>
+                                    <group>
+                                        <field name="invoice_date" string="Date" />
+                                        <field name="invoice_date_due" string="Date Due" />
+                                        <field name="document_type" string="Type" />
+                                        <field name="invoice_serie" string="Serie" />
+                                        <field name="invoice_number" string="Number" />
+                                        <field name="partner_document_type" string="Type" />
+                                        <field name="partner_document_number" string="Doc. Number" />
+                                        <field name="partner_name" string="Client" />
+                                        <field name="currency_name" string="Currency" />
+                                        <field name="currency_rate" string="Rate" />
+                                    </group>
+                                    <group>
+                                        <!-- <field name="amount_exportation" string="Exportation" sum="Exportation" /> -->
+                                        <!-- <field name="amount_base" string="Base" sum="Base" />
+                                        <field name="amount_discount_base" string="Discount base" sum="Discount base" />
+                                        <field name="amount_igv" string="IGV" sum="IGV" />
+                                        <field name="amount_discount_igv" string="Discount IGV" sum="Discount IGV" />
+                                        <field name="amount_exonerated" string="Exonerated" sum="Exonerated" />
+                                        <field name="amount_unaffected" string="Unaffected" sum="Unaffected" />
+                                        <field name="amount_isc" string="ISC" sum="ISC" />
+                                        <field name="amount_icbper" string="ICBPER" sum="ICBPER" />
+                                        <field name="amount_others" string="Other" sum="Other" />
+                                        <field name="amount_total" string="Total" sum="Total" /> -->
+                                    </group>
+                                </group>
+                            </page>
+                            <page name="reversed_data" string="Credit/Debit note data">
+                                <group>
+                                    <group>
+                                        <field name="reversed_date" string="Date" />
+                                        <field name="reversed_type" string="Type" />
+                                        <field name="reversed_serie" string="Serie" />
+                                        <field name="reversed_number" string="Number" />
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </form>
+                </field>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="l10n_pe_ple_report_rce_action" model="ir.actions.act_window">
+        <field name="name">SIRE RCE reports</field>
+        <field name="res_model">l10n_pe.ple.report.rce</field>
+        <field name="view_mode">list,form</field>
+        <!-- <field name="search_view_id" ref="l10n_pe_ple_reports.view_l10n_pe_ple_report_filter" /> -->
+        <field name="view_ids" eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('l10n_pe_ple_reports.l10n_pe_ple_report_tree')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('l10n_pe_ple_report_rce_form')})]" />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_ple_report">
+            No SIRE report found
+            </p>
+            <p>
+            Let's create a SIRE report.
+            </p>
+        </field>
+    </record>
+
+    <!-- SIRE Report Lines -->
+    <record id="l10n_pe_ple_report_line_rce_tree" model="ir.ui.view">
+        <field name="name">SIRE reports lines</field>
+        <field name="model">l10n_pe.ple.report.line.rce</field>
+        <field name="arch" type="xml">
+            <list string="SIRE report details" sample="1" editable="bottom" multi_edit="1">
+                <field name="company_id" optional="hide" />
+                <field name="report_id" invisible="True" />
+                <field name="move_id" required='True' string="Invoice" domain="[('move_type','!=',['out_invoice','out_refund','out_receipt']),('state','!=','draft'),('date','&lt;=',date_to),('name','!=','/')]" />
+                <field name="move_line_id" invisible="True" />
+                <field name="date_to" invisible="True" />
+                <field name="period" string="Period" optional="hide" />
+                <field name="cuo_number" string="CUO" />
+                <field name="cuo_sequence" string="Seq" />
+                <field name="invoice_date" string="Date" />
+                <field name="invoice_date_due" string="Date Due" optional="hide" />
+                <field name="document_type" string="Type" />
+                <field name="invoice_serie" string="Serie" />
+                <field name="invoice_number" string="Number" />
+                <field name="partner_document_type" string="Type" />
+                <field name="partner_document_number" string="Doc. Number" />
+                <field name="partner_name" string="Client" />
+                <!-- <field name="amount_exportation" string="Exportation" sum="Exportation" optional="hide" /> -->
+                <!-- <field name="amount_base" string="Base" sum="Base" />
+              <field name="amount_discount_base" string="Discount base" sum="Discount base" optional="hide" />
+              <field name="amount_igv" string="IGV" sum="IGV" />
+              <field name="amount_discount_igv" string="Discount IGV" sum="Discount IGV" optional="hide" />
+              <field name="amount_exonerated" string="Exonerated" sum="Exonerated" optional="hide" />
+              <field name="amount_unaffected" string="Unaffected" sum="Unaffected" optional="hide" />
+              <field name="amount_isc" string="ISC" sum="ISC" optional="hide" />
+              <field name="amount_icbper" string="ICBPER" sum="ICBPER" />
+              <field name="amount_others" string="Other" sum="Other" optional="hide" />
+              <field name="amount_total" string="Total" sum="Total" />
+              <field name="currency_name" string="Currency" optional="show" />
+              <field name="currency_rate" string="Rate" optional="show" />
+              <field name="reversed_date" string="Date" optional="show" />
+              <field name="reversed_type" string="Type" optional="show" />
+              <field name="reversed_serie" string="Serie" optional="show" />
+              <field name="reversed_number" string="Number" optional="show" />
+              <field name="state_line" string="State" widget="badge" decoration-success="state_line == '1'" decoration-danger="state_line == '2'" decoration-info="state_line == '8'" decoration-warning="state_line == '9'" />
+              <field name="state" string="Report state" widget="badge" decoration-success="state == 'posted'" decoration-info="state == 'draft'" decoration-warning="state == 'in_progress'" />
+              <field name="manual" string="Manual" optional="show" readonly="True" force_save="1" /> -->
+            </list>
+        </field>
+    </record>
+
+    <record id="l10n_pe_ple_report_line_rce_action" model="ir.actions.act_window">
+        <field name="name">SIRE RCE report lines</field>
+        <field name="res_model">l10n_pe.ple.report.line.rce</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="l10n_pe_ple_reports.view_l10n_pe_ple_report_line_filter" />
+        <field name="view_ids" eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('l10n_pe_ple_report_line_rce_tree')})]" />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_ple_report">
+          No SIRE report lines found
+            </p>
+            <p>
+          Let's create a new line.
+            </p>
+        </field>
+    </record>
+
+    <!-- SIRE Report Files -->
+    <record id="ple_report_file_rce_action" model="ir.actions.act_window">
+        <field name="name">SIRE report files</field>
+        <field name="res_model">ple.report.file.rce</field>
+        <field name="view_mode">list</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('l10n_pe_ple_reports.ple_report_file_tree')})]" />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_ple_report">
+            No SIRE report files found
+            </p>
+        </field>
+    </record>
+
+</odoo>

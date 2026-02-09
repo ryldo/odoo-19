@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+  <t t-name="l10n_pe_edi_odoofact_pos.PaymentInvoiceJournal">
+    <div class="journal-buttons d-flex flex-column flex-wrap">
+      <div
+          class="button paymentmethod btn btn-light btn-lg lh-lg flex-fill"
+          t-att-class="{ 'highlight text-bg-primary': isSelected}"
+          t-on-click="() => this.setJournal(props.paymentInvoiceJournal)">
+          <i class="fa fa-file-text-o" aria-hidden="true" style="margin-right: 8px;"></i>
+          <span t-esc="name" />
+      </div>
+    </div>
+  </t>
+</templates>

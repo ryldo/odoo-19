@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_combustible_vehicle_form" model="ir.ui.view">
+        <field name="name">combustible.vehicle.form</field>
+        <field name="model">combustible.vehicle</field>
+        <field name="arch" type="xml">
+            <form string="Registrar Nuevo Vehículo">
+                <sheet>
+
+                    <div class="oe_title">
+                        <label for="name" string="Nombre de la Unidad"/>
+                        <h1><field name="name" placeholder="Ej. VOLQUETE CAT 01"/></h1>
+                        <label for="license_plate" string="Placa / Código Interno"/>
+                        <h2 class="o_row">
+                            <field name="license_plate" placeholder="ABC-123"/>
+                        </h2>
+                    </div>
+
+                    <group>
+                        <group string="Especificaciones de la Unidad" name="general_info">
+                            <field name="brand" placeholder="Ej. Caterpillar"/>
+                            <field name="serial_number" placeholder="N° de Serie/Motor"/>
+                            <field name="owner" placeholder="Ej. MCA"/>
+                            <field name="transit_type"/>
+                        </group>
+                        <group string="Configuración de Suministro" name="tech_specs">
+                            <field name="fuel_type_id" placeholder="Ej: 0002 PETROLEO"/>
+                            <field name="fuel_location_id" options="{'no_create': True}"/>
+                            <field name="tank_capacity" string="Capacidad de Tanque (Gl)"/>
+                            <field name="consumption_rate" string="Factor (Gl/Hora o Gl/100km)"/>
+                            <field name="min_alert" widget="progressbar" options="{'current_value': 'current_fuel', 'max_value': 'tank_capacity'}"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Estado Actual e Inventario" name="current_status">
+                            <group>
+                                <group string="Mediciones">
+                                    <field name="measurement_type" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="current_reading" string="LECTURA ACTUAL" decoration-bf="1"/>
+                                </group>
+                                <group string="Reporte de Tanque">
+                                    <field name="current_fuel" string="GALONES ACTUALES EN TANQUE" decoration-danger="current_fuel &lt; min_alert" decoration-success="current_fuel &gt; min_alert" decoration-bf="1"/>
+                                    <div colspan="2" class="alert alert-warning" role="alert" invisible="current_fuel &gt; min_alert">
+                                        <strong>¡Alerta!</strong> El combustible está por debajo del mínimo configurado.
+                                    </div>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_combustible_vehicle_kanban" model="ir.ui.view">
+        <field name="name">combustible.vehicle.kanban</field>
+        <field name="model">combustible.vehicle</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile" archivable="false" sample="1">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="brand"/>
+                <field name="current_fuel"/>
+                <field name="tank_capacity"/>
+                <field name="fuel_percentage"/>
+                <field name="min_alert"/>
+                <templates>
+                    <t t-name="card">
+                        <div t-attf-class="oe_kanban_global_click ui-card p-3 mb-3 shadow-sm border-0" style="border-radius: 20px; min-height: 380px; width: 280px; background: white; position: relative;">
+                            <!-- Punto de Estado Superior -->
+                            <div style="position: absolute; top: 10px; right: 10px; width: 15px; height: 15px; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 5px rgba(0,0,0,0.1);"
+                                 t-attf-style="background-color: #{record.current_fuel.raw_value &lt; record.min_alert.raw_value ? '#ff5c5c' : '#52d869'};">
+                            </div>
+
+                            <div class="text-center mb-3">
+                                <h4 class="fw-bold mb-0 text-dark"><field name="name"/></h4>
+                                <small class="text-uppercase text-muted" style="letter-spacing: 1px;"><field name="brand"/></small>
+                            </div>
+
+                            <!-- Contenedor del Tanque (Cápsula) -->
+                            <div class="tank-container" style="position: relative; height: 200px; width: 120px; margin: 0 auto; border: 3px solid #f0f0f0; border-radius: 60px; background: white; overflow: hidden; box-shadow: inset 0 0 10px rgba(0,0,0,0.05);">
+                                <!-- Líneas de Nivel -->
+                                <div style="position: absolute; top: 0; right: 5px; font-size: 10px; color: #ccc;">100%</div>
+                                <div style="position: absolute; top: 50%; right: 5px; font-size: 10px; color: #ccc; border-top: 1px solid #eee; width: 80%;">50%</div>
+                                <div style="position: absolute; bottom: 25%; right: 5px; font-size: 10px; color: #ccc; border-top: 1px solid #eee; width: 80%;">25%</div>
+
+                                <!-- Fluido de Combustible -->
+                                <div class="fuel-fluid" 
+                                     t-attf-style="position: absolute; bottom: 0; left: 0; right: 0; transition: height 1s ease-in-out; 
+                                                 height: #{record.fuel_percentage.raw_value}%; 
+                                                 background: #{record.current_fuel.raw_value &lt; record.min_alert.raw_value ? 'linear-gradient(180deg, #ff7e7e 0%, #ff5c5c 100%)' : (record.fuel_percentage.raw_value &lt; 25 ? 'linear-gradient(180deg, #ffd93d 0%, #ffc107 100%)' : 'linear-gradient(180deg, #52d869 0%, #43a047 100%)')};">
+                                </div>
+
+                                <!-- Burbuja de Galones -->
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; border-radius: 12px; padding: 8px 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); z-index: 10; text-align: center; min-width: 60px;">
+                                    <div class="fw-bold text-dark" style="font-size: 18px;"><field name="current_fuel"/></div>
+                                    <div class="text-muted text-uppercase" style="font-size: 9px; font-weight: bold;">gl</div>
+                                </div>
+                            </div>
+
+                            <!-- Alerta de Mínimo -->
+                            <div t-if="record.current_fuel.raw_value &lt; record.min_alert.raw_value" 
+                                 class="mt-4 text-center" 
+                                 style="background: #fff3cd; color: #856404; padding: 8px; border-radius: 10px; font-size: 12px; font-weight: bold; border: 1px solid #ffeeba;">
+                                <i class="fa fa-warning me-1"></i> Por debajo del mínimo
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_combustible_vehicle_tree" model="ir.ui.view">
+        <field name="name">combustible.vehicle.tree</field>
+        <field name="model">combustible.vehicle</field>
+        <field name="arch" type="xml">
+            <list string="Vehículos">
+                <field name="name" class="fw-bold"/>
+                <field name="license_plate"/>
+                <field name="brand"/>
+                <field name="measurement_type"/>
+                <field name="current_fuel" string="Combustible (Gal)" decoration-danger="current_fuel &lt; min_alert" decoration-success="current_fuel &gt; min_alert" widget="badge"/>
+                <field name="current_reading" string="Última Lectura"/>
+                <field name="min_alert" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_combustible_vehicle" model="ir.actions.act_window">
+        <field name="name">Panel de Vehículos</field>
+        <field name="res_model">combustible.vehicle</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Cree su primer vehículo para ver el estado del tanque.
+            </p>
+        </field>
+    </record>
+</odoo>
