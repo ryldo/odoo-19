@@ -1,0 +1,63 @@
+.o_helpdesk_dashboard {
+    background-color: #f0f2f5 !important;
+}
+
+.o_helpdesk_banner {
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.o_helpdesk_banner_table .btn {
+    border-radius: 10px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.o_helpdesk_banner_table .btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.o_helpdesk_banner_table .btn-primary {
+    background-color: #007bff;
+    border: none;
+}
+
+.o_helpdesk_banner_table .btn-light {
+    background-color: #f8f9fa;
+    color: #495057;
+}
+
+.o_highlight {
+    font-family: 'Inter', sans-serif;
+    letter-spacing: -0.5px;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border-radius: 12px !important;
+}
+
+.fs-2 {
+    font-size: 2.2rem !important;
+    line-height: 1;
+}
+
+.opacity-75 {
+    opacity: 0.8 !important;
+}
+
+.bg-100 {
+    background-color: #f8f9fa !important;
+}
+
+.o_helpdesk_banner_table td {
+    border: none !important;
+}
+
+/* Badge Enterprise Stars */
+.o_helpdesk_banner_table small {
+    font-size: 0.7rem;
+    font-family: 'Segoe UI Emoji', sans-serif;
+}

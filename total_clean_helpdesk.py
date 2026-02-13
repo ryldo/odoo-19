@@ -1,54 +1,47 @@
-import psycopg2
+import xmlrpc.client
 
-conn = psycopg2.connect(
-    host="localhost",
-    port=5432,
-    database="UPGRADE",
-    user="openpg",
-    password="openpgpwd"
-)
+url = "http://localhost:8069"
+db = "upgrade"  # Corregido a minusculas
+username = "admin"
+password = "admin" # Probaremos admin/admin primero, si falla probaremos openpgpwd
 
-cur = conn.cursor()
+try:
+    print(f"Conectando a {url} DB: {db}...")
+    common = xmlrpc.client.ServerProxy('{}/xmlrpc/2/common'.format(url))
+    
+    # Intentar autenticar con admin/admin
+    uid = common.authenticate(db, username, password, {})
+    
+    # Si falla, intentar con admin/openpgpwd
+    if not uid:
+        print("Fallo admin/admin. Probando admin/openpgpwd...")
+        password = "openpgpwd"
+        uid = common.authenticate(db, username, password, {})
 
-print("=== LIMPIEZA TOTAL DE HELPDESK ===\n")
+    if uid:
+        print(f"¡Conectado exitosamente con UID {uid}!")
+        models = xmlrpc.client.ServerProxy('{}/xmlrpc/2/object'.format(url))
+        
+        # Lista de modulos a buscar y eliminar
+        target_modules = ['support_tickets', 'helpdesk']
+        
+        for mod_name in target_modules:
+            print(f"Buscando modulo: {mod_name}...")
+            # Buscar si esta instalado
+            module_ids = models.execute_kw(db, uid, password, 'ir.module.module', 'search', [[['name', '=', mod_name], ['state', '=', 'installed']]])
+            
+            if module_ids:
+                print(f"Encontrado {mod_name} (ID: {module_ids}). Desinstalando...")
+                try:
+                    models.execute_kw(db, uid, password, 'ir.module.module', 'button_immediate_uninstall', [module_ids])
+                    print(f"¡{mod_name} desinstalado correctamente!")
+                except Exception as e:
+                     print(f"Error al desinstalar {mod_name}: {e}")
+            else:
+                print(f"El modulo '{mod_name}' no aparece como 'instalado'.")
 
-# 1. Eliminar TODAS las vistas relacionadas con helpdesk.ticket
-print("1. Eliminando vistas de helpdesk.ticket...")
-cur.execute("""
-    DELETE FROM ir_ui_view 
-    WHERE model = 'helpdesk.ticket'
-""")
-print(f"   ✓ {cur.rowcount} vistas eliminadas")
+    else:
+        print("Error de autenticacion: No se pudo conectar con admin/admin ni admin/openpgpwd.")
 
-# 2. Eliminar todas las acciones
-print("\n2. Eliminando acciones...")
-cur.execute("""
-    DELETE FROM ir_act_window 
-    WHERE res_model = 'helpdesk.ticket'
-""")
-print(f"   ✓ {cur.rowcount} acciones eliminadas")
-
-# 3. Eliminar TODOS los datos del módulo
-print("\n3. Eliminando datos del módulo...")
-cur.execute("""
-    DELETE FROM ir_model_data 
-    WHERE module = 'helpdesk_community'
-""")
-print(f"   ✓ {cur.rowcount} registros eliminados")
-
-# 4. Marcar módulo como no instalado
-print("\n4. Marcando módulo como no instalado...")
-cur.execute("""
-    UPDATE ir_module_module 
-    SET state = 'uninstalled' 
-    WHERE name = 'helpdesk_community'
-""")
-print(f"   ✓ Módulo marcado como no instalado")
-
-conn.commit()
-print("\n=== LIMPIEZA COMPLETADA ===")
-print("\nCierra COMPLETAMENTE tu navegador y vuelve a abrirlo")
-print("Luego instala el módulo nuevamente")
-
-cur.close()
-conn.close()
+except Exception as e:
+    print(f"Error critico: {e}")

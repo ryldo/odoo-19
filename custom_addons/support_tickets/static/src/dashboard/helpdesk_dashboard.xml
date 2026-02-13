@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="support_tickets.HelpdeskDashboard">
+        <div class="o_helpdesk_dashboard p-0 overflow-auto h-100 bg-view">
+            <!-- Banner principal (Enterprise Style) -->
+            <div t-if="state.stats" class="o_helpdesk_banner align-items-start flex-column flex-lg-row flex-shrink-0 d-flex py-4 border-bottom bg-view shadow-sm container-fluid">
+
+                <!-- Columna 1: Mis Tickets -->
+                <div class="w-100 border-end pe-lg-4 ps-lg-4">
+                    <table class="o_helpdesk_banner_table table table-sm table-borderless h-100 mb-0 text-center">
+                        <tbody>
+                            <tr>
+                                <td class="o_text py-2 text-start align-middle">
+                                    <h3 class="o_highlight fw-bold text-primary mb-0">Mis tickets</h3>
+                                    <span class="text-muted">Tickets abiertos</span>
+                                </td>
+                                <td class="p-1">
+                                    <div t-on-click="() => this.openTickets('all')" class="btn btn-primary w-100 h-100 p-3 shadow-sm border-0 d-flex flex-column justify-content-center align-items-center">
+                                        <span class="fs-2 fw-bold" t-esc="state.stats.my_all.count"/>
+                                        <span class="small">Tickets</span>
+                                    </div>
+                                </td>
+                                <td class="p-1">
+                                    <div t-on-click="() => this.openTickets('high')" class="btn btn-primary w-100 h-100 p-3 shadow-sm border-0 d-flex flex-column justify-content-center align-items-center opacity-75 position-relative">
+                                        <span class="fs-2 fw-bold" t-esc="state.stats.my_high.count"/>
+                                        <span class="small text-truncate">Alta Prioridad</span>
+                                        <small class="position-absolute top-0 end-0 p-1 text-warning">⭐⭐</small>
+                                    </div>
+                                </td>
+                                <td class="p-1">
+                                    <div t-on-click="() => this.openTickets('urgent')" class="btn btn-primary w-100 h-100 p-3 shadow-sm border-0 d-flex flex-column justify-content-center align-items-center opacity-75 position-relative">
+                                        <span class="fs-2 fw-bold" t-esc="state.stats.my_urgent.count"/>
+                                        <span class="small">Urgente</span>
+                                        <small class="position-absolute top-0 end-0 p-1 text-warning">⭐⭐⭐</small>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="small text-muted">
+                                <td class="text-start py-2">Promedio de horas disponibles</td>
+                                <td class="bg-light rounded p-2">30:00</td>
+                                <td class="bg-light rounded p-2">10:00</td>
+                                <td class="bg-light rounded p-2">15:00</td>
+                            </tr>
+                            <tr class="small text-muted">
+                                <td class="text-start py-2 text-primary fw-bold">Tickets hoy logrados</td>
+                                <td class="bg-warning bg-opacity-25 rounded p-2 text-dark">4</td>
+                                <td class="bg-warning bg-opacity-25 rounded p-2 text-dark">2</td>
+                                <td class="bg-warning bg-opacity-25 rounded p-2 text-dark">1</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Columna 2: Mi Desempeño -->
+                <div class="w-100 mt-3 mt-lg-0 ps-lg-4 pe-lg-4">
+                    <table class="o_helpdesk_banner_table table table-sm table-borderless h-100 mb-0 text-center">
+                        <tbody>
+                            <tr>
+                                <td class="o_text py-2 text-start align-middle">
+                                    <h3 class="o_highlight fw-bold text-success mb-0">Mi desempeño</h3>
+                                    <span class="text-muted">Hoy</span>
+                                </td>
+                                <td class="p-1">
+                                    <div class="btn btn-light bg-100 w-100 h-100 p-3 shadow-sm border-0 d-flex flex-column justify-content-center align-items-center">
+                                        <h2 class="mb-0 fw-bold" t-esc="state.stats.today.count"/>
+                                        <span class="small text-muted">Tickets Cerrados</span>
+                                    </div>
+                                </td>
+                                <td class="p-1">
+                                    <div class="btn btn-light bg-100 w-100 h-100 p-3 shadow-sm border-0 d-flex flex-column justify-content-center align-items-center">
+                                        <h2 class="mb-0 fw-bold" t-esc="state.stats.today.success + '%'"/>
+                                        <span class="small text-muted text-wrap">Tasa De Éxito Del SLA</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="small text-muted">
+                                <td class="text-start py-2">Promedio de los últimos 7 días</td>
+                                <td class="bg-success bg-opacity-50 text-white rounded p-2 fw-bold">
+                                    <t t-esc="state.stats['7days'].count"/>
+                                </td>
+                                <td class="bg-warning bg-opacity-50 text-dark rounded p-2 fw-bold">
+                                    <t t-esc="state.stats['7days'].success"/>
+%</td>
+                            </tr>
+                            <tr class="small text-muted">
+                                <td class="text-start py-2">Objetivo diario</td>
+                                <td class="bg-light rounded p-2">12</td>
+                                <td class="bg-light rounded p-2">85%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sección inferior: Atención al cliente -->
+            <div class="container-fluid p-4 bg-light bg-opacity-50 border-top mt-4">
+                <div class="row">
+                    <div class="col-md-5">
+                        <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+                            <div class="card-header bg-white border-bottom-0 pt-3 pb-0">
+                                <h5 class="fw-bold text-muted mb-0">Atención al cliente</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-4 mt-2">
+                                    <button t-on-click="() => this.openTickets('all')" class="btn btn-primary btn-sm px-3 me-3 shadow-sm">Tickets</button>
+                                    <span class="text-muted small">Tickets cerrados <b class="ms-2 text-dark fs-5">0</b>
+                                    </span>
+                                </div>
+                                <div class="row text-center mt-auto border-top pt-4 pb-2 g-0">
+                                    <div class="col">
+                                        <div class="fs-4 fw-bold">0</div>
+                                        <div class="text-muted small">Abrir</div>
+                                    </div>
+                                    <div class="col border-start">
+                                        <div class="fs-4 fw-bold text-muted opacity-50">0</div>
+                                        <div class="text-muted small">Sin asignar</div>
+                                    </div>
+                                    <div class="col border-start">
+                                        <div class="fs-4 fw-bold text-muted opacity-50">0</div>
+                                        <div class="text-muted small text-truncate">Urgente</div>
+                                    </div>
+                                    <div class="col border-start">
+                                        <div class="fs-4 fw-bold text-muted opacity-50">0</div>
+                                        <div class="text-muted small">Falló</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
