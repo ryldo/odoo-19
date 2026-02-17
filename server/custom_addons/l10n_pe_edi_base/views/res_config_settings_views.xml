@@ -12,7 +12,7 @@
                     <block title="Electronic documents configuration" name="l10n_pe_edi_base_settings" id="l10n_pe_edi_base_settings">
                         <setting id="odoofact_einvoicing_pse" help="Select your PSE / OSE provider">
                             <field name="l10n_pe_edi_send_invoice"/>
-                            <field invisible="l10n_pe_edi_send_invoice == False" name="l10n_pe_edi_ose_id" required="l10n_pe_edi_send_invoice == True" options="{'no_create': True, 'no_create_edit': True}" />
+                            <field invisible="l10n_pe_edi_send_invoice == False" name="l10n_pe_edi_ose_id" required="False" options="{'no_create': True, 'no_create_edit': True}" />
                             <div class="mt8" invisible="l10n_pe_edi_send_invoice == False">
                                 <button name="%(l10n_pe_edi_base.l10n_pe_edi_shop_action)d" icon="oi-arrow-right" type="action" string="Configure Shops and Tokens" class="btn-link" />
                             </div>
@@ -32,11 +32,11 @@
                         <setting id="odoofact_einvoicing_cron" string="Send e-documents automatically" help="Choose the period to send e-documents" invisible="not l10n_pe_edi_send_invoice">
                             <div class="text-nowrap fw-bold">
                                 Interval Unit for sending 
-                                <field name="l10n_pe_edi_send_invoice_interval_unit" required="l10n_pe_edi_send_invoice"/>
+                                <field name="l10n_pe_edi_send_invoice_interval_unit" required="False"/>
                             </div>
                             <div class="text-nowrap fw-bold">
                                 Next Execution 
-                                <field name="l10n_pe_edi_send_invoice_next_execution_date" required="l10n_pe_edi_send_invoice"/>
+                                <field name="l10n_pe_edi_send_invoice_next_execution_date" required="False"/>
                             </div>
                         </setting>
                     </block>

@@ -7,8 +7,8 @@ from odoo.exceptions import ValidationError
 class ResConfigSettings(models.TransientModel):
     _inherit = 'res.config.settings'
 
-    fiscalyear_last_day = fields.Integer(related='company_id.fiscalyear_last_day', required=True, readonly=False)
-    fiscalyear_last_month = fields.Selection(related='company_id.fiscalyear_last_month', required=True, readonly=False)
+    fiscalyear_last_day = fields.Integer(related='company_id.fiscalyear_last_day', readonly=False)
+    fiscalyear_last_month = fields.Selection(related='company_id.fiscalyear_last_month', readonly=False)
     use_anglo_saxon = fields.Boolean(string='Anglo-Saxon Accounting', related='company_id.anglo_saxon_accounting', readonly=False)
     invoicing_switch_threshold = fields.Date(string="Invoicing Switch Threshold", related='company_id.invoicing_switch_threshold', readonly=False)
     group_fiscal_year = fields.Boolean(string='Fiscal Years', implied_group='account_accountant.group_fiscal_year')
@@ -39,12 +39,12 @@ class ResConfigSettings(models.TransientModel):
     )
     generate_deferred_expense_entries_method = fields.Selection(
         related='company_id.generate_deferred_expense_entries_method',
-        readonly=False, required=True,
+        readonly=False,
         help='Method used to generate deferred entries',
     )
     deferred_expense_amount_computation_method = fields.Selection(
         related='company_id.deferred_expense_amount_computation_method',
-        readonly=False, required=True,
+        readonly=False,
         help='Method used to compute the amount of deferred entries',
     )
 
@@ -63,12 +63,12 @@ class ResConfigSettings(models.TransientModel):
     )
     generate_deferred_revenue_entries_method = fields.Selection(
         related='company_id.generate_deferred_revenue_entries_method',
-        readonly=False, required=True,
+        readonly=False,
         help='Method used to generate deferred entries',
     )
     deferred_revenue_amount_computation_method = fields.Selection(
         related='company_id.deferred_revenue_amount_computation_method',
-        readonly=False, required=True,
+        readonly=False,
         help='Method used to compute the amount of deferred entries',
     )
 

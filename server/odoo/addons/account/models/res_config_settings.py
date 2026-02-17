@@ -52,7 +52,6 @@ class ResConfigSettings(models.TransientModel):
         string='Default Sales Price Include',
         related='company_id.account_price_include',
         readonly=False,
-        required=True,
         help="Default on whether the sales price used on the product and invoices with this Company includes its taxes."
     )
 
