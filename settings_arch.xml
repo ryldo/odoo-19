@@ -1,0 +1,2117 @@
+<form string="Settings" class="oe_form_configuration" js_class="base_settings">
+                    <field name="is_root_company" invisible="1"/>
+                    <app data-string="General Settings" string="General Settings" name="general_settings" logo="/base/static/description/settings.png">
+
+                        <div id="invite_users">
+                            <block title="Users" name="users_setting_container">
+                                <setting id="invite_users_setting">
+                                    <widget name="res_config_invite_users"/>
+                                </setting>
+                                <setting id="active_user_setting">
+                                    <span class="fa fa-lg fa-users" aria-label="Number of active users"/>
+                                    <field name="active_user_count" class="w-auto ps-3 fw-bold"/>
+                                    <span class="o_form_label" invisible="active_user_count &gt; 1">
+                                        Active User
+                                    </span>
+                                    <span class="o_form_label" invisible="active_user_count &lt;= 1">
+                                        Active Users
+                                    </span>
+                                    <widget name="documentation_link" path="/applications/general/users.html" icon="fa-question-circle"/>
+                                    <br/>
+                                    <button name="70" icon="oi-arrow-right" type="action" string="Manage Users" class="btn-link o_web_settings_access_rights"/>
+                                </setting>
+                            </block>
+                        </div>
+
+                        <div id="languages">
+                            <block title="Languages" name="languages_setting_container">
+                                <setting id="languages_setting">
+                                    <!-- TODO This is not an ideal solution but it looks ok on the interface -->
+                                    <div class="w-50">
+                                        <field name="language_count" class="w-auto ps-1 fw-bold"/>
+                                        <span class="o_form_label" invisible="language_count &gt; 1">
+                                            Language
+                                        </span>
+                                        <span class="o_form_label" invisible="language_count &lt;= 1">
+                                            Languages
+                                        </span>
+                                    </div>
+                                    <div class="mt8">
+                                        <button name="44" icon="oi-arrow-right" type="action" string="Add Languages" class="btn-link"/>
+                                    </div>
+                                    <div class="mt8" groups="base.group_no_one">
+                                        <button name="54" icon="oi-arrow-right" type="action" string="Manage Languages" class="btn-link"/>
+                                    </div>
+                                </setting>
+                            </block>
+                        </div>
+
+                        <div id="companies">
+                            <block title="Companies" name="companies_setting_container">
+                                <field name="company_id" invisible="1"/>
+                                <setting id="company_details_settings">
+                                    <field name="company_name" nolabel="1" class="fw-bold"/>
+                                    <br/>
+                                    <field name="company_informations" class="text-muted" style="width: 90%;"/>
+                                    <br/>
+                                    <button name="open_company" icon="oi-arrow-right" type="object" string="Update Info" class="btn-link"/>
+                                </setting>
+                                <setting id="companies_setting">
+                                    <field name="company_count" nolabel="1" class="w-auto ps-1 fw-bold"/>
+                                    <span class="o_form_label" invisible="company_count &gt; 1">
+                                        Company
+                                    </span>
+                                    <span class="o_form_label" invisible="company_count &lt;= 1">
+                                        Companies
+                                    </span>
+                                    <br/>
+                                    <div class="mt8">
+                                        <button name="53" icon="oi-arrow-right" type="action" string="Manage Companies" class="btn-link"/>
+                                    </div>
+                                </setting>
+                                <setting id="document_layout_setting" string="Document Layout" help="Choose the layout of your documents" company_dependent="1">
+                                    <div class="content-group">
+                                        <div class="mt16" groups="base.group_no_one">
+                                            <label for="external_report_layout_id" string="Layout" class="col-3 col-lg-3 o_light_label"/>
+                                            <field name="external_report_layout_id" domain="[('type','=', 'qweb')]" class="oe_inline"/>
+                                        </div>
+                                            <button name="284" string="Configure Document Layout" type="action" class="oe_link" icon="oi-arrow-right" context="{'default_from_invoice': True}"/>
+                                            <br groups="base.group_no_one"/>
+                                            <button name="edit_external_header" string="Edit Layout" type="object" class="oe_link" groups="base.group_no_one" icon="oi-arrow-right"/>
+                                            <br groups="base.group_no_one"/>
+                                            <button name="79" string="Preview Document" type="action" class="oe_link" groups="base.group_no_one" icon="oi-arrow-right"/>
+                                    </div>
+                                </setting>
+                    <setting string="Email Templates" help="Customize the look and feel of automated emails" id="mail_templates_setting" groups="mail.group_mail_template_editor,base.group_system" company_dependent="1">
+                        <div class="w-50 row">
+                            <span class="d-block w-75 py-2">Button Text</span>
+                            <field name="email_primary_color" class="d-block w-25 p-0 m-0" widget="color"/>
+                        </div>
+                        <div class="w-50 row mt-1">
+                            <span class="d-block w-75 py-2">Button Color</span>
+                            <field name="email_secondary_color" class="d-block w-25 p-0 m-0" widget="color"/>
+                        </div>
+                        <button name="open_email_layout" icon="oi-arrow-right" type="object" string="Update Mail Layout" groups="base.group_no_one" class="btn-link"/>
+                        <br groups="base.group_no_one"/>
+                        <button name="open_mail_templates" icon="oi-arrow-right" type="object" string="Review All Templates" class="btn-link"/>
+                    </setting>
+                                <field name="company_id" invisible="1"/>
+                                <setting id="inter_company" string="Inter-Company Transactions" company_dependent="1" help="Create corresponding in/out orders and bills when you sell/buy between your companies" groups="base.group_multi_company" title="Configure company rules to automatically create SO/PO when one of your company sells/buys to another of your company.">
+                                    <field name="module_account_inter_company_rules" widget="upgrade_boolean"/>
+                                    <div class="content-group" invisible="not module_account_inter_company_rules" id="inter_companies_rules">
+                                        <div class="mt16 text-warning"><strong>Save</strong> this page and come back here to set up the feature.</div>
+                                    </div>
+                                </setting>
+                            </block>
+                        </div>
+                    <block title="Units of Measure" id="product_general_settings">
+                        <setting id="weight_uom_setting" string="Weight" help="Define your weight unit of measure">
+                            <field name="product_weight_in_lbs" class="o_light_label" widget="radio"/>
+                        </setting>
+                        <setting id="manage_volume_uom_setting" string="Volume" help="Define your volume unit of measure">
+                            <field name="product_volume_volume_in_cubic_feet" class="o_light_label" widget="radio"/>
+                        </setting>
+                    </block>
+                        <block title="Emails" id="emails">
+                        <setting id="email_servers_setting" title="Using your own email server is required to send/receive emails in Community and Enterprise versions. Online users already benefit from a ready-to-use email server (@mycompany.odoo.com)." documentation="/applications/general/email_communication/email_servers.html" help="Configure your own email servers">
+                            <field name="external_email_server_default"/>
+                            <div class="content-group mb-3" invisible="not external_email_server_default">
+                                <div>
+                                    <div class="mt8">
+                                        <button type="action" name="103" string="Incoming Email Servers" icon="oi-arrow-right" class="btn-link"/>
+                                    </div>
+                                    <div class="mt8">
+                                        <button type="action" name="19" string="Outgoing Email Servers" icon="oi-arrow-right" class="btn-link"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting id="email-alias-setting" string="Alias Domain" help="Use different domains for your mail aliases" company_dependent="1" documentation="/applications/general/email_communication/email_domain.html#be-spf-compliant">
+                            <span class="me-1">@</span>
+                            <field name="alias_domain_id" placeholder="e.g. mycompany.com" options="{'no_create_edit': True}"/>
+                        </setting>
+                        <setting string="Use a Gmail Server" help="Send and receive emails through your Gmail account." documentation="https://console.developers.google.com/" invisible="not external_email_server_default">
+                            <field name="module_google_gmail"/>
+                            <div class="row mt16" id="gmail_client_identifier">
+                        <label string="ID" for="google_gmail_client_identifier" class="col-lg-3 o_light_label"/>
+                        <field name="google_gmail_client_identifier" class="ms-2" placeholder="ID of your Google app"/>
+                    </div>
+                    <div class="row mt16" id="gmail_client_secret">
+                        <label string="Secret" for="google_gmail_client_secret" class="col-lg-3 o_light_label"/>
+                        <field name="google_gmail_client_secret" password="True" class="ms-2" placeholder="Secret of your Google app"/>
+                    </div>
+                </setting>
+                        <setting id="email-outlook-setting" string="Use an Outlook Server" help="Send and receive emails through your Outlook account." documentation="https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-register-app" invisible="not external_email_server_default">
+                            <field name="module_microsoft_outlook"/>
+                            <div class="row mt16" id="outlook_client_identifier">
+                        <label string="ID" for="microsoft_outlook_client_identifier" class="col-lg-3 o_light_label"/>
+                        <field name="microsoft_outlook_client_identifier" class="ms-2" placeholder="ID of your Outlook app"/>
+                    </div>
+                    <div class="row mt16" id="outlook_client_secret">
+                        <label string="Secret" for="microsoft_outlook_client_secret" class="col-lg-3 o_light_label"/>
+                        <field name="microsoft_outlook_client_secret" password="True" class="ms-2" placeholder="Secret of your Outlook app"/>
+                    </div>
+                </setting>
+                <setting id="digest" string="Digest Email" help="Add new users as recipient of a periodic email with key metrics" documentation="/applications/general/digest_emails.html" title="New users are automatically added as recipient of the following digest email." name="digest_email_setting_container">
+                    <field name="digest_emails"/>
+                    <div class="content-group" invisible="not digest_emails">
+                        <div class="mt16">
+                            <label for="digest_id" class="o_light_label mr8"/>
+                            <field name="digest_id" class="oe_inline"/>
+                        </div>
+                        <div class="mt8">
+                            <button type="action" name="209" string="Configure Digest Emails" icon="oi-arrow-right" class="btn-link"/>
+                        </div>
+                    </div>
+                </setting>
+                        <setting id="restrict_template_rendering_setting" help="Restrict mail templates edition and QWEB placeholders usage.">
+                            <field name="restrict_template_rendering"/>
+                        </setting>
+                    </block>
+                    <block title="Discuss" id="discuss">
+                        <setting id="activities_setting" string="Activities" help="Configure your activity types">
+                            <div class="content-group">
+                                <div class="mt8">
+                                    <button name="122" string="Activity Types" type="action" class="oe_link" icon="oi-arrow-right"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting string="Custom ICE Server with Twilio" help="Set up your own server for small group calls using peer-to-peer connections" documentation="https://www.odoo.com/documentation/latest/applications/productivity/discuss/ice_servers.html">
+                            <field name="use_twilio_rtc_servers"/>
+                            <div class="content-group" invisible="not use_twilio_rtc_servers">
+                                <div class="row mt16" id="mail_twilio_sid">
+                                    <label for="twilio_account_sid" class="col-lg-3"/>
+                                    <field name="twilio_account_sid" string="Account SID" placeholder="e.g. ACd5543a0b450ar4c7t95f1b6e8a39t543"/>
+                                </div>
+                                <div class="row mt16" id="mail_twilio_auth_token">
+                                    <label for="twilio_account_token" class="col-lg-3"/>
+                                    <field name="twilio_account_token" string="Account Auth Token" placeholder="e.g. 65ea4f9e948b693N5156F350256bd152"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting string="Custom SFU Server" help="Set up your own server for large group calls by routing connections centrally">
+                            <field name="use_sfu_server"/>
+                            <div class="content-group" invisible="not use_sfu_server">
+                                <div class="row mt16">
+                                    <label for="sfu_server_url" string="URL" class="col-lg-3"/>
+                                    <field name="sfu_server_url"/>
+                                </div>
+                                <div class="row mt16">
+                                    <label for="sfu_server_key" string="Key" class="col-lg-3"/>
+                                    <field name="sfu_server_key"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting string="Custom ICE Servers" help="Use your own servers for calls to manage heavy traffic and ensure reliability if Twilio is unavailable" documentation="https://www.odoo.com/documentation/latest/applications/productivity/discuss/ice_servers.html#define-a-list-of-custom-ice-servers">
+                                 <div class="content-group">
+                                        <button type="action" name="112" string="Configure ICE Servers" icon="oi-arrow-right" class="btn-link"/>
+                                 </div>
+                        </setting>
+                        <setting id="tenor_api_key" string="Tenor GIF API key" help="Add a Tenor GIF API key to enable GIFs support." documentation="https://developers.google.com/tenor/guides/quickstart#setup">
+                            <field name="tenor_api_key" placeholder="Paste your API key"/>
+                        </setting>
+                        <setting string="Message Translation" help="Google Translate Integration" id="message_translation_setting" documentation="https://cloud.google.com/translate/docs/setup">
+                            <field name="google_translate_api_key" placeholder="Paste your API key"/>
+                        </setting>
+                    </block>
+                <div id="contacts_settings">
+                            <block title="Contacts" name="contacts_setting_container">
+                                <setting id="sms" string="Send SMS" documentation="/applications/marketing/sms_marketing/pricing/pricing_and_faq.html" help="Send texts to your contacts">
+                                    <!-- Invisible to avoid breaking any custom inheriting templates -->
+                                    <field name="module_sms" invisible="1"/>
+                <widget name="iap_buy_more_credits" service_name="sms" hide_service="1"/>
+                                </setting>
+                                <setting help="Automatically enrich your contact base with company data" title="When populating your address book, Odoo provides a list of matching companies. When selecting one item, the company data and logo are auto-filled." id="partner_autocomplete">
+                                    <field name="module_partner_autocomplete"/>
+                <widget name="iap_buy_more_credits" service_name="partner_autocomplete" hide_service="1"/>
+                                </setting>
+                        </block>
+                <div id="iap_portal">
+                    <block class="iap_portal" name="iap_purchases_setting_container">
+                        <setting id="iap_credits_setting" string="Odoo IAP" help="View your IAP Services and recharge your credits" documentation="/applications/general/in_app_purchase.html">
+                            <button name="iap.iap_account_action" icon="oi-arrow-right" type="action" string="View My Services" class="btn-link"/>
+                        </setting>
+                    </block>
+                </div>
+                    </div>
+
+                    <block title="Permissions" id="user_default_rights">
+                    <setting id="login_documents" title="To send invitations in B2B mode, open a contact or select several ones in list view and click on 'Portal Access Management' option in the dropdown menu *Action*." help="Let your customers log in to see their documents">
+                        <field name="auth_signup_uninvited" class="o_light_label" widget="radio" options="{'horizontal': true}" required="True"/>
+                        <div class="content-group" invisible="auth_signup_uninvited == 'b2b'">
+                            <div class="mt8">
+                                <button type="object" name="action_open_template_user" string="Default Access Rights" icon="oi-arrow-right" class="btn-link"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting string="Password Reset" help="Enable password reset from Login page" id="enable_password_reset">
+                        <field name="auth_signup_reset_password"/>
+                    </setting>
+                        <setting string="Default Access Rights" help="Set custom access rights for new users" title="By default, new users get highest access rights for all installed apps. If unchecked, new users will only have basic employee access." id="access_rights">
+                            <div class="content-group">
+                                <div class="mt8">
+                                    <button type="object" name="open_new_user_default_groups" string="Default Access Rights" icon="oi-arrow-right" class="btn-link"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting string="API Keys" help="API Keys allow your users to access Odoo with external tools when multi-factor authentication is enabled." groups="base.group_system">
+                            <button type="action" name="73" string="Manage API Keys" icon="oi-arrow-right" class="btn-link"/>
+                    <div groups="base.group_no_one">
+                        <div class="mt16 content-group">
+                            <field name="portal_allow_api_keys"/>
+                            <label string="Customers can generate API Keys" for="portal_allow_api_keys"/>
+                        </div>
+                    </div>
+                        </setting>
+                    <setting id="auth_totp_policy" help="Enforce the two-factor authentication by email for employees or for all users (including portal users) if they didn't enable any other two-factor authentication method.">
+                        <field name="auth_totp_enforce"/>
+                        <div class="mt16" invisible="not auth_totp_enforce">
+                            <field name="auth_totp_policy" class="o_light_label" widget="radio"/>
+                        </div>
+                    </setting>
+                        <setting string="Import &amp; Export" help="Allow users to import data from CSV/XLS/XLSX/ODS files" documentation="/applications/general/export_import_data.html" groups="base.group_no_one" id="allow_import">
+                            <field name="module_base_import"/>
+                        </setting>
+                        <setting id="feedback_motivate_setting" help="Add fun feedback and motivate your employees" groups="base.group_no_one">
+                            <field name="show_effect"/>
+                        </setting>
+                    </block>
+
+                    <block title="Progressive Web App" id="pwa_settings" groups="base.group_no_one">
+                        <setting help="This name will be used for the application when Odoo is installed through the browser.">
+                            <field name="web_app_name" placeholder="Odoo"/>
+                        </setting>
+                    </block>
+
+                        <block title="Integrations" name="integration">
+                            <setting string="Mail Plugin" documentation="/applications/productivity/mail_plugins.html" help="Integrate with mail client plugins" id="mail_pluggin_setting">
+                                <field name="module_mail_plugin"/>
+                            </setting>
+                            <setting string="OAuth Authentication" help="Use external accounts to log in (Google, Facebook, etc.)" id="module_auth_oauth">
+                                <field name="module_auth_oauth"/>
+                                <div class="content-group mt16" invisible="not module_auth_oauth" id="msg_module_auth_oauth">
+                                    <div class="mt16 text-warning"><strong>Save</strong> this page and come back here to set up the feature.</div>
+                                </div>
+                            </setting>
+                            <setting string="LDAP Authentication" help="Use LDAP credentials to log in" documentation="/applications/general/auth/ldap.html" id="module_auth_ldap">
+                                <field name="module_auth_ldap"/>
+                                <div class="content-group" invisible="not module_auth_ldap" id="auth_ldap_warning">
+                                    <div class="mt16 text-warning"><strong>Save</strong> this page and come back here to set up the feature.</div>
+                                </div>
+                            </setting>
+                            <setting documentation="/applications/websites/website/optimize/unsplash.html" help="Find free high-resolution images from Unsplash" id="unsplash">
+                                <field name="module_web_unsplash"/>
+                                <div invisible="not module_web_unsplash">
+                    <div class="content-group mt16">
+                        <label for="unsplash_access_key" class="o_light_label mr8"/>
+                        <field name="unsplash_access_key"/>
+                    </div>
+                    <div class="content-group">
+                        <label for="unsplash_app_id" class="o_light_label mr8"/>
+                        <field name="unsplash_app_id"/>
+                    </div>
+                    <div>
+                        <widget name="documentation_link" path="/applications/websites/website/optimize/unsplash.html#generate-an-unsplash-access-key" label=" Generate an Access Key" icon="oi oi-arrow-right" class="oe_link"/>
+                    </div>
+                </div>
+            </setting>
+                            <setting string="Geolocation" help="Geolocate your partners" id="base_geolocalize" documentation="/applications/general/integrations/geolocation.html">
+                                <field name="module_base_geolocalize"/>
+                                <div class="content-group" invisible="not module_base_geolocalize" name="base_geolocalize_warning">
+                                    <div class="mt16 text-warning"><strong>Save</strong> this page and come back here to choose your Geo Provider.</div>
+                                </div>
+                            </setting>
+                            <setting help="Protect your forms from spam and abuse." id="recaptcha">
+                                <field name="module_google_recaptcha"/>
+                                <div class="content-group" invisible="not module_google_recaptcha" id="recaptcha_warning">
+                                    <div class="mt16 text-warning"><strong>Save</strong> this page and come back here to set up reCaptcha.</div>
+                                </div>
+                            </setting>
+                            <setting help="Protect your forms with CF Turnstile." id="cf-turnstile">
+                                <field name="module_website_cf_turnstile"/>
+                                <div class="content-group" invisible="not module_website_cf_turnstile" id="turnstile_warning">
+                                    <div class="mt16 text-warning"><strong>Save</strong> this page and come back here to set up Cloudflare turnstile.</div>
+                                </div>
+                            </setting>
+                            <setting help="Autocomplete partner addresses with Google Places" id="google_address_autocomplete">
+                                <field name="module_google_address_autocomplete"/>
+                                <div invisible="not module_google_address_autocomplete">
+                    <field name="google_places_api_key" placeholder="Paste your API key"/>
+                    <div class="mt8">
+                        <a target="_blank" href="https://console.cloud.google.com/getting-started">
+                            <i class="oi oi-arrow-right"/>
+                            Create a Google Project and get a key
+                        </a>
+                        <br/>
+                        <a target="_blank" href="https://console.cloud.google.com/billing">
+                            <i class="oi oi-arrow-right"/>
+                            Enable billing on your Google Project
+                        </a>
+                    </div>
+                </div>
+                            </setting>
+
+                        </block>
+
+                        <block title="Performance" groups="base.group_no_one" name="performance">
+                            <setting id="profiling_enabled_until" help="Enable the profiling tool. Profiling may impact performance while being active.">
+                                <field name="profiling_enabled_until"/>
+                            </setting>
+                        </block>
+
+                        <widget name="res_config_dev_tool"/>
+                        <div id="about">
+                            <block title="About" name="about_setting_container">
+                                <widget name="res_config_edition"/>
+                            </block>
+                        </div>
+                    </app>
+                <app data-string="CRM" string="CRM" name="crm" groups="sales_team.group_sale_manager">
+                    <block title="CRM">
+                        <setting help="Define recurring plans and revenues on Opportunities">
+                            <field name="group_use_recurring_revenues"/>
+                            <div invisible="not group_use_recurring_revenues">
+                                <button type="action" name="crm.crm_recurring_plan_action" string="Manage Recurring Plans" icon="oi-arrow-right" class="oe_link"/>
+                            </div>
+                        </setting>
+                        <setting id="crm_lead" title="Use leads if you need a qualification step before creating an opportunity or a customer. It can be a business card you received, a contact form filled in your website, or a file of unqualified prospects you import, etc. Once qualified, the lead can be converted into a business opportunity and/or a new customer in your address book." help="Add a qualification step before the creation of an opportunity">
+                            <field name="group_use_lead"/>
+                        </setting>
+                    </block>
+                    <block>
+                        <setting help="Assign salespersons into multiple Sales Teams.">
+                            <field name="is_membership_multi"/>
+                        </setting>
+                        <setting string="Ringover VOIP Phone" id="ringover-voip" help="Make and receive calls from Odoo with Ringover's dialer. Track calls, SMS messages, and get AI-powered transcripts of your conversations.">
+                            <a class="oe_link fw-bold" href="https://chromewebstore.google.com/detail/ringover-voip-phone-for-o/bdeapcnahigpibeoehandgaiijljkdnl" target="_blank">
+                                <i class="oi oi-arrow-right"/>
+                                Install Extension
+                            </a>
+                        </setting>
+                        <setting id="partnership_settings" help="Manage members or partners. Members get grades and pricelists, partners allow lead assignment and commission plans.">
+                            <field name="module_partnership"/>
+                        </setting>
+                    </block>
+                    <block>
+                        <field name="predictive_lead_scoring_fields_str" invisible="1"/>
+                        <field name="predictive_lead_scoring_start_date_str" invisible="1"/>
+                        <setting title="This can be used to compute statistical probability to close a lead" name="predictive_lead_setting_container" string="Predictive Lead Scoring">
+                            <div class="text-muted">
+                                The success rate is computed based on <b>
+                                    <field name="predictive_lead_scoring_field_labels" class="d-inline"/>
+                                </b>
+                                for the leads created as of the
+                                <b><field name="predictive_lead_scoring_start_date" class="oe_inline" readonly="1"/></b>.
+                                </div>
+                            <div class="mt16" groups="base.group_erp_manager">
+                                <button name="807" type="action" string="Update Probabilities" class="btn-primary"/>
+                            </div>
+                        </setting>
+                        <setting title="This can be used to automatically assign leads to sales persons based on rules" documentation="/applications/sales/crm/track_leads/lead_scoring.html#assign-leads">
+                            <field name="crm_use_auto_assignment"/>
+                            <div class="text-muted">
+                                <span>Periodically assign leads based on priorities and filters.</span><br/>
+                                <span invisible="not crm_use_auto_assignment">
+                                    All sales teams will use this setting by default unless
+                                    specified otherwise.
+                                </span>
+                            </div>
+                            <div class="row flex-row flex-nowrap mt16" invisible="not crm_use_auto_assignment">
+                                <label string="Running" for="crm_auto_assignment_action" class="col-lg-3 o_light_label"/>
+                                <field name="crm_auto_assignment_action" required="crm_use_auto_assignment"/>
+                                <button name="action_crm_assign_leads" type="object" class="btn-link w-auto">
+                                    <i title="Update now" role="img" aria-label="Update now" class="fa fa-fw fa-refresh"/>
+                                </button>
+                            </div>
+                            <div class="row mt16" invisible="not crm_use_auto_assignment or crm_auto_assignment_action == 'manual'">
+                                <label string="Repeat every" for="crm_auto_assignment_interval_type" class="col-lg-3 o_light_label"/>
+                                <field name="crm_auto_assignment_interval_number" class="oe_inline me-2" required="crm_use_auto_assignment and crm_auto_assignment_action == 'auto'"/>
+                                <field name="crm_auto_assignment_interval_type" class="oe_inline" required="crm_use_auto_assignment and crm_auto_assignment_action == 'auto'"/>
+                            </div>
+                            <div class="row" invisible="not crm_use_auto_assignment or crm_auto_assignment_action == 'manual'">
+                                <label string="Next Run" for="crm_auto_assignment_run_datetime" class="col-lg-3 o_light_label"/>
+                                <field name="crm_auto_assignment_run_datetime"/>
+                            </div>
+                        </setting>
+                    </block>
+
+                    <block title="Lead Generation" name="convert_visitor_setting_container">
+                        <setting string="Lead Enrichment" help="Enrich your leads with company data based on their email addresses">
+                            <field name="module_crm_iap_enrich"/>
+                            <div class="mt8" invisible="not module_crm_iap_enrich">
+                                <field name="lead_enrich_auto" class="o_light_label" widget="radio" required="True"/>
+                <widget name="iap_buy_more_credits" service_name="reveal"/>
+                            </div>
+                        </setting>
+
+                        <setting id="crm_iap_mine_settings" string="Lead Mining" documentation="/applications/sales/crm/acquire_leads/lead_mining.html" help="Generate new leads based on their country, industry, size, etc.">
+                            <field name="module_crm_iap_mine"/>
+                <widget name="iap_buy_more_credits" service_name="reveal"/>
+                        </setting>
+
+                    </block>
+                    <block name="generate_lead_setting_container">
+                        <setting id="website_crm_iap_reveal_settings" string="Visits to Leads" help="Convert visitors of your website into leads and perform data enrichment based on their IP address">
+                            <field name="module_website_crm_iap_reveal"/>
+                        </setting>
+                    </block>
+                </app>
+                <app notApp="0" string="Sales" data-string="Sales" name="sale_management" groups="sales_team.group_sale_manager">
+                    <block title="Product Catalog" name="catalog_setting_container">
+                        <setting id="variant_options" help="Sell variants of a product using attributes (size, color, etc.)" documentation="/applications/sales/sales/products_prices/products/variants.html">
+                            <field name="group_product_variant"/>
+                            <div class="content-group" invisible="not group_product_variant">
+                                <div class="mt8">
+                                    <button name="177" icon="oi-arrow-right" type="action" string="Attributes" class="btn-link"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting string="Variant Grid Entry" help="Add several variants to an order from a grid" id="product_matrix">
+                            <field name="module_sale_product_matrix"/>
+                        </setting>
+                        <setting id="uom_settings" help="Sell and purchase products in different units of measure or packagings">
+                            <field name="group_uom"/>
+                            <div class="content-group" invisible="not group_uom">
+                                <div class="mt8">
+                                    <button name="90" icon="oi-arrow-right" type="action" string="Units &amp; Packagings" class="btn-link"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting id="email_template" title="Sending an email is useful if you need to share specific information or content about a product (instructions, rules, links, media, etc.). Create and set the email template from the product detail form (in Accounting tab)." string="Deliver Content by Email" help="Send a product-specific email once the invoice is validated">
+                            <field name="module_product_email_template"/>
+                        </setting>
+                    </block>
+                    <block title="Pricing" id="pricing_setting_container">
+                      <setting id="discount_sale_order_lines" title="Apply manual discounts on sales order lines or display discounts computed from pricelists (option to activate in the pricelist configuration)." help="Grant discounts on sales order lines">
+                            <field name="group_discount_per_so_line"/>
+                       </setting>
+                        <setting id="coupon_settings" title="Boost your sales with multiple kinds of programs: Coupons, Promotions, Gift Card, Loyalty. Specific conditions can be set (products, customers, minimum purchase amount, period). Rewards can be discounts (% or amount) or free products." string="Promotions, Loyalty &amp; Gift Card" help="Manage Promotions, Coupons, Loyalty cards, Gift cards &amp; eWallet">
+                            <field name="module_loyalty"/>
+                        </setting>
+                        <setting id="pricelist_configuration" documentation="/applications/sales/sales/products_prices/prices/pricing.html" help="Set multiple prices per product, automated discounts, etc.">
+                            <field name="group_product_pricelist"/>
+                            <div class="content-group" invisible="not group_product_pricelist">
+                                <div class="mt16">
+                                    <button name="180" icon="oi-arrow-right" type="action" string="Pricelists" groups="product.group_product_pricelist" class="btn-link"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting id="auth_signup_documents" title=" To send invitations in B2B mode, open a contact or select several ones in list view and click on 'Portal Access Management' option in the dropdown menu *Action*." help="Let your customers log in to see their documents">
+                            <field name="auth_signup_uninvited" class="o_light_label" widget="radio" options="{'horizontal': true}" required="True"/>
+                        </setting>
+                        <setting id="show_margins" help="Show margins on orders" title="The margin is computed as the sum of product sales prices minus the cost set in their detail form.">
+                            <field name="module_sale_margin"/>
+                        </setting>
+                    </block>
+                    <block title="Quotations &amp; Orders" name="quotation_order_setting_container">
+                        <setting id="online_signature" company_dependent="1" documentation="/applications/sales/sales/send_quotations/get_signature_to_validate.html" help="Request customers to sign quotations to validate orders. The default can be changed per order or template.">
+                            <field name="portal_confirmation_sign"/>
+                        </setting>
+                <setting id="standardized_offers_setting" company_dependent="1" documentation="/applications/sales/sales/send_quotations/quote_template.html" help="Create standardized offers with default products">
+                    <field name="group_sale_order_template"/>
+                    <div class="content-group" invisible="not group_sale_order_template">
+                        <div class="mt16">
+                            <label for="company_so_template_id" class="o_light_label mr8"/>
+                            <field name="company_so_template_id" class="oe_inline"/>
+                        </div>
+                        <div class="mt8">
+                            <button name="373" icon="oi-arrow-right" type="action" string="Quotation Templates" class="btn-link"/>
+                        </div>
+                    </div>
+                </setting>
+                        <setting id="online_payment" company_dependent="1" documentation="/applications/sales/sales/send_quotations/get_paid_to_validate.html" help="Request a payment to confirm orders, in full (100%) or partial. The default can be changed per order or template.">
+                            <field name="portal_confirmation_pay"/>
+                            <div invisible="not portal_confirmation_pay" class="oe_row fw-bold">
+                                Payment
+                                <field name="prepayment_percent" widget="percentage" class="oe_inline"/>
+                            </div>
+                            <div class="row mt8" invisible="not portal_confirmation_pay or active_provider_id">
+                                <div invisible="not onboarding_payment_module" class="oe_inline">
+                                    <button type="object" name="action_sale_start_payment_onboarding" class="btn-primary">
+                                        Activate
+                                        <field name="onboarding_payment_module" nolabel="1" class="oe_inline"/>
+                                    </button>
+                                </div>
+                                <div title="Stripe Connect is not available in your country, please use another payment provider." invisible="onboarding_payment_module" class="oe_inline">
+                                    <button string="Activate Stripe" class="btn btn-primary" disabled=""/>
+                                </div>
+                                <button string="View Alternatives" type="action" name="213" icon="oi-arrow-right" class="btn btn-link oe_inline"/>
+                            </div>
+                            <div class="mt8" invisible="not portal_confirmation_pay or not active_provider_id">
+                                <button type="object" name="action_view_active_provider" class="btn btn-primary col-auto">
+                                    Configure
+                                    <field name="active_provider_id" class="oe_inline" nolabel="1" options="{'no_open': True}"/>
+                                </button>
+                                <button string="View Other Providers" type="action" name="213" icon="oi-arrow-right" class="btn btn-link col-auto"/>
+                            </div>
+                        </setting>
+                        <setting id="quotation_validity_days">
+                            <div title="Days between quotation proposal and expiration. 0 days means automatic expiration is disabled">
+                                <label for="quotation_validity_days"/>
+                                <field name="quotation_validity_days" class="text-center" style="width: 3rem;"/>
+                                <div class="d-inline-block">days</div>
+                                <span class="fa fa-lg fa-building-o p-2" title="Values set here are company-specific." groups="base.group_multi_company"/>
+                            </div>
+                            <div class="text-muted">
+                                Default period during which the quote is valid and can still be accepted by the customer. The default can be changed per order or template.
+                            </div>
+                        </setting>
+                        <setting id="order_warnings" string="Sale Warnings" help="Get warnings in orders for products or customers">
+                            <field name="group_warning_sale"/>
+                        </setting>
+                        <setting id="sale_pdf_quote_builder" string="PDF Quote builder" help="Make your quote attractive by adding header pages, product descriptions and footer pages to your quote.">
+                            <field name="module_sale_pdf_quote_builder"/>
+                            <div class="mt8" name="sale_pdf_module_settings" invisible="not module_sale_pdf_quote_builder">
+                <button name="376" icon="oi-arrow-right" type="action" string="Headers/Footers" class="btn-link"/></div>
+                        </setting>
+                        <setting id="no_edit_order" help="No longer edit orders once confirmed">
+                            <field name="group_auto_done_setting"/>
+                        </setting>
+                        <setting id="proforma_configuration" help="Allows you to send Pro-Forma Invoice to your customers">
+                            <field name="group_proforma_sales"/>
+                        </setting>
+                    </block>
+                    <block title="Shipping" name="sale_shipping_setting_container">
+                        <setting id="delivery" help="Compute shipping costs on orders">
+                            <field name="module_delivery"/>
+                        </setting>
+                        <setting id="ups">
+                            <div class="o_form_label">UPS Connector</div>
+                                <a href="https://www.odoo.com/documentation/latest/applications/inventory_and_mrp/inventory/shipping/setup/third_party_shipper.html" title="Documentation" class="o_doc_link" target="_blank"/>
+                                <div class="text-muted">
+                                    Compute shipping costs and ship with UPS<br/>
+                                    <strong>(please go to Home&gt;Apps to install)</strong>
+                                </div>
+                        </setting>
+                        <setting id="shipping_costs_dhl">
+                            <div class="o_form_label">DHL Connector</div>
+                                <a href="https://www.odoo.com/documentation/latest/applications/inventory_and_mrp/inventory/shipping/setup/third_party_shipper.html" title="Documentation" class="o_doc_link" target="_blank"/>
+                                <div class="text-muted">
+                                    Compute shipping costs and ship with DHL<br/>
+                                    <strong>(please go to Home&gt;Apps to install)</strong>
+                                </div>
+                        </setting>
+                        <setting id="shipping_costs_fedex">
+                            <div class="o_form_label">FedEx Connector</div>
+                                <a href="https://www.odoo.com/documentation/latest/applications/inventory_and_mrp/inventory/shipping/setup/third_party_shipper.html" title="Documentation" class="o_doc_link" target="_blank"/>
+                                <div class="text-muted">
+                                    Compute shipping costs and ship with FedEx<br/>
+                                    <strong>(please go to Home&gt;Apps to install)</strong>
+                                </div>
+                        </setting>
+                        <setting id="shipping_costs_usps">
+                            <div class="o_form_label">USPS Connector</div>
+                                <a href="https://www.odoo.com/documentation/latest/applications/inventory_and_mrp/inventory/shipping/setup/third_party_shipper.html" title="Documentation" class="o_doc_link" target="_blank"/>
+                                <div class="text-muted">
+                                    Compute shipping costs and ship with USPS<br/>
+                                    <strong>(please go to Home&gt;Apps to install)</strong>
+                                </div>
+                        </setting>
+                        <setting id="shipping_costs_bpost" help="Compute shipping costs and ship with bpost" documentation="/applications/inventory_and_mrp/inventory/shipping/setup/third_party_shipper.html">
+                            <field name="module_delivery_bpost" widget="upgrade_boolean"/>
+                        </setting>
+                        <setting id="shipping_costs_easypost" help="Compute shipping costs and ship with Easypost" documentation="/applications/inventory_and_mrp/inventory/shipping/setup/third_party_shipper.html">
+                            <field name="module_delivery_easypost" widget="upgrade_boolean"/>
+                        </setting>
+                        <setting id="shipping_costs_sendcloud" help="Compute shipping costs and ship with Sendcloud" documentation="/applications/inventory_and_mrp/inventory/shipping/setup/third_party_shipper.html">
+                            <field name="module_delivery_sendcloud" widget="upgrade_boolean"/>
+                        </setting>
+                        <setting id="shipping_costs_shiprocket" help="Compute shipping costs and ship with Shiprocket" documentation="/applications/inventory_and_mrp/inventory/shipping/setup/third_party_shipper.html">
+                            <field name="module_delivery_shiprocket" widget="upgrade_boolean"/>
+                        </setting>
+                        <setting id="shipping_costs_starshipit" help="Compute shipping costs and ship with Starshipit" documentation="/applications/inventory_and_mrp/inventory/shipping/setup/third_party_shipper.html">
+                            <field name="module_delivery_starshipit" widget="upgrade_boolean"/>
+                        </setting>
+                        <setting id="shipping_costs_envia" help="Compute shipping costs and ship with Envia.com" documentation="/applications/inventory_and_mrp/inventory/shipping/setup/third_party_shipper.html">
+                            <field name="module_delivery_envia" widget="upgrade_boolean"/>
+                        </setting>
+                    </block>
+                    <block title="Invoicing" name="invoicing_setting_container">
+                        <setting id="sales_settings_invoicing_policy" title="This default value is applied to any new product created. This can be changed in the product detail form." documentation="/applications/sales/sales/invoicing/invoicing_policy.html" help="Quantities to invoice from sales orders">
+                            <field name="default_invoice_policy" class="o_light_label" widget="radio"/>
+                        </setting>
+                        <setting id="automatic_invoicing" help="Generate the invoice automatically when the online payment is confirmed" invisible="default_invoice_policy != 'order' or not portal_confirmation_pay">
+                            <field name="automatic_invoice"/>
+                            <div invisible="not automatic_invoice" groups="base.group_no_one">
+                                <label for="invoice_mail_template_id" class="o_light_label me-2"/>
+                                <field name="invoice_mail_template_id" class="oe_inline" options="{'no_create': True}"/>
+                            </div>
+                        </setting>
+                        <setting id="setting_commission" help="Manage Sales &amp; teams targets and commissions">
+                            <field name="module_sale_commission" widget="upgrade_boolean"/>
+                        </setting>
+                    </block>
+                    <block title="Connectors" id="connectors_setting_container">
+                        <setting id="amazon_connector" documentation="/applications/sales/sales/amazon_connector/setup.html" help="Import Amazon orders and sync deliveries">
+                            <field name="module_sale_amazon" widget="upgrade_boolean"/>
+                            <div class="content-group" name="amazon_connector" invisible="not module_sale_amazon"/>
+                        </setting>
+                        <setting id="gelato" documentation="/applications/sales/sales/gelato.html" help="Place orders through Gelato's print-on-demand service">
+                            <field name="module_sale_gelato"/>
+                            <div class="content-group" name="gelato_credentials" invisible="not module_sale_gelato"/>
+                        </setting>
+                        <setting id="shopee_connector" help="Import Shopee orders and sync deliveries">
+                            <field name="module_sale_shopee" widget="upgrade_boolean"/>
+                        </setting>
+                    </block>
+                </app>
+                <app data-string="Calendar" string="Calendar" name="calendar" groups="base.group_system">
+                    <block title="Calendar Settings" name="calendar">
+                        <setting string="Outlook Calendar" documentation="/applications/productivity/calendar/outlook.html" help="Synchronize your calendar with Outlook" id="sync_outlook_calendar_setting">
+                            <field name="module_microsoft_calendar"/>
+                            <div class="content-group" invisible="not module_microsoft_calendar" id="msg_module_microsoft_calendar">
+                                <div class="text-warning mt16"><strong>Save</strong> this page and come back here to set up the feature.</div>
+                            </div>
+                        </setting>
+                        <setting string="Google Calendar" documentation="/applications/productivity/calendar/google.html" help="Synchronize your calendar with Google Calendar" id="sync_google_calendar_setting">
+                            <field name="module_google_calendar"/>
+                            <div class="content-group" invisible="not module_google_calendar" id="msg_module_google_calendar">
+                                <div class="text-warning mt16"><strong>Save</strong> this page and come back here to set up the feature.</div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+                <app data-string="Purchase" string="Purchase" name="purchase" groups="purchase.group_purchase_manager">
+                    <field name="po_double_validation" invisible="1"/>
+                    <field name="company_currency_id" invisible="1"/>
+                    <field name="po_lock" invisible="1"/>
+                    <block title="Orders" name="purchase_setting_container">
+                        <setting id="po_order_approval" company_dependent="1" help="Request managers to approve orders above a minimum amount">
+                            <field name="po_order_approval"/>
+                            <div class="content-group" invisible="not po_order_approval">
+                                <div class="row mt16">
+                                    <label for="po_double_validation_amount" class="col-lg-4 o_light_label"/>
+                                    <field name="po_double_validation_amount"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting id="automatic_lock_confirmed_orders" help="Automatically lock confirmed orders to prevent editing">
+                            <field name="lock_confirmed_po"/>
+                        </setting>
+                        <setting id="get_order_warnings" string="Warnings" help="Get warnings in orders for products or vendors">
+                            <field name="group_warning_purchase"/>
+                        </setting>
+                        <setting id="manage_purchase_agreements" title="A blanket purchase order is a purchase agreement between a buyer and a supplier to deliver goods or services to the buyer at a preset price for a period of time." documentation="/applications/inventory_and_mrp/purchase/manage_deals/agreements.html" help="Manage blanket orders and purchase templates">
+                            <field name="module_purchase_requisition"/>
+                            <div class="content-group" invisible="not module_purchase_requisition">
+                                <div id="use_purchase_requisition"/>
+                            </div>
+                        </setting>
+                        <setting id="auto_receipt_reminder" help="Automatically remind the receipt date to your vendors">
+                            <field name="group_send_reminder"/>
+                        </setting>
+                    </block>
+                    <block title="Invoicing" name="invoicing_settings_container">
+                        <setting id="three_way_matching" title="If enabled, activates 3-way matching on vendor bills : the items must be received in order to pay the invoice." documentation="/applications/inventory_and_mrp/purchase/manage_deals/control_bills.html" help="Make sure you only pay bills for which you received the goods you ordered">
+                            <field name="module_account_3way_match" string="3-way matching" widget="upgrade_boolean"/>
+                        </setting>
+                    </block>
+                    <block title="Products" name="matrix_setting_container">
+                        <setting id="variant_options" help="Purchase variants of a product using attributes (size, color, etc.)" documentation="/applications/sales/sales/products_prices/products/variants.html">
+                            <field name="group_product_variant"/>
+                            <div class="content-group" invisible="not group_product_variant">
+                                <div class="mt8">
+                                    <button name="177" icon="oi-arrow-right" type="action" string="Attributes" class="btn-link"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting id="product_matrix" title="If installed, the product variants will be added to purchase orders through a grid entry." string="Variant Grid Entry" help="Add several variants to the purchase order from a grid">
+                            <field name="module_purchase_product_matrix"/>
+                        </setting>
+                        <setting id="sell_purchase_uom" help="Sell and purchase products in different units of measure or packagings" documentation="/applications/inventory_and_mrp/inventory/management/products/uom.html">
+                            <field name="group_uom"/>
+                            <div class="content-group">
+                                <div class="mt8" invisible="not group_uom">
+                                    <button name="90" icon="oi-arrow-right" type="action" string="Units &amp; Packagings" class="btn-link"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+				<field name="is_installed_sale" invisible="1"/>
+				<block title="Logistics" invisible="not is_installed_sale" name="request_vendor_setting_container">
+					<setting title="This adds a dropshipping route to apply on products in order to request your vendors to deliver to your customers. A product to dropship will generate a purchase request for quotation once the sales order confirmed. This is a on-demand flow. The requested delivery address will be the customer delivery address and not your warehouse." help="Request your vendors to deliver to your customers" documentation="/applications/inventory_and_mrp/inventory/shipping/operation/dropshipping.html">
+						<field name="module_stock_dropshipping"/>
+					</setting>
+					<setting title="This adds a Replenish On Order (MTO) route to apply on products in order to generate on-demand replenishment linked to your sales orders (for example) as soon as they are confirmed, with a direct link. Purchase orders, manufacturing orders, etc. are triggered based on what way to replenish is set on the product (Buy or Manufacture route)." help="Allow Make to Order, or automate PO, when a product is sold and get direct links between documents." documentation="/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/mto.html" groups="stock.group_stock_manager">
+                        			<field name="replenish_on_order"/>
+                    			</setting>
+				</block>
+                </app>
+                    <app data-string="Inventory" string="Inventory" name="stock" groups="stock.group_stock_manager">
+                        <block title="Operations" name="operations_setting_container">
+                            <setting id="product_packs_tracking" documentation="/applications/inventory_and_mrp/inventory/product_management/product_tracking/package.html" title="Put your products in packs (e.g. parcels, boxes) and track them" help="Put your products in packs (e.g. parcels, boxes) and track them">
+                                <field name="group_stock_tracking_lot"/>
+                            </setting>
+                            <setting id="process_transfers" help="Optimize your transfers by grouping operations together and assigning jobs to workers" documentation="/applications/inventory_and_mrp/inventory/management/misc/batch_transfers.html">
+                                <field name="module_stock_picking_batch"/>
+                            </setting>
+                            <setting id="warning_info" string="Partner-Specific Instructions" help="Display instructions tailored to the customer or vendor on stock operations.">
+                                <field name="group_warning_stock"/>
+                            </setting>
+                <setting help="When to start shipping">
+                    <field name="default_picking_policy" class="o_light_label w-auto" widget="selection"/>
+                </setting>
+                            <setting id="quality_control" help="Add quality checks to your transfer operations" documentation="/applications/inventory_and_mrp/manufacturing/management/quality_control.html">
+                                <field name="module_quality_control" widget="upgrade_boolean"/>
+                                <div class="row mt-2" invisible="not module_quality_control">
+                                    <field name="module_quality_control_worksheet" widget="upgrade_boolean" class="col flex-grow-0 ml16 mr0 pe-2"/>
+                                    <div class="col ps-0">
+                                        <label for="module_quality_control_worksheet"/>
+                                        <div class="text-muted">
+                                            Create customizable worksheets for your quality checks
+                                        </div>
+                                    </div>
+                                </div>
+                            </setting>
+                            <setting id="annual_inventory_date" groups="stock.group_stock_manager" string="Annual Inventory Day and Month" help="Day and month that annual inventory counts should occur.">
+                                <div class="content-group">
+                                    <field name="annual_inventory_day" class="o_light_label" style="width: 30px;"/>
+                                    <field name="annual_inventory_month" class="o_light_label"/>
+                                </div>
+                            </setting>
+                            <setting id="reception_report" help="View and allocate received quantities.">
+                                <field name="group_stock_reception_report"/>
+                            </setting>
+                        </block>
+                        <block title="Barcode" name="barcode_setting_container">
+                            <setting id="process_operations_barcodes" help="Process operations faster with barcodes" company_dependent="1" documentation="/applications/inventory_and_mrp/inventory/barcode/setup/software.html">
+                                <field name="module_stock_barcode" widget="upgrade_boolean"/>
+                            </setting>
+                            <setting id="process_stock_barcodelookup" string="Stock Barcode Database" help="" documentation="https://www.barcodelookup.com/api-documentation">
+                                <field name="module_stock_barcode_barcodelookup" placeholder="e.g. d7vctmiv2rwgenebha8bxq7irooudn"/>
+                                <span class="text-muted">
+                                    Create products easily by scanning using <a href="https://www.barcodelookup.com" target="_blank">barcodelookup.com</a> in barcode.
+                                </span>
+                            </setting>
+                        </block>
+                        <block title="Shipping" name="shipping_setting_container">
+                            <setting id="delivery" help="Compute shipping costs" title="Shipping connectors allow to compute accurate shipping costs, print shipping labels and request carrier picking at your warehouse to ship to the customer. Apply shipping connector from delivery methods.">
+                                <field name="module_delivery"/>
+                            </setting>
+                            <setting id="stock_fleet" help="Transport management: organize packs in your fleet, or carriers.">
+                                <field name="module_stock_fleet"/>
+                            </setting>
+                            <setting id="stock_move_email" company_dependent="1" string="Email Confirmation" help="Send an automatic confirmation email when Delivery Orders are done">
+                                <field name="stock_move_email_validation"/>
+                            </setting>
+                            <setting id="stock_text_confirmation" company_dependent="1" help="Send an automatic confirmation Text Message when Delivery Orders are done" string="Text Confirmation">
+                                <field name="stock_text_confirmation"/>
+                                <field name="module_stock_sms" invisible="1"/>
+                                <div class="content-group" id="module_install_warning" invisible="not stock_text_confirmation">
+                                    <field name="stock_confirmation_type" required="stock_text_confirmation"/>
+                                    <div class="mt16 text-warning" id="module_install_warning_sms" invisible="1">
+                                        <strong>Save</strong> this page and come back here to set up the feature.
+                                    </div>
+                                </div>
+                <div class="row mt16" invisible="stock_confirmation_type != 'sms' or not stock_text_confirmation">
+                    <field name="stock_sms_confirmation_template_id" class="oe_inline" required="stock_text_confirmation and stock_confirmation_type == 'sms'" context="{'default_model': 'stock.picking'}"/>
+                </div>
+                <widget name="iap_buy_more_credits" service_name="sms" invisible="stock_confirmation_type != 'sms' or not stock_text_confirmation"/>
+                            </setting>
+                            <setting id="signature_delivery_orders" help="Require a signature on your delivery orders">
+                                <field name="group_stock_sign_delivery"/>
+                            </setting>
+                        </block>
+                        <block title="Shipping Connectors" name="shipping_connectors_setting_container">
+                            <setting id="compute_shipping_costs_ups" help="Compute shipping costs and ship with UPS">
+                                <div class="o_form_label">UPS Connector</div>
+                                <a href="https://www.odoo.com/documentation/latest/applications/inventory_and_mrp/inventory/shipping/setup/third_party_shipper.html" title="Documentation" class="o_doc_link" target="_blank"/>
+                                <div class="text-muted">
+                                    Compute shipping costs and ship with UPS<br/>
+                                    <strong>(please go to Home&gt;Apps to install)</strong>
+                                </div>
+                            </setting>
+                            <setting id="compute_shipping_costs_dhl" help=" Compute shipping costs and ship with DHL">
+                                <div class="o_form_label">DHL Connector</div>
+                                <a href="https://www.odoo.com/documentation/latest/applications/inventory_and_mrp/inventory/shipping/setup/third_party_shipper.html" title="Documentation" class="o_doc_link" target="_blank"/>
+                                <div class="text-muted">
+                                    Compute shipping costs and ship with DHL<br/>
+                                    <strong>(please go to Home&gt;Apps to install)</strong>
+                                </div>
+                            </setting>
+                            <setting id="compute_shipping_costs_fedex" help="Compute shipping costs and ship with FedEx">
+                                <div class="o_form_label">FedEx Connector</div>
+                                <a href="https://www.odoo.com/documentation/latest/applications/inventory_and_mrp/inventory/shipping/setup/third_party_shipper.html" title="Documentation" class="o_doc_link" target="_blank"/>
+                                <div class="text-muted">
+                                    Compute shipping costs and ship with FedEx<br/>
+                                    <strong>(please go to Home&gt;Apps to install)</strong>
+                                </div>
+                            </setting>
+                            <setting id="compute_shipping_costs_usps" help="Compute shipping costs and ship with USPS">
+                                <div class="o_form_label">USPS Connector</div>
+                                <a href="https://www.odoo.com/documentation/latest/applications/inventory_and_mrp/inventory/shipping/setup/third_party_shipper.html" title="Documentation" class="o_doc_link" target="_blank"/>
+                                <div class="text-muted">
+                                    Compute shipping costs and ship with USPS<br/>
+                                    <strong>(please go to Home&gt;Apps to install)</strong>
+                                </div>
+                            </setting>
+                            <setting id="compute_shipping_costs_bpost" help="Compute shipping costs and ship with bpost" documentation="/applications/inventory_and_mrp/inventory/shipping/setup/third_party_shipper.html">
+                                <field name="module_delivery_bpost" widget="upgrade_boolean"/>
+                            </setting>
+
+                            <setting id="compute_shipping_costs_easypost" help="Compute shipping costs and ship with Easypost" documentation="/applications/inventory_and_mrp/inventory/shipping/setup/third_party_shipper.html">
+                                <field name="module_delivery_easypost" widget="upgrade_boolean"/>
+                            </setting>
+                            <setting id="compute_shipping_costs_sendcloud" help="Compute shipping costs and ship with Sendcloud" documentation="/applications/inventory_and_mrp/inventory/shipping/setup/third_party_shipper.html">
+                                <field name="module_delivery_sendcloud" widget="upgrade_boolean"/>
+                            </setting>
+                            <setting id="compute_shipping_costs_shiprocket" help="Compute shipping costs and ship with Shiprocket" documentation="/applications/inventory_and_mrp/inventory/shipping/setup/third_party_shipper.html">
+                                <field name="module_delivery_shiprocket" widget="upgrade_boolean"/>
+                            </setting>
+                            <setting id="compute_shipping_costs_starshipit" help="Compute shipping costs and ship with Starshipit" documentation="/applications/inventory_and_mrp/inventory/shipping/setup/third_party_shipper.html">
+                                <field name="module_delivery_starshipit" widget="upgrade_boolean"/>
+                            </setting>
+                            <setting id="compute_shipping_costs_envia" help="Compute shipping costs and ship with Envia.com" documentation="/applications/inventory_and_mrp/inventory/shipping/setup/third_party_shipper.html">
+                                <field name="module_delivery_envia" widget="upgrade_boolean"/>
+                            </setting>
+                        </block>
+                        <block title="Products" name="product_setting_container">
+                            <setting id="product_attributes" help="Set product attributes (e.g. color, size) to manage variants" documentation="/applications/sales/sales/products_prices/products/variants.html">
+                                <field name="group_product_variant"/>
+                                <div class="content-group">
+                                    <div class="mt8" invisible="not group_product_variant">
+                                        <button name="177" icon="oi-arrow-right" type="action" string="Attributes" class="btn-link"/>
+                                    </div>
+                                </div>
+                            </setting>
+                            <setting id="sell_purchase_uom" help="Sell and purchase products in different units of measure or packagings" documentation="/applications/inventory_and_mrp/inventory/management/products/uom.html">
+                                <field name="group_uom"/>
+                                <div class="content-group">
+                                    <div class="mt8" invisible="not group_uom">
+                                        <button name="90" icon="oi-arrow-right" type="action" string="Units &amp; Packagings" class="btn-link"/>
+                                    </div>
+                                </div>
+                            </setting>
+                        </block>
+                        <block title="Traceability" id="production_lot_info">
+                            <setting id="full_traceability" help="Get a full traceability from vendors to customers" documentation="/applications/inventory_and_mrp/inventory/management/lots_serial_numbers/differences.html">
+                                <field name="group_stock_production_lot"/>
+                                <div class="row mt-2" invisible="not group_stock_production_lot">
+                                    <field name="group_stock_lot_print_gs1" class="col flex-grow-0 ml16 mr0 pe-2"/>
+                                    <div class="col ps-0">
+                                        <label for="group_stock_lot_print_gs1"/>
+                                        <div class="text-muted">Use GS1 nomenclature datamatrix whenever barcodes are printed for lots and serial numbers.</div>
+                                    </div>
+                                </div>
+                                <div class="row mt-2" invisible="not group_stock_production_lot or not group_stock_tracking_lot">
+                                    <span class="o_form_label">Scannable Package Contents</span>
+                                    <div class="col-12">
+                                        <div class="text-muted">If a separator is defined, a QR code containing all serial numbers contained in package will be generated, using the defined character(s) to separate each numbers</div>
+                                    </div>
+                                    <div class="col">
+                                        <label for="barcode_separator"/>
+                                        <field name="barcode_separator" class="col flex-grow-0 ml16 mr0 pe-2"/>
+                                    </div>
+                                </div>
+                            </setting>
+                            <setting id="expiration_dates_serial_numbers" help="Set expiration dates on lots &amp; serial numbers" invisible="not group_stock_production_lot" title="Track following dates on lots &amp; serial numbers: best before, removal, end of life, alert. Such dates are set automatically at lot/serial number creation based on values set on the product (in days)." documentation="/applications/inventory_and_mrp/inventory/management/lots_serial_numbers/expiration_dates.html">
+                                <field name="module_product_expiry"/>
+                            </setting>
+                            <setting help="Lots &amp; Serial numbers will appear on the delivery slip" invisible="not group_stock_production_lot" id="group_lot_on_delivery_slip">
+                                <field name="group_lot_on_delivery_slip"/>
+                            </setting>
+                            <setting id="owner_stored_products" help="Set owner on stored products" documentation="/applications/inventory_and_mrp/inventory/management/misc/owned_stock.html">
+                                <field name="group_stock_tracking_owner"/>
+                            </setting>
+                        </block>
+                    <block title="Valuation" name="valuation_setting_container">
+                        <setting id="additional_cost_setting" title="Affect landed costs on reception operations and split them among products to update their cost price." documentation="/applications/inventory_and_mrp/inventory/management/reporting/integrating_landed_costs.html" help="Add additional cost (transport, customs, ...) in the value of the product.">
+                            <field name="module_stock_landed_costs"/>
+                            <div class="content-group">
+                                <div name="landed_cost_info"/>
+                            </div>
+                        </setting>
+                        <setting invisible="not group_stock_production_lot" id="group_lot_on_invoice" help="Lots &amp; Serial numbers will appear on the invoice">
+                            <field name="group_lot_on_invoice"/>
+                        </setting>
+                    </block>
+                        <block title="Warehouse" name="warehouse_setting_container">
+                            <setting id="track_product_location" help="Track product location in your warehouse" documentation="/applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/use_locations.html" title="Store products in specific locations of your warehouse (e.g. bins, racks) and to track inventory accordingly.">
+                                <field name="group_stock_multi_locations"/>
+                                <div class="content-group">
+                                    <div class="mt8" invisible="not group_stock_multi_locations">
+                                        <button name="462" icon="oi-arrow-right" type="action" string="Locations" class="btn-link"/><br/>
+                                    </div>
+                                </div>
+                            </setting>
+                            <setting id="use_own_routes" help="Use your own routes" documentation="/applications/inventory_and_mrp/inventory/routes/concepts/use_routes.html" title="Add and customize route operations to process product moves in your warehouse(s): e.g. unload &gt; quality control &gt; stock for incoming products, pick &gt; pack &gt; ship for outgoing products. You can also set putaway strategies on warehouse locations in order to send incoming products into specific child locations straight away (e.g. specific bins, racks).">
+                                <field name="group_stock_adv_location"/>
+                                <div class="content-group">
+                                    <div class="mt8" invisible="not group_stock_adv_location">
+                                        <button name="422" icon="oi-arrow-right" type="action" string="Set Warehouse Routes" class="btn-link"/>
+                                    </div>
+                                </div>
+                            </setting>
+                        </block>
+                        <block title="Advanced Scheduling" id="schedule_info">
+                            <setting company_dependent="1" help="Configure your horizon to trigger reordering rules earlier to get a head start on replenishment and avoid delays, or trigger it just-in-time ('0 days') to avoid overstocking.">
+                                <field name="horizon_days" class="oe_inline"/><span> days</span>
+                            </setting>
+                            <setting company_dependent="1" help="Schedule deliveries earlier to avoid delays" documentation="/applications/inventory_and_mrp/inventory/management/planning/scheduled_dates.html" title="Margin of error for dates promised to customers. Products will be scheduled for procurement and delivery that many days earlier than the actual promised date, to cope with unexpected delays in the supply chain.">
+                    <field name="use_security_lead"/>
+                    <div class="content-group">
+                        <div class="mt16" invisible="not use_security_lead">
+                            <span>Move forward expected delivery dates by <field name="security_lead" class="oe_inline"/> days</span>
+                        </div>
+                    </div>
+                </setting>
+            <setting company_dependent="1" help="Days needed to confirm a PO">
+					<field name="days_to_purchase" class="oe_inline"/><span> days</span>
+				</setting>
+			</block>
+                        <block title="Logistics" name="request_vendor_setting_container">
+                            <setting title="This adds a dropshipping route to apply on products in order to request your vendors to deliver to your customers. A product to dropship will generate a purchase request for quotation once the sales order confirmed. This is a on-demand flow. The requested delivery address will be the customer delivery address and not your warehouse." help="Request your vendors to deliver to your customers" documentation="/applications/inventory_and_mrp/inventory/management/delivery/dropshipping.html">
+                                <field name="module_stock_dropshipping"/>
+                            </setting>
+                            <setting title="This adds a Replenish On Order (MTO) route to apply on products in order to generate on-demand replenishment linked to your sales orders (for example) as soon as they are confirmed, with a direct link. Purchase orders, manufacturing orders, etc. are triggered based on what way to replenish is set on the product (Buy or Manufacture route)." help="Allow Make to Order, or automate PO, when a product is sold and get direct links between documents." documentation="/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/mto.html">
+                                <field name="replenish_on_order"/>
+                            </setting>
+                        </block>
+                    </app>
+                    <field name="country_code" invisible="1" groups="account.group_account_manager"/>
+                    <app data-string="Invoicing" string="Invoicing" name="account" groups="account.group_account_manager">
+                        <field name="has_chart_of_accounts" invisible="1"/>
+                        <field name="has_accounting_entries" invisible="1"/>
+                        <block title="Fiscal Localization" name="fiscal_localization_setting_container" invisible="not is_root_company">
+                            <setting string="Fiscal Localization" company_dependent="1" help="Taxes, fiscal positions, chart of accounts &amp; legal statements for your country" documentation="/applications/finance/fiscal_localizations.html">
+                                <div class="content-group">
+                                    <div class="mt16">
+                                        <div>
+                                            <label for="chart_template" string="Package" class="col-2 o_light_label"/>
+                                            <field name="chart_template" readonly="has_accounting_entries" required="chart_template"/>
+                                        </div>
+                                        <div class="mt16">
+                                            <button name="reload_template" type="object" string="Reload" class="btn-secondary ps-2 w-100" icon="fa-refresh" title="Reload accounting data (taxes, accounts, ...) if you notice inconsistencies. This action is irreversible." invisible="not has_accounting_entries or not chart_template"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </setting>
+                        </block>
+                        <block title="Taxes" name="default_taxes_setting_container">
+                            <setting id="default_taxes" string="Default Taxes" company_dependent="1" help="Default taxes applied when creating new products." documentation="/applications/finance/accounting/taxation/taxes/default_taxes.html">
+                                <div class="content-group">
+                                    <div class="row mt16">
+                                        <label string="Sales Tax" for="sale_tax_id" class="col-lg-3 o_light_label"/>
+                                        <field name="sale_tax_id" domain="[('type_tax_use', 'in', ('sale', 'all'))]"/>
+                                    </div>
+                                    <div class="row">
+                                        <label string="Purchase Tax" for="purchase_tax_id" class="col-lg-3 o_light_label"/>
+                                        <field name="purchase_tax_id" domain="[('type_tax_use', 'in', ('purchase', 'all'))]"/>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-3">
+                                            <label string="Prices" for="account_price_include" class="o_light_label"/>
+                                            <div class="fa fa-question-circle" title="This setting locks once a journal entry is created."/>
+                                        </div>
+                                        <field name="account_price_include" readonly="has_accounting_entries"/>
+                                    </div>
+                                </div>
+                            </setting>
+                            <setting id="rounding_method" company_dependent="1" string="Rounding Method" help="How total tax amount is computed in orders and invoices" title="A rounding per line is advised if your prices are tax-included. That way, the sum of line subtotals equals the total with taxes.">
+                                <field name="tax_calculation_rounding_method" class="o_light_label mt16" widget="radio"/>
+                            </setting>
+                            <setting id="eu_service" title="If you sell goods and services to customers in a                                 foreign EU country, you must charge VAT based on the delivery address.                                 This rule applies regardless of where you are located." string="EU Intra-community Distance Selling" documentation="/applications/finance/accounting/taxation/taxes/eu_distance_selling.html" help="Apply VAT of the EU country to which goods and services are delivered." invisible="not('EU' in company_country_group_codes or company_country_code in ('CH', 'UK'))">
+                                <button type="object" name="action_eu_oss_tax_mapping" icon="fa-refresh" string="OSS Tax mapping" class="btn-link"/>
+                            </setting>
+                <setting id="vies_service_setting" help="Verify VAT numbers using the European VIES service" company_dependent="1" title="If this checkbox is ticked, the default fiscal position that applies will depend upon the output of the verification by the European VIES Service." documentation="/applications/finance/accounting/taxation/taxes/vat_validation.html">
+                    <field name="vat_check_vies"/>
+                </setting>
+                            <setting id="tax_exigibility" company_dependent="1" help="Allow to configure taxes using cash basis" title="Select this if the taxes should use cash basis, which will create an entry for such taxes on a given account during reconciliation." documentation="/applications/finance/accounting/taxation/taxes/cash_basis_taxes.html">
+                                <field name="tax_exigibility"/>
+                                <div class="content-group" invisible="not tax_exigibility" groups="account.group_account_user">
+                                    <div class="row mt16">
+                                        <label for="tax_cash_basis_journal_id" class="col-lg-3 o_light_label"/>
+                                        <field name="tax_cash_basis_journal_id"/>
+                                    </div>
+                                    <div class="row mt16">
+                                        <label for="account_cash_basis_base_account_id" class="col-lg-3 o_light_label"/>
+                                        <field name="account_cash_basis_base_account_id"/>
+                                    </div>
+                                </div>
+                            </setting>
+                            <setting id="tax_fiscal_country_234" string="Fiscal Country" company_dependent="1" help="Domestic country of your accounting">
+                                <field name="account_fiscal_country_id" options="{'no_create': True, 'no_open': True}"/>
+                            </setting>
+                        </block>
+                        <block title="Currencies" name="main_currency_setting_container">
+                            <setting id="main_currency" string="Main Currency" company_dependent="1" help="Main currency of your company" documentation="/applications/finance/accounting/others/multi_currency.html">
+                                <div class="content-group">
+                                    <div class="row mt16">
+                                        <label for="currency_id" class="col-lg-3 o_light_label"/>
+                                        <field name="currency_id" options="{'no_create_edit': True, 'no_open': True}" context="{'active_test': False}"/>
+                                        <field name="group_multi_currency" invisible="1"/>
+                                    </div>
+                                    <div class="mt8">
+                                        <button type="action" name="66" string="Currencies" class="btn-link" icon="oi-arrow-right"/>
+                                    </div>
+                                </div>
+                            </setting>
+                            <setting id="update_exchange_rates" invisible="not group_multi_currency" help="Update exchange rates automatically" documentation="/applications/finance/accounting/others/multi_currency.html">
+                                <field name="module_currency_rate_live" widget="upgrade_boolean"/>
+                            </setting>
+                        </block>
+                        <block title="Customer Invoices" id="invoicing_settings">
+                            <setting id="send_invoices_followups" help="Send invoices and payment follow-ups by post" documentation="/applications/finance/accounting/receivables/customer_invoices/snailmail.html">
+                                <field name="module_snailmail_account"/>
+                <div class="mt16" invisible="not module_snailmail_account">
+                    <div>
+                        <field name="snailmail_color"/>
+                        <label for="snailmail_color"/>
+                        <span class="fa fa-lg fa-building-o" title="Values set here are company-specific."/>
+                    </div>
+                    <div>
+                        <field name="snailmail_duplex"/>
+                        <label for="snailmail_duplex"/>
+                        <span class="fa fa-lg fa-building-o" title="Values set here are company-specific."/>
+                    </div>
+                    <div>
+                        <field name="snailmail_cover" readonly="snailmail_cover_readonly"/>
+                        <label for="snailmail_cover"/>
+                        <span class="fa fa-lg fa-building-o" title="Values set here are company-specific."/>
+                    </div>
+                </div>
+                <widget name="iap_buy_more_credits" service_name="snailmail"/>
+                            </setting>
+                            <setting id="invoice_delivery_addresses" documentation="/applications/sales/sales/send_quotations/different_addresses.html" help="Select specific invoice and delivery addresses">
+                                <field name="group_sale_delivery_address"/>
+                            </setting>
+                            <setting id="smallest_coinage_currency" help="Define the smallest coinage of the currency used to pay by cash" documentation="/applications/finance/accounting/receivables/customer_invoices/cash_rounding.html">
+                                <field name="group_cash_rounding"/>
+                                <div class="mt8">
+                                    <button name="283" icon="oi-arrow-right" type="action" string="Cash Roundings" class="btn-link" invisible="not group_cash_rounding"/>
+                                </div>
+                            </setting>
+                            <setting id="intrastat_statistics" help="Collect information and produce statistics on the trade in goods in Europe with intrastat" documentation="/applications/finance/accounting/reporting/declarations/intrastat.html" invisible="'INTRASTAT' not in company_country_group_codes">
+                                <field name="module_account_intrastat" widget="upgrade_boolean"/>
+                            </setting>
+                            <setting id="default_incoterm" string="Default Incoterm" help="Default Incoterm of your company">
+                                <field name="incoterm_id"/>
+                            </setting>
+                            <setting id="show_sale_receipts" help="Activate to create sale receipt">
+                                <field name="show_sale_receipts"/>
+                            </setting>
+                            <setting id="use_invoice_terms" company_dependent="1" help="Add your terms &amp; conditions at the bottom of invoices/orders/quotations">
+                                <field name="use_invoice_terms"/>
+                                <div class="content-group" invisible="not use_invoice_terms">
+                                    <div class="mt16">
+                                        <field name="terms_type" class="o_light_label" widget="radio"/>
+                                        <div>
+                                            <field name="invoice_terms" invisible="terms_type == 'html'" class="oe_account_terms mt-5 w-100" placeholder="Insert your terms &amp; conditions here..."/>
+                                        </div>
+                                        <div class="mt8" invisible="terms_type != 'html'">
+                                            <button name="action_update_terms" icon="oi-arrow-right" type="object" string="Update Terms" class="btn-link"/>
+                                        </div>
+                                        <field name="preview_ready" invisible="1"/>
+                                        <div class="mt4 ms-1" invisible="not preview_ready">
+                                            <a class="btn-link" href="/terms" role="button">
+                                                <i class="oi oi-arrow-right"/>
+                                                Preview
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </setting>
+                            <setting company_dependent="1" help="Trigger alerts when creating Invoices and Sales Orders for Partners with a Total Receivable amount exceeding a limit.                                      Set a value greater than 0.0 to activate a credit limit check">
+                                <field name="account_use_credit_limit"/>
+                                <div class="content-group mt-2" invisible="not account_use_credit_limit">
+                                    <div class="row">
+                                        <label for="account_default_credit_limit" class="col-lg-4 o_light_label"/>
+                                        <field name="account_default_credit_limit"/>
+                                    </div>
+                                </div>
+                            </setting>
+                            <setting id="total_amount_words" company_dependent="1" help="Display the total amount of an invoice in letters">
+                                <field name="display_invoice_amount_total_words"/>
+                            </setting>
+                            <setting id="display_invoice_tax_company_currency" company_dependent="1" help="Taxes are also displayed in local currency on invoices">
+                                <field name="display_invoice_tax_company_currency"/>
+                            </setting>
+                <setting company_dependent="1" help="To enhance authenticity, add a signature to your invoices">
+                    <field name="sign_invoice"/>
+                    <label for="signing_user" string="Legal signatory" class="col-lg-5 o_light_label" invisible="not sign_invoice"/>
+                    <field name="signing_user" invisible="not sign_invoice"/>
+                </setting>
+                        </block>
+                <block title="Peruvian Electronic Invoicing" name="odoofact_einvoicing_settings">
+                    <setting id="odoofact_einvoicing_pse" help="Select your PSE / OSE provider">
+                        <field name="l10n_pe_edi_send_invoice"/>
+                        <field invisible="l10n_pe_edi_send_invoice == False" name="l10n_pe_edi_ose_id" required="l10n_pe_edi_send_invoice == True" options="{'no_create': True, 'no_create_edit': True}"/>
+                        <div class="mt8" invisible="l10n_pe_edi_send_invoice == False">
+                            <button name="718" icon="fa-arrow-right" type="action" string="Configure Shops and Tokens" class="btn-link"/>                   
+                        </div>
+                    </setting>
+                    <setting id="odoofact_einvoicing_detraction" string="Detraction" help="Data to configure for detraction">
+                        <div class="text-nowrap fw-bold">
+                            Min Amount for Detraction 
+                            <field name="l10n_pe_edi_min_amount_detraction"/>
+                        </div>
+                        <div class="text-nowrap fw-bold">
+                            Detraction Payment Type 
+                            <field name="l10n_pe_edi_detraction_payment_type_id"/>
+                        </div>
+                        <div class="text-nowrap fw-bold">
+                            National bank Account 
+                            <field name="l10n_pe_edi_company_partner_id" invisible="True"/>
+                            <field name="l10n_pe_edi_detraction_bank_account_id" domain="[('partner_id','=', l10n_pe_edi_company_partner_id), '|', ('company_id', '=', False), ('company_id', '=', company_id)]" options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"/>
+                        </div>
+                    </setting>
+                    <setting id="odoofact_einvoicing_active" string="Activation" help="Active your account and configure Odoo following the insructions" invisible="not l10n_pe_edi_send_invoice">
+                        <div class="mt16">
+                            <ul>
+                                <li>
+                                    <a href="https://www.nubefact.com/registro" class="oe-link" target="_blank"> Request an account</a>
+                                </li>
+                                <li>
+                                    <a href="https://www.operu.pe/r/xPU" class="oe-link" target="_blank">Follow the instructions</a>
+                                </li>
+                            </ul>            
+                        </div>
+                    </setting>
+                    <setting id="odoofact_einvoicing_retenion" string="Retention" help="Data to configure for retention">
+                        <div class="text-nowrap fw-bold">
+                            Min Amount for Retention
+                            <field name="l10n_pe_edi_min_amount_retention"/>
+                        </div>
+                    </setting>
+                    <setting id="odoofact_einvoicing_cron" string="Send e-documents automatically" help="Choose the period to send e-documents" invisible="not l10n_pe_edi_send_invoice">
+                        <div class="text-nowrap fw-bold">
+                            Interval Unit for sending 
+                            <field name="l10n_pe_edi_send_invoice_interval_unit" required="l10n_pe_edi_send_invoice"/>
+                        </div>
+                        <div class="text-nowrap fw-bold">
+                            Next Execution 
+                            <field name="l10n_pe_edi_send_invoice_next_execution_date" required="l10n_pe_edi_send_invoice"/>
+                        </div>
+                    </setting>
+                    <setting id="active_electronic_ticket" string="Activate Electronic Ticket">
+                        <field name="activate_einvoice_ticket"/>
+                    </setting>
+                </block>
+                        <block title="Units &amp; Packagings">
+                            <setting id="account_uom" help="Sell and purchase products in different units of measure or packagings">
+                                <field name="group_uom"/>
+                                <div class="content-group" invisible="not group_uom">
+                                    <button name="90" icon="oi-arrow-right" type="action" string="Units &amp; Packagings" class="btn-link"/>
+                                </div>
+                            </setting>
+                        </block>
+                        <block title="Customer Payments" id="pay_invoice_online_setting_container">
+                            <setting help="Let your customers pay their invoices online" documentation="/applications/finance/accounting/receivables/customer_payments/online_payment.html">
+                                <field name="pay_invoices_online" string="Invoice Online Payment"/>
+            <div class="mt-3 d-flex" invisible="not module_account_payment">
+                                    <field name="link_qr_code" string="Add QR-code link on PDF"/>
+                                    <div>
+                                        <label for="link_qr_code"/><br/>
+                                    </div>
+                                </div>
+                            </setting>
+                            <setting id="account_batch_payment" string="Batch Payments" help="Group payments into a single batch to ease the reconciliation process" documentation="/applications/finance/accounting/receivables/customer_payments/batch.html">
+                                <field name="module_account_batch_payment" widget="upgrade_boolean"/>
+                            </setting>
+                            <setting id="collect_customer_payment" title="If you check this box, you will be able to collect payments using SEPA Direct Debit mandates." string="SEPA Direct Debit (SDD)" company_dependent="1" help="Collect customer payments in one-click using Euro SEPA Service" documentation="/applications/finance/accounting/receivables/customer_payments/batch_sdd.html" invisible="'SEPA' not in company_country_group_codes">
+                                <field name="module_account_sepa_direct_debit" class="oe_inline" widget="upgrade_boolean"/>
+                                <div class="content-group" invisible="not module_account_sepa_direct_debit">
+                                    <div class="text-warning mt16 mb4">
+                                        Save this page and come back here to set up the feature.
+                                    </div>
+                                </div>
+                            </setting>
+                            <setting id="qr_code_invoices" title="Add a QR-code to your invoices so that your customers can pay instantly with their mobile banking application." string="QR Codes" company_dependent="1" help="Add a payment QR-code to your invoices" documentation="/applications/finance/accounting/receivables/customer_invoices/epc_qr_code.html">
+                                <field name="qr_code" class="oe_inline"/>
+                            </setting>
+                        </block>
+                        <block title="Vendor Bills" id="account_vendor_bills">
+                            <setting id="autopost_bills" help="Propose to validate bills automatically when AI accuracy is right 3 times in a row for a vendor.">
+                                <field name="autopost_bills"/>
+                            </setting>
+                <setting string="Predict vendor bill product" help="The system will try to predict the product on vendor bill lines based on the label of the line">
+                    <field name="predict_bill_product"/>
+                </setting>
+                        </block>
+                        <block title="Vendor Payments" id="print_vendor_checks_setting_container">
+                            <setting id="print_checks" groups="account.group_account_user" string="Checks" company_dependent="1" help="Print checks to pay your vendors" documentation="/applications/finance/accounting/payables/pay/check.html">
+                                <field name="module_account_check_printing"/>
+                            </setting>
+                            <setting id="sepa_payments" title="If you check this box, you will be able to register your payment using SEPA / ISO20022." company_dependent="1" help="Pay your bills in one-click using Euro SEPA Service / ISO20022" documentation="/applications/finance/accounting/payables/pay/sepa.html">
+                                <field name="module_account_iso20022" widget="upgrade_boolean"/>
+                            </setting>
+                        </block>
+
+                        <block title="Digitization" id="account_digitalization">
+                            <setting id="account_ocr_settings" help="Digitize your PDF or scanned documents with OCR and Artificial Intelligence" documentation="/applications/finance/accounting/payables/supplier_bills/invoice_digitization.html">
+                                <field name="module_account_extract" widget="upgrade_boolean"/>
+                                <div id="msg_invoice_extract" class="content-group" invisible="not module_account_extract">
+                                    <div class="text-warning mt16 mb4">
+                                        Save this page and come back here to set up the feature.
+                                    </div>
+                                </div>
+                            </setting>
+                        </block>
+
+                        <t groups="account.group_account_user">
+                            <block title="Default Accounts" id="default_accounts">
+                                <setting invisible="not group_multi_currency" string="Exchange difference entries:">
+                                    <div class="content-group">
+                                        <div class="row mt8">
+                                            <label for="currency_exchange_journal_id" class="col-lg-4 o_light_label" string="Journal"/>
+                                            <field name="currency_exchange_journal_id"/>
+                                        </div>
+                                        <div class="row mt8">
+                                            <label for="income_currency_exchange_account_id" string="Gain" class="col-lg-4 o_light_label"/>
+                                            <field name="income_currency_exchange_account_id"/>
+                                        </div>
+                                        <div class="row mt8">
+                                            <label for="expense_currency_exchange_account_id" string="Loss" class="col-lg-4 o_light_label"/>
+                                            <field name="expense_currency_exchange_account_id"/>
+                                        </div>
+                                    </div>
+                                </setting>
+                                <setting id="post_bank_transactions_and_payments_setting" string="Bank transactions and payments:">
+                                    <div class="content-group">
+                                        <div class="row mt8">
+                                            <label for="account_journal_suspense_account_id" class="col-lg-5 o_light_label"/>
+                                            <field name="account_journal_suspense_account_id"/>
+                                        </div>
+                                        <div class="row mt8">
+                                            <label for="transfer_account_id" class="col-lg-5 o_light_label"/>
+                                            <field name="transfer_account_id"/>
+                                        </div>
+                                    </div>
+                                </setting>
+                <setting string="Deferred expense entries:" company_dependent="1">
+                    <div class="content-group">
+                        <div class="row mt8">
+                            <label for="deferred_expense_journal_id" class="col-lg-5 o_light_label" string="Journal"/>
+                            <field name="deferred_expense_journal_id" domain="[('type', '=', 'general'), ('active', '=', True)]"/>
+                        </div>
+                        <div class="row mt8">
+                            <label for="deferred_expense_account_id" class="col-lg-5 o_light_label" string="Deferred expense"/>
+                            <field name="deferred_expense_account_id" domain="[('account_type', '=', 'asset_current')]"/>
+                        </div>
+                        <div class="row mt8">
+                            <label for="generate_deferred_expense_entries_method" class="col-lg-5 o_light_label" string="Generate Entries"/>
+                            <field name="generate_deferred_expense_entries_method"/>
+                        </div>
+                        <div class="row mt8">
+                            <label for="deferred_expense_amount_computation_method" class="col-lg-5 o_light_label" string="Based on"/>
+                            <field name="deferred_expense_amount_computation_method"/>
+                        </div>
+                    </div>
+                </setting>
+                <setting string="Deferred revenue entries:" company_dependent="1">
+                    <div class="content-group">
+                        <div class="row mt8">
+                            <label for="deferred_revenue_journal_id" class="col-lg-5 o_light_label" string="Journal"/>
+                            <field name="deferred_revenue_journal_id" domain="[('type', '=', 'general'), ('active', '=', True)]"/>
+                        </div>
+                        <div class="row mt8">
+                            <label for="deferred_revenue_account_id" class="col-lg-5 o_light_label" string="Deferred revenue"/>
+                            <field name="deferred_revenue_account_id" domain="[('account_type', '=', 'liability_current')]"/>
+                        </div>
+                        <div class="row mt8">
+                            <label for="generate_deferred_revenue_entries_method" class="col-lg-5 o_light_label" string="Generate Entries"/>
+                            <field name="generate_deferred_revenue_entries_method"/>
+                        </div>
+                        <div class="row mt8">
+                            <label for="deferred_revenue_amount_computation_method" class="col-lg-5 o_light_label" string="Based on"/>
+                            <field name="deferred_revenue_amount_computation_method"/>
+                        </div>
+                    </div>
+                </setting>
+                                <setting string="Invoice line discounts:" title="If empty, the discount will be discounted directly on the income/expense account. If set, discount on invoices will be realized in separate accounts.">
+                                    <div class="content-group">
+                                        <div class="row mt8">
+                                            <label for="account_discount_expense_allocation_id" class="col-lg-5 o_light_label" string="Customer Invoices"/>
+                                            <field name="account_discount_expense_allocation_id" placeholder="Same Account as product"/>
+                                        </div>
+                                        <div class="row mt8" id="account_discount_income_allocation">
+                                            <label for="account_discount_income_allocation_id" class="col-lg-5 o_light_label" string="Vendor Bills"/>
+                                            <field name="account_discount_income_allocation_id" placeholder="Same Account as product"/>
+                                        </div>
+                                    </div>
+                                </setting>
+                                <setting string="Early payment discounts:">
+                                    <div class="content-group">
+                                        <div class="row mt8">
+                                            <label for="account_journal_early_pay_discount_gain_account_id" class="col-lg-5 o_light_label"/>
+                                            <field name="account_journal_early_pay_discount_gain_account_id"/>
+                                        </div>
+                                        <div class="row mt8">
+                                            <label for="account_journal_early_pay_discount_loss_account_id" class="col-lg-5 o_light_label"/>
+                                            <field name="account_journal_early_pay_discount_loss_account_id"/>
+                                        </div>
+                                    </div>
+                                </setting>
+                                <setting id="product_accounts" string="Product Accounts:">
+                                    <div class="content-group">
+                                        <div class="row mt8">
+                                            <label for="income_account_id" class="col-lg-5 o_light_label"/>
+                                            <field name="income_account_id"/>
+                                        </div>
+                                        <div class="row mt8">
+                                            <label for="expense_account_id" class="col-lg-5 o_light_label"/>
+                                            <field name="expense_account_id"/>
+                                        </div>
+                                    </div>
+                <div class="row mt8">
+                    <label for="downpayment_account_id" class="col-lg-5 o_light_label"/>
+                    <field name="downpayment_account_id"/>
+                </div>
+                                </setting>
+                            </block>
+                        </t>
+
+                        <t groups="account.group_account_user">
+                            <block title="Bank &amp; Cash" id="bank_cash">
+                                <setting title="Once installed, set 'Bank Feeds' to 'File Import' in bank account settings.This adds a button to import from the Accounting dashboard." string="QIF Import" help="Import your bank statements in QIF">
+                                    <field name="module_account_bank_statement_import_qif" widget="upgrade_boolean"/>
+                                </setting>
+                <setting groups="base.group_no_one" company_dependent="1" help="Record cost of goods sold in your journal entries">
+                    <field name="use_anglo_saxon"/>
+                </setting>
+                            </block>
+                        </t>
+
+                        <t groups="account.group_account_user">
+                            <block title="Fiscal Periods" id="accounting_reports">
+                                <setting id="fiscalyear" string="Fiscal Year">
+                    <div class="content-group">
+                        <div class="d-flex mt16 align-items-baseline">
+                            <label for="fiscalyear_last_month" string="Last Day" class="col-lg-3 o_light_label pe-2 pe-lg-0"/>
+                            <div class="col-lg-9">
+                                <field name="fiscalyear_last_month" class="pe-2"/>
+                                <field name="fiscalyear_last_day"/>
+                            </div>
+                        </div>
+                    </div>
+                </setting>
+                <setting groups="account.group_account_manager" help="The invoices up to this date will not be taken into account as accounting entries">
+                    <field name="invoicing_switch_threshold"/>
+                </setting>
+                <setting help="Define fiscal years of more or less than one year">
+                    <field name="group_fiscal_year"/>
+                    <div class="mt16">
+                        <button name="756" icon="oi-arrow-right" type="action" string="Fiscal Years" class="btn-link" invisible="not group_fiscal_year"/>
+                    </div>
+                </setting>
+            <setting id="dynamic_report" groups="account.group_account_user" help="Navigate easily through reports and see what is behind the numbers" invisible="0">
+                                    <field name="module_account_reports" widget="upgrade_boolean"/>
+                                </setting>
+                            </block>
+                        </t>
+                        <block title="Analytics" id="analytic" groups="account.group_account_user">
+                            <setting id="track_costs_revenues" title="Allows you to use the analytic accounting." groups="account.group_account_user" help="Track costs &amp; revenues by project, department, etc" documentation="/applications/finance/accounting/others/analytic_accounting.html">
+                                <field name="group_analytic_accounting"/>
+                            </setting>
+                            <setting id="account_budget" title="This allows accountants to manage analytic and crossovered budgets. Once the master budgets and the budgets are defined, the project managers can set the planned amount on each analytic account." groups="account.group_account_user" help="Use budgets to compare actual with expected revenues and costs" documentation="/applications/finance/accounting/others/adviser/budget.html">
+                                <field name="module_account_budget" widget="upgrade_boolean"/>
+                            </setting>
+                            <setting id="monitor_product_margins" string="Margin Analysis" help="Monitor your product margins from invoices" groups="account.group_account_user">
+                                <field name="module_product_margin"/>
+                            </setting>
+                        </block>
+                        <block title="Reporting" id="account_reports_settings" groups="account.group_account_user" invisible="not module_account_reports">
+                            <setting string="Restrictive Audit Trail" company_dependent="1" invisible="force_restrictive_audit_trail" help="Log changes to posted journal entries immutably">
+                                <field name="restrictive_audit_trail"/>
+                            </setting>
+                        </block>
+                        <field name="is_account_peppol_eligible" invisible="1"/>
+                        <block title="PEPPOL Electronic Invoicing" id="peppol" invisible="not is_account_peppol_eligible">
+                            <div id="account_peppol_install" class="col-12 col-lg-12 o_setting_box">
+                                <div class="o_setting_left_pane">
+                                    <field name="module_account_peppol" readonly="False"/>
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <label for="module_account_peppol" string="Enable PEPPOL"/>
+                                    <div class="text-muted">
+                                        Allow sending and receiving invoices through the PEPPOL network
+                                    </div>
+                                </div>
+                            </div>
+                        </block>
+                        <block title="Storno Accounting" id="storno" groups="account.group_account_user" invisible="not display_account_storno">
+                            <setting id="enable_storno_accounting" company_dependent="1" help="Use negative numbers to reverse original entries">
+                                <field name="account_storno"/>
+                            </setting>
+                        </block>
+                        <block title="Accounting Firms mode" id="quick_edit_mode">
+                            <div class="text-muted">
+                                <p style="margin-bottom: 0">Accounting firm mode will change invoice/bill encoding:</p>
+                                <p style="margin-bottom: 0"> - The document's sequence becomes editable on all documents.</p>
+                                <p style="margin-bottom: 0"> - A new field « Total (tax inc.) » to speed up and control the encoding by automating line creation with the right account &amp; tax.</p>
+                            </div>
+                            <setting company_dependent="1">
+                                <field name="quick_edit_mode" placeholder="Disabled"/>
+                            </setting>
+                        </block>
+                    </app>
+                <app data-string="E-Documents" string="E-Documents" name="l10n_pe_edi_base" groups="account.group_account_manager">
+                    <block title="Electronic documents configuration" name="l10n_pe_edi_base_settings" id="l10n_pe_edi_base_settings">
+                        <setting id="odoofact_einvoicing_pse" help="Select your PSE / OSE provider">
+                            <field name="l10n_pe_edi_send_invoice"/>
+                            <field invisible="l10n_pe_edi_send_invoice == False" name="l10n_pe_edi_ose_id" required="l10n_pe_edi_send_invoice == True" options="{'no_create': True, 'no_create_edit': True}"/>
+                            <div class="mt8" invisible="l10n_pe_edi_send_invoice == False">
+                                <button name="718" icon="oi-arrow-right" type="action" string="Configure Shops and Tokens" class="btn-link"/>
+                            </div>
+                        </setting>
+                        <setting id="odoofact_einvoicing_active" string="Activation" help="Active your account and configure Odoo following the insructions" invisible="not l10n_pe_edi_send_invoice">
+                            <div class="mt16">
+                                <ul>
+                                    <li>
+                                        <a href="https://www.nubefact.com/registro" class="oe-link" target="_blank"> Request an account</a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.operu.pe/r/xPU" class="oe-link" target="_blank">Follow the instructions</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </setting>
+                        <setting id="odoofact_einvoicing_cron" string="Send e-documents automatically" help="Choose the period to send e-documents" invisible="not l10n_pe_edi_send_invoice">
+                            <div class="text-nowrap fw-bold">
+                                Interval Unit for sending 
+                                <field name="l10n_pe_edi_send_invoice_interval_unit" required="l10n_pe_edi_send_invoice"/>
+                            </div>
+                            <div class="text-nowrap fw-bold">
+                                Next Execution 
+                                <field name="l10n_pe_edi_send_invoice_next_execution_date" required="l10n_pe_edi_send_invoice"/>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Peruvian Services Configuration" name="l10n_pe_edi_base_service_block" id="l10n_pe_edi_base_service_block">
+                        <setting id="l10n_pe_edi_pe_service_setting" string="Active Peruvian Services" help="Insert the token for unlimited requests">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="l10n_pe_service_token" string="Token" class="col-lg-4 o_light_label"/>
+                                    <field name="l10n_pe_service_token" class="col-lg-4 oe_inline"/>
+                                </div>
+                                <div class="text-muted mb8">
+                                    Set a Peruvian service token to generate unlimited queries of RUC, DNI and Exchange Rate.</div>
+                                <div>
+                                    <a href="https://www.operu.pe/shop/libros-ple-ilimitados-92" class="oe_link" target="_blank">
+                                        <i class="fa fa-arrow-right"/>
+ Get unlimited token
+                                    </a>
+                                    <widget name="iap_buy_more_credits" service_name="l10n_pe_data" hide_service="1"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+                <app data-string="Employees" string="Employees" name="hr" groups="hr.group_hr_manager">
+                    <block title="Employees" name="employees_setting_container">
+                        <setting id="presence_control_setting" title="Presence of employees" string="Presence Display">
+                            <div class="content-group" name="hr_presence_options">
+                                <div class="d-flex">
+                                    <field name="module_hr_attendance" class="ml16"/>
+                                    <label for="module_hr_attendance" class="o_light_label"/>
+                                </div>
+                                <div class="d-flex">
+                                    <field name="hr_presence_control_login" class="ml16"/>
+                                    <label for="hr_presence_control_login" class="o_light_label"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting id="presence_reporting_setting" help="Presence reporting screen, email and IP address control." title="Advanced presence of employees">
+                            <field name="module_hr_presence"/>
+                            <div class="d-flex mt-1" invisible="not module_hr_presence">
+                                <field name="hr_presence_control_email" class="ml16"/>
+                                <label for="hr_presence_control_email" class="o_light_label"/>
+                            </div>
+                            <div class="d-flex" invisible="not module_hr_presence">
+                                <field name="hr_presence_control_ip" class="ml16"/>
+                                <label for="hr_presence_control_ip" class="o_light_label"/>
+                            </div>
+                        </setting>
+                        <setting id="presence_reporting_setting" help="Define the minimum number of sent emails to be displayed as Present." title="Advanced presence of employees" string="Presence Condition" invisible="not module_hr_presence or not hr_presence_control_email">
+                            <div class="d-flex">
+                                <span class="flex-shrink-0 ml8 me-2">Sent Emails</span>
+                                <field name="hr_presence_control_email_amount" class="ms-2 oe_inline"/>
+                            </div>
+                        </setting>
+                        <setting id="presence_reporting_setting" help="Define the allowed IP to be displayed as Present. In case of multiple addresses, separate them by a coma." title="Advanced presence of employees" string="Presence Condition" invisible="not module_hr_presence or not hr_presence_control_ip">
+                            <div class="d-flex">
+                                <span class="flex-shrink-0 ml8 me-2">IP Addresses</span>
+                                <field name="hr_presence_control_ip_list" class="ms-2 oe_inline"/>
+                            </div>
+                        </setting>
+                        <setting invisible="not module_hr_presence or not (hr_presence_control_ip or hr_presence_control_email) or (hr_presence_control_ip and hr_presence_control_email)" help="This setting block is utilized to manage the frontend design."/>
+                        <setting help="Enrich employee profiles with skills and resumes" id="enrich_employee_setting">
+                            <field name="module_hr_skills"/>
+                        </setting>
+                    </block>
+                    <block title="Work Organization" name="work_organization_setting_container">
+                        <setting company_dependent="1" help="Set default company schedule to manage your employees working time" id="default_company_schedule_setting">
+                            <field name="resource_calendar_id" required="1" class="o_light_label" domain="['|', ('company_id', '=', False), ('company_id', '=', company_id)]" context="{'default_company_id': company_id}"/>
+                        </setting>
+                    </block>
+                    <block title="Contract" id="contract_work_permit_expiration_notify">
+                    <setting string="Contract Expiration Notice Period" id="contract_notice_period" title="Number of days prior to the contract end date that a contract expiration warning is triggered.">
+                        <field name="contract_expiration_notice_period" class="w-25"/><span>Days</span>
+                    </setting>
+                    <setting string="Work Permit Expiration Notice Period" id="work_permit_notice_period" title="Number of days prior to the work permit expiration date that a warning is triggered.">
+                        <field name="work_permit_expiration_notice_period" class="w-25"/><span>Days</span>
+                    </setting>
+                </block>
+                </app>
+                    <app data-string="Expenses" string="Expenses" name="hr_expense" groups="hr_expense.group_hr_expense_manager">
+                        <block title="Expenses" name="expenses_setting_container">
+                            <setting id="create_expense_setting" string="Incoming Emails" help="Create expenses from incoming emails" title="Send an email to this email alias with the receipt in attachment to create an expense in one click. If the first word of the mail subject contains the category's internal reference or the category name, the corresponding category will automatically be set. Type the expense amount in the mail subject to set it on the expense too.">
+                                <field name="hr_expense_use_mailgateway"/>
+                                <div class="content-group" invisible="not hr_expense_use_mailgateway or not alias_domain_id">
+                                    <div class="mt16 d-flex align-items-start" dir="ltr">
+                                        <label for="hr_expense_alias_prefix" string="Alias" class="o_light_label"/>
+                                        <field name="hr_expense_alias_prefix" placeholder="alias" class="oe_inline ps-2"/>
+                                        <span>@</span>
+                                        <field name="hr_expense_alias_domain_id" class="oe_inline" placeholder="e.g. mycompany.com" options="{'no_create': True, 'no_open': True}"/>
+                                    </div>
+                                </div>
+                                <div class="content-group" invisible="not hr_expense_use_mailgateway or alias_domain_id">
+                                    <div class="mt16">
+                                        <a href="/odoo/settings#email-alias-setting" class="btn-link" role="button"><i class="oi oi-arrow-right"/> Setup your alias domain</a>
+                                    </div>
+                                </div>
+                            </setting>
+                            <setting string="Reimburse in Payslip" help="Refund employees via their payslips." id="hr_payroll_accountant">
+                                <field name="module_hr_payroll_expense" widget="upgrade_boolean"/>
+                            </setting>
+                            <setting id="expense_extract_settings" string="Expense Digitalization (OCR)" company_dependent="1" help="Digitalize your receipts with OCR and Artificial Intelligence" title="use OCR to fill data from a picture of the bill">
+                                <field name="module_hr_expense_extract" widget="upgrade_boolean"/>
+                            </setting>
+                            <setting string="Expense Card" company_dependent="True" id="expense_cards_stripe_issuing" help="Create prepaid virtual and physical cards for both one-time and recurring expenses, integrated into Odoo through Stripe Issuing.">
+                                <field name="module_hr_expense_stripe" widget="upgrade_boolean"/>
+                                <div class="content-group" invisible="not module_hr_expense_stripe" name="expenses_stripe_issuing_container">
+                                    <div class="text-warning mt16 mb4">
+                                        Save this page and come back here to set up the feature.
+                                    </div>
+                                </div>
+                            </setting>
+                        </block>
+                        <block title="Accounting">
+                            <setting company_dependent="1" help="Default accounting journal for expenses paid by employees." string="Employee Expense Journal">
+                                <field name="expense_journal_id"/>
+                            </setting>
+                            <setting company_dependent="1" string="Payment methods" help="Payment method allowed for expenses paid by company.">
+                                <field name="company_expense_allowed_payment_method_line_ids" widget="many2many_tags" placeholder="All payment methods allowed" options="{'no_create': True}"/>
+                            </setting>
+                        </block>
+                    </app>
+                <t groups="point_of_sale.group_pos_manager">
+                    <field name="is_kiosk_mode" invisible="1"/>
+                    <field name="pos_selectable_categ_ids" invisible="1"/>
+                    <field name="pos_has_active_session" invisible="1"/>
+                    <field name="pos_allowed_pricelist_ids" invisible="1"/>
+                    <field name="pos_cash_control" invisible="1"/>
+                    <field name="pos_iface_print_via_proxy" invisible="1"/>
+                    <field name="pos_company_has_template" invisible="1"/>
+                    <field name="group_cash_rounding" invisible="1"/>
+                </t>
+
+                <app data-string="Point of sale" string="Point of Sale" name="point_of_sale" groups="point_of_sale.group_pos_manager">
+                    <div class="pos_res_config_container">
+                    <div class="sticky-top w-100 bg-white">
+                        <setting type="header" string="Point of Sale" class="bg-warning">
+                            <field name="pos_config_id" options="{'no_open': True, 'no_create': True}" title="Settings on this page will apply to this point of sale."/>
+                            <button name="action_pos_config_create_new" type="object" string="+ New Shop" class="btn btn-link"/>
+                        </setting>
+                    </div>
+
+                    <div class="pos_config_content">
+                        <div class="o_view_nocontent" invisible="pos_config_id">
+                            <div class="o_nocontent_help">
+                                <p class="o_view_nocontent_empty_folder">No Point of Sale selected</p>
+                                <p>Please create/select a Point of Sale above to show the configuration options.</p>
+                            </div>
+                        </div>
+                        <div class="o_notification_alert alert alert-warning mt-1 mb-0" invisible="not pos_has_active_session" role="alert">
+                            A session is currently opened for this PoS. Some settings can only be changed after the session is closed.
+                            <button class="btn-link" style="padding:0" name="pos_close_ui" type="object" context="{'pos_config_id': pos_config_id}">Click here to close the session</button>
+                        </div>
+                        <div class="o_notification_alert alert alert-warning" invisible="pos_company_has_template or chart_template" role="alert">
+                            There is no Chart of Accounts configured on the company. Please go to the invoicing settings to install a Chart of Accounts.
+                        </div>
+                        <div invisible="not pos_config_id">
+                            <block title="Point of Sale" id="restaurant_section">
+                                <!-- Wrap the warnings in an o_setting_box so that it doesn't show in the search. -->
+                                <setting id="is_restaurant">
+                                    <field name="pos_module_pos_restaurant" readonly="pos_has_active_session"/>
+                                    <div class="content-group" id="warning_text_pos_restaurant" invisible="not pos_module_pos_restaurant">
+                                        <div class="text-warning mt16 mb4">
+                                            Save this page and come back here to set up the feature.
+                                        </div>
+                                    </div>
+                                </setting>
+                                <setting string="Take out / Delivery / Members" help="Define presets to manage taxes &amp; prices for dine in, take out, members...">
+                                    <field name="pos_use_presets"/>
+                                    <div class="content-group" invisible="not pos_use_presets">
+                                        <div class="row">
+                                            <label for="pos_available_preset_ids" class="col-lg-3" string="Available"/>
+                                            <field name="pos_available_preset_ids" widget="many2many_tags" options="{'no_quick_create': True, 'color_field': 'color'}"/>
+                                        </div>
+                                        <div class="row">
+                                            <label for="pos_default_preset_id" class="col-lg-3" string="Default"/>
+                                            <field name="pos_default_preset_id" options="{'no_create': True}" required="pos_use_presets" domain="[('id', 'in', pos_available_preset_ids)]"/>
+                                        </div>
+                                        <div>
+                                            <button name="517" icon="oi-arrow-right" type="action" string="Configure Presets" class="btn-link"/>
+                                        </div>
+                                    </div>
+                                </setting>
+                            </block>
+                            <block title="Payment" id="pos_payment_section">
+                                <setting id="payment_methods_new" string="Payment Methods" help="Payment methods available" documentation="/applications/sales/point_of_sale/payment_methods.html">
+                                    <field name="pos_payment_method_ids" colspan="4" widget="many2many_tags" readonly="pos_has_active_session" required="pos_company_has_template" options="{'no_quick_create': True}" context="{'default_config_ids': [pos_config_id], 'form_view_ref': 'point_of_sale.action_pos_payment_method_form' }"/>
+                                    <div>
+                                        <button name="506" icon="oi-arrow-right" type="action" string="Payment Methods" class="btn-link"/>
+                                    </div>
+                                </setting>
+                                <setting string="Automatically validate order" help="Automatically validates orders paid with a payment terminal.">
+                                    <field name="pos_auto_validate_terminal_payment"/>
+                                </setting>
+                                <setting string="Cash Rounding" invisible="is_kiosk_mode" documentation="/applications/sales/point_of_sale/pricing/cash_rounding.html" help="Define the smallest coinage of the currency used to pay by cash">
+                                    <field name="pos_cash_rounding" readonly="pos_has_active_session"/>
+                                    <div class="content-group mt16" invisible="not pos_cash_rounding">
+                                        <div class="row mt16">
+                                            <label string="Rounding Method" for="pos_rounding_method" class="col-lg-3 o_light_label"/>
+                                            <field name="pos_rounding_method" required="pos_cash_rounding" readonly="pos_has_active_session" options="{'no_quick_create': True}"/>
+                                        </div>
+                                        <div class="row mt16">
+                                            <div class="col">
+                                                <field name="pos_only_round_cash_method" readonly="pos_has_active_session"/>
+                                                <label string="Only on cash methods" for="pos_only_round_cash_method" class="o_light_label"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt8">
+                                        <button name="283" icon="oi-arrow-right" type="action" string="Cash Roundings" class="btn-link" invisible="not group_cash_rounding"/>
+                                    </div>
+                                </setting>
+                                <setting title="Online payment, delivery payment, terminal payment, and methods that require customer identification are not supported for fast payment validation." help="Shortcut to skip payment screen" invisible="is_kiosk_mode">
+                                    <field name="pos_use_fast_payment" string="One-click Payment"/>
+                                    <div class="content-group mt16" invisible="not pos_use_fast_payment">
+                                        <label for="pos_fast_payment_method_ids" class="fw-bold me-2"/>
+                                        <field name="pos_fast_payment_method_ids" widget="many2many_tags" string="Payment Methods" options="{'no_create': True}" required="pos_use_fast_payment" domain="[('id', 'in', pos_payment_method_ids), ('use_payment_terminal', '=', False), ('split_transactions', '=', False), ('is_online_payment', '=', False)]"/>
+                                    </div>
+                                </setting>
+                                <setting id="set_maximum_difference" help="Set a maximum difference allowed between the expected and counted money during the closing of the session">
+                                    <field name="pos_set_maximum_difference"/>
+                                    <div class="content-group mt16" invisible="not pos_set_maximum_difference">
+                                        <label for="pos_amount_authorized_diff" string="Authorized Difference" class="fw-normal me-1"/>
+                                        <field name="pos_amount_authorized_diff"/>
+                                    </div>
+                                </setting>
+                                <setting id="iface_tipproduct" title="This product is used as reference on customer receipts." string="Tips" help="Accept customer tips or convert their change to a tip" documentation="/applications/sales/point_of_sale/restaurant/tips.html">
+                                    <field name="pos_iface_tipproduct"/>
+                                    <div class="content-group" invisible="not pos_iface_tipproduct">
+                                        <div class="row mt16" id="tip_product">
+                                            <label string="Tip Product" for="pos_tip_product_id" class="col-lg-3 o_light_label "/>
+                                            <field name="pos_tip_product_id"/>
+                                        </div>
+                                    </div>
+                                </setting>
+                            </block>
+                            <block title="PoS Interface" id="pos_interface_section">
+                                <setting id="multiple_employee_session" title="Employees can scan their badge or enter a PIN to log in to a PoS session. These credentials are configurable in the *HR Settings* tab of the employee form." string="Log in with Employees" help="Allow to log and switch between selected Employees" documentation="/applications/sales/point_of_sale/employee_login.html">
+                                    <field name="pos_module_pos_hr"/>
+                                    <div class="content-group mt16" invisible="not pos_module_pos_hr">
+                                        <div class="row">
+                    <label for="pos_advanced_employee_ids" string="Advanced rights" class="col-lg-4 o_light_label"/>
+                    <field name="pos_advanced_employee_ids" widget="many2many_tags" placeholder="Select Employee(s)" domain="[('company_id', '=', company_id)]"/>
+                </div>
+                <div class="row">
+                    <label for="pos_basic_employee_ids" string="Basic rights" class="col-lg-4 o_light_label"/>
+                    <field name="pos_basic_employee_ids" widget="many2many_tags" placeholder="All Employees" domain="[('company_id', '=', company_id)]"/>
+                </div>
+                <div class="row">
+                    <label for="pos_minimal_employee_ids" string="Minimal rights" class="col-lg-4 o_light_label"/>
+                    <field name="pos_minimal_employee_ids" widget="many2many_tags" placeholder="Select Employee(s)" domain="[('company_id', '=', company_id)]"/>
+                </div>
+            </div>
+                                </setting>
+                                <setting invisible="is_kiosk_mode" help="Improve navigation for imprecise industrial touchscreens">
+                                    <field name="pos_iface_big_scrollbars"/>
+                                </setting>
+                                <setting string="Share Open Orders" help="Allow to access each other's active orders" id="is_order_shared" invisible="pos_module_pos_restaurant or is_kiosk_mode">
+                                    <div class="content-group">
+                                        <div class="row mt16">
+                                            <label string="Trusted POS" for="pos_trusted_config_ids" class="col-lg-3 o_light_label"/>
+                                            <field name="pos_trusted_config_ids" widget="many2many_tags" options="{'no_create':'true'}" placeholder="Select PoS to start sharing orders"/>
+                                        </div>
+                                        <div>
+                                            <button name="509" icon="oi-arrow-right" type="action" string="Point of Sales" class="btn-link"/>
+                                        </div>
+                                    </div>
+                                </setting>
+                                <setting string="Hide pictures in POS" help="Self-ordering interfaces are not impacted.">
+                                    <div class="content-group">
+                                        <div>
+                                            <field name="pos_show_product_images"/>
+                                            <label for="pos_show_product_images" string="Show product images" class="fw-normal me-1"/>
+                                        </div>
+                                        <div>
+                                            <field name="pos_show_category_images"/>
+                                            <label for="pos_show_category_images" string="Show category images" class="fw-normal me-1"/>
+                                        </div>
+                                    </div>
+                                </setting>
+                                <setting help="Online reservation for Point of Sale" invisible="is_kiosk_mode">
+                                    <field name="pos_module_pos_appointment" string="Booking" widget="upgrade_boolean"/>
+                                    <div class="content-group" id="pos_appointment_booking" invisible="not pos_module_pos_appointment">
+                                        <div class="text-warning mt16 mb4">
+                                            Save this page and come back here to set up the feature.
+                                        </div>
+                                    </div>
+                                </setting>
+                                <setting invisible="is_kiosk_mode" help="Display products grouped by categories.">
+                                    <field name="pos_iface_group_by_categ"/>
+                                </setting>
+                            </block>
+                            <block id="product_and_category_block" title="Product &amp; PoS categories">
+                                <setting help="Pick which product PoS categories are available">
+                                    <field name="pos_limit_categories"/>
+                                    <div class="content-group mt16" invisible="not pos_limit_categories">
+                                        <field name="pos_iface_available_categ_ids" widget="many2many_tags"/>
+                                    </div>
+                                    <div class="content-group mt16" invisible="not pos_limit_categories">
+                                        <button name="499" icon="oi-arrow-right" type="action" string="PoS Product Categories" class="btn-link"/>
+                                    </div>
+                                </setting>
+                                <setting id="margin_and_cost" string="Show margins &amp; costs" help="Show margins &amp; costs on product information">
+                                    <field name="pos_is_margins_costs_accessible_to_every_user"/>
+                                </setting>
+                            </block>
+                            <block title="Accounting" id="pos_accounting_section">
+                                <setting id="default_sales_tax_setting" title="This tax is applied to any new product created in the catalog." documentation="/applications/finance/accounting/taxation/taxes/default_taxes.html">
+                                    <label string="Default Sales Tax" for="sale_tax_id"/>
+                                    <i class="fa fa-info-circle me-1" title="This setting is common to all PoS." pos-data-toggle="tooltip"/>
+                                    <div class="text-muted">
+                                        Default sales tax for products
+                                    </div>
+                                    <div class="content-group mt16">
+                                        <field name="sale_tax_id" colspan="4" nolabel="1" domain="[('type_tax_use', 'in', ('sale', 'all'))]"/>
+                                    </div>
+                                    <div class="mt8">
+                                        <button name="273" icon="oi-arrow-right" type="action" string="Taxes" class="btn-link"/>
+                                    </div>
+                                </setting>
+                                <setting groups="account.group_account_readonly">
+                                    <label string="Default POS Receivable Account" for="account_default_pos_receivable_account_id"/>
+                                    <i class="fa fa-info-circle me-1" title="This setting is common to all PoS." pos-data-toggle="tooltip"/>
+                                    <div class="text-muted">
+                                        Intermediary account used for unidentified customers.
+                                    </div>
+                                    <field name="account_default_pos_receivable_account_id" colspan="4" nolabel="1" domain="[('reconcile', '=', True), ('account_type', '=', 'asset_receivable')]"/>
+                                </setting>
+                                <setting id="order_edit_tracking" help="Store edited orders in the backend">
+                                    <field name="pos_order_edit_tracking"/>
+                                </setting>
+                                <setting id="flexible_taxes" invisible="pos_use_presets" title="Choose a specific fiscal position at the order depending on the kind of customer (tax exempt, onsite vs. takeaway, etc.)." string="Flexible Taxes" help="Use fiscal positions to get different taxes by order" documentation="/applications/sales/point_of_sale/pricing/fiscal_position.html">
+                                    <field name="pos_tax_regime_selection"/>
+                                    <div class="content-group mt16" invisible="not pos_tax_regime_selection">
+                                        <div class="row">
+                                            <label string="Default" for="pos_default_fiscal_position_id" class="col-lg-3 o_light_label"/>
+                                            <field name="pos_default_fiscal_position_id"/>
+                                        </div>
+                                        <div class="row">
+                                            <label string="Allowed" for="pos_fiscal_position_ids" class="col-lg-3 o_light_label"/>
+                                            <field name="pos_fiscal_position_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                                        </div>
+                                        <div>
+                                            <button name="288" icon="oi-arrow-right" type="action" string="Fiscal Positions" class="btn-link"/>
+                                        </div>
+                                    </div>
+                                </setting>
+                                <setting string="Default Journals" id="pos_default_journals" help="Default journals for orders and invoices">
+                                    <div class="content-group mt16">
+                                        <div class="row" title="Whenever you close a session, one entry is generated in the following accounting journal for all the orders not invoiced. Invoices are recorded in accounting separately.">
+                                            <label string="Orders" for="pos_journal_id" class="col-lg-3 o_light_label" options="{'no_open': True, 'no_create': True}"/>
+                                            <field name="pos_journal_id" domain="[('company_id', '=', company_id), ('type', 'in', ('general', 'sale'))]" context="{'default_company_id': company_id, 'default_type': 'general'}" required="pos_company_has_template"/>
+                                        </div>
+                                        <div class="row">
+                                            <label string="Invoices" for="pos_invoice_journal_id" class="col-lg-3 o_light_label"/>
+                                            <field name="pos_invoice_journal_id" domain="[('company_id', '=', company_id), ('type', '=', 'sale')]" context="{'default_company_id': company_id, 'default_type': 'sale'}"/>
+                                        </div>
+                                    </div>
+                                </setting>
+                                <setting string="Closing Entry by product" id="pos_closeing_entry_by_product" help="Display the breakdown of sales lines by product in the automatically generated closing entry.">
+                                    <field name="pos_is_closing_entry_by_product"/>
+                                </setting>
+                                <setting id="pos-avatax" help="Use automatic taxes mapping with Avatax">
+                                    <field name="pos_module_pos_avatax"/>
+                                </setting>
+                            </block>
+                <block title="Sales">
+                    <setting string="Sales Team" help="Sales are reported to the following sales team">
+                        <field name="pos_crm_team_id" context="{'kanban_view_ref': 'sales_team.crm_team_view_kanban'}" domain="['|', ('company_id', '=', company_id), ('company_id', '=', False)]"/>
+                    </setting>
+                    <setting id="down_payment_product" string="Down Payment Product" help="This product will be applied when down payment is made">
+                        <field name="pos_down_payment_product_id" domain="[('type', '=', 'service'), '|', ('company_id', '=', company_id), ('company_id', '=', False)]" context="{                                 'default_type': 'service',                                 'default_taxes_id': False,                             }"/>
+                    </setting>
+                </block>
+
+                            <block title="Pricing" id="pos_pricing_section">
+                                <setting id="multiple_prices_setting" string="Flexible Pricelists" help="Set multiple prices per product, automated discounts, etc." documentation="/applications/sales/point_of_sale/pricing/pricelists.html">
+                                    <field name="pos_use_pricelist"/>
+                                    <div class="content-group" invisible="not pos_use_pricelist">
+                                        <div class="row mt16">
+                                            <label string="Available" for="pos_available_pricelist_ids" class="col-lg-3 o_light_label"/>
+                                            <field name="pos_available_pricelist_ids" widget="many2many_tags" domain="['|',('company_id', '=', company_id),('company_id', '=', False)]"/>
+                                        </div>
+                                        <div class="row mt16">
+                                            <label string="Default" for="pos_pricelist_id" class="col-lg-3 o_light_label"/>
+                                            <field name="pos_pricelist_id" domain="[('id', 'in', pos_allowed_pricelist_ids)]" options="{'no_create': True}"/>
+                                        </div>
+                                        <div class="mt8">
+                                            <button name="180" icon="oi-arrow-right" type="action" string="Pricelists" groups="product.group_product_pricelist" class="btn-link"/>
+                                        </div>
+                                    </div>
+                                </setting>
+                                <setting id="price_control" class="price_control" title="Only users with Manager access rights for PoS app can modify the product prices on orders." string="Price Control" help="Restrict price modification to managers">
+                                    <field name="pos_restrict_price_control"/>
+                                </setting>
+                                <setting id="product_prices" string="Product Prices" help="Product prices on receipts">
+                                    <field name="pos_iface_tax_included" class="o_light_label" widget="radio"/>
+                                    <div class="content-group">
+                                        <widget class="oe-link" name="documentation_link" path="/applications/finance/accounting/taxation/taxes/B2B_B2C.html" label="How to manage tax-included prices" icon="oi oi-fw oi-arrow-right"/>
+                                    </div>
+                                </setting>
+                                <setting id="manual_discount" help="Allow cashiers to set a discount per line" documentation="/applications/sales/point_of_sale/pricing/discounts.html">
+                                    <field name="pos_manual_discount"/>
+                                </setting>
+                                <setting id="pos_global_discount" help="Adds a button to set a global discount" documentation="/applications/sales/point_of_sale/pricing/discounts.html">
+                                    <field name="pos_module_pos_discount"/>
+                                    <div class="content-group mt16" invisible="not pos_module_pos_discount">
+                                        <div class="text-warning mb4" id="warning_text_pos_discount">
+                                            Save this page and come back here to set up the feature.
+                                        </div>
+                                    </div>
+                                </setting>
+                                <setting id="pos_pricer" string="Pricer" title="Pricer tags" help="Display and update your products information through electronic price tags">
+                                    <field name="module_pos_pricer"/>
+                                </setting>
+                                <setting id="pos-loyalty" title="Boost your sales with multiple kinds of programs: Coupons, Promotions, Gift Card, Loyalty. Specific conditions can be set (products, customers, minimum purchase amount, period). Rewards can be discounts (% or amount) or free products." string="Promotions, Coupons, Gift Card &amp; Loyalty Program" help="Manage promotion that will grant customers discounts or gifts" documentation="/applications/sales/point_of_sale/pricing/loyalty.html">
+                                    <field name="module_loyalty"/>
+                                </setting>
+                            </block>
+
+                            <block title="Bills &amp; Receipts" id="pos_bills_and_receipts_section">
+                                <setting help="Add a custom message to header and footer" documentation="/applications/sales/point_of_sale/receipts_invoices.html">
+                                    <field name="pos_is_header_or_footer"/>
+                                    <div class="content-group mt16" invisible="not pos_is_header_or_footer">
+                                        <div>
+                                            <label string="Header" for="pos_receipt_header" class="col-lg-2 o_light_label"/>
+                                            <field name="pos_receipt_header" placeholder="e.g. Company Address, Website"/>
+                                        </div>
+                                        <div>
+                                            <label string="Footer" for="pos_receipt_footer" class="col-lg-2 o_light_label"/>
+                                            <field name="pos_receipt_footer" placeholder="e.g. Return Policy, Thanks for shopping with us!"/>
+                                        </div>
+                                    </div>
+                                </setting>
+                                <setting id="auto_printing" help="Print receipts automatically once the payment is registered" documentation="/applications/sales/point_of_sale/receipts_invoices.html">
+                                    <field name="pos_iface_print_auto"/>
+                                    <div class="content-group mt16" invisible="not pos_iface_print_auto or not pos_is_posbox and not pos_other_devices">
+                                        <div>
+                                            <field name="pos_iface_print_skip_screen" class="oe_inline"/><span class="oe_inline"><b>Skip Preview Screen</b></span>
+                                        </div>
+                                    </div>
+                                </setting>
+                                <setting id="pos_sms" help="Send Text receipt Using sms">
+                                    <field name="pos_module_pos_sms"/>
+                                    <div class="content-group" readonly="pos_has_active_session">
+                                        <div class="content-group mt16" invisible="not pos_module_pos_sms">
+                                            <div class="text-warning mb4" id="warning_text_pos_sms">
+                                                Save this page and come back here to set up the feature.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </setting>
+                                <setting help="Print information on the receipt to allow the customer to easily access the invoice anytime, from Odoo's portal." documentation="/applications/sales/point_of_sale/receipts_invoices.html" id="pos_use_ticket_qr_code">
+                                    <field name="point_of_sale_use_ticket_qr_code"/>
+                                    <div class="content-group mt16" invisible="not point_of_sale_use_ticket_qr_code">
+                                        <div class="col mt16">
+                                            <div class="content-group row">
+                                                <label for="point_of_sale_ticket_portal_url_display_mode" class="col-lg-2" string="Print"/>
+                                                <field name="point_of_sale_ticket_portal_url_display_mode"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </setting>
+                                <setting id="basic_receipt" help="Print basic ticket without prices. Can be used for gifts.">
+                                    <field name="pos_basic_receipt"/>
+                                </setting>
+                            </block>
+          <block title="Peruvian Electronic Invoicing" name="odoofact_einvoicing_pos_settings">
+              <setting id="pos_odoofact_einvoicing_pse" help="Select the journals for Electronic invoices">
+                  <field name="pos_l10n_pe_edi_send_invoice"/>
+                  <div class="mt8" invisible="pos_l10n_pe_edi_send_invoice == False">
+                      <field name="pos_invoice_journal_ids" widget="many2many_tags" domain="[('company_id', '=', company_id), ('type', '=', 'sale')]" required="pos_l10n_pe_edi_send_invoice == True" context="{'default_company_id': company_id, 'default_type': 'sale'}" options="{'no_create': True}"/>              
+                  </div>
+                  <div class="text-muted" id="check_invoice" invisible="pos_l10n_pe_edi_send_invoice == False">
+                      Auto check to button Invoice on POS Payment Screen
+                  </div>
+                  <div class="content-group mt16" invisible="pos_l10n_pe_edi_send_invoice == False">
+                      <div class="row mt16">
+                          <label for="pos_auto_check_invoice" class="col-lg-3 o_light_label"/>
+                          <field name="pos_auto_check_invoice"/>
+                      </div>
+                  </div>
+              </setting>
+          </block>
+
+                            <block title="Payment Terminals" help="Those settings are common to all PoS." id="pos_payment_terminals_section">
+                                <setting id="adyen_payment_terminal_setting" title="The transactions are processed by Adyen. Set your Adyen credentials on the related payment method." string="Adyen" help="Accept payments with an Adyen payment terminal" documentation="/applications/sales/point_of_sale/payment_methods/terminals/adyen.html">
+                                    <field name="module_pos_adyen"/>
+                                    <button name="open_payment_method_form" icon="oi-arrow-right" type="object" string="Payment method" class="btn-link" context="{'selection': 'adyen', 'config_ids': [pos_config_id], 'provider_name': 'Adyen'}" invisible="not module_pos_adyen"/>
+                                </setting>
+                                <setting id="stripe_payment_terminal_setting" title="The transactions are processed by Stripe. Set your Stripe credentials on the related payment method." string="Stripe" help="Accept payments with a Stripe payment terminal" documentation="/applications/sales/point_of_sale/payment_methods/terminals/stripe.html">
+                                    <field name="module_pos_stripe"/>
+                                    <button name="open_payment_method_form" icon="oi-arrow-right" type="object" string="Payment method" class="btn-link" context="{'selection': 'stripe', 'config_ids': [pos_config_id], 'provider_name': 'Stripe'}" invisible="not module_pos_stripe"/>
+                                </setting>
+                                <setting title="The transactions are processed by Viva.com on terminal or tap on phone." string="Viva.com" help="Accept payments with Viva.com on a terminal or tap on phone" documentation="/applications/sales/point_of_sale/payment_methods/terminals/viva_com.html">
+                                    <field name="module_pos_viva_com"/>
+                                    <button name="open_payment_method_form" icon="oi-arrow-right" type="object" string="Payment method" class="btn-link" context="{'selection': 'viva_com', 'config_ids': [pos_config_id], 'provider_name': 'Viva.com'}" invisible="not module_pos_viva_com"/>
+                                </setting>
+                                <setting id="pos_razorpay_setting" title="The transactions are processed by Razorpay. Set your Razorpay credentials on the related payment method." string="Razorpay" help="Accept payments with a Razorpay payment terminal" documentation="/applications/sales/point_of_sale/payment_methods/terminals/razorpay.html">
+                                    <field name="module_pos_razorpay"/>
+                                    <button name="open_payment_method_form" icon="oi-arrow-right" type="object" string="Payment method" class="btn-link" context="{'selection': 'razorpay', 'config_ids': [pos_config_id], 'provider_name': 'Razorpay'}" invisible="not module_pos_razorpay"/>
+                                </setting>
+                                <setting title="The transactions are processed by Mercado Pago on terminal" string="Mercado Pago" help="Accept payments with Mercado Pago on a terminal" documentation="/applications/sales/point_of_sale/payment_methods/terminals/mercado_pago.html">
+                                    <field name="module_pos_mercado_pago"/>
+                                    <button name="open_payment_method_form" icon="oi-arrow-right" type="object" string="Payment method" class="btn-link" context="{'selection': 'mercado_pago', 'config_ids': [pos_config_id], 'provider_name': 'Mercado Pago'}" invisible="not module_pos_mercado_pago"/>
+                                </setting>
+                                <setting title="The transactions are processed by Pine Labs on the terminal." string="Pine Labs" help="Accept payments with a Pine Labs payment terminal">
+                                    <field name="module_pos_pine_labs"/>
+                                    <button name="open_payment_method_form" icon="oi-arrow-right" type="object" string="Payment method" class="btn-link" context="{'selection': 'pine_labs', 'config_ids': [pos_config_id], 'provider_name': 'Pine Labs'}" invisible="not module_pos_pine_labs"/>
+                                </setting>
+                                <setting title="The transactions are processed by QFPay on the terminal." string="QFPay" help="Accept payments with a QFPay payment terminal" documentation="/applications/sales/point_of_sale/payment_methods/terminals/qfpay.html">
+                                    <field name="module_pos_qfpay"/>
+                                    <button name="open_payment_method_form" icon="oi-arrow-right" type="object" string="Payment method" class="btn-link" context="{'selection': 'qfpay', 'config_ids': [pos_config_id], 'provider_name': 'QFPay'}" invisible="not module_pos_qfpay"/>
+                                </setting>
+                            </block>
+
+                            <block title="Connected Devices" id="pos_connected_devices_section">
+                                <setting id="pos_other_devices" string="ePos Printer" help="Connect device to your PoS without an IoT Box" documentation="/applications/sales/point_of_sale/configuration/epos_ssc.html">
+                                    <field name="pos_other_devices"/>
+                                    <div class="row" invisible="not pos_other_devices">
+                                        <div class="col-lg-6">
+                                            <field name="pos_epson_printer_ip" placeholder="Epson Receipt Printer IP Address" class="w-100 pt-1"/>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <widget name="point_of_sale_test_epos"/>
+                                        </div>
+                                        <div class="col-12 mt-2">
+                                            <div class="row" invisible="pos_epson_printer_ip in [False, '']">
+                                                <label string="Link Cashdrawer" for="pos_iface_cashdrawer" class="col-lg-4 o_light_label"/>
+                                                <field name="pos_iface_cashdrawer" class="col"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div role="alert" class="alert alert-warning" invisible="not pos_iface_print_via_proxy or not pos_other_devices or pos_epson_printer_ip in [False, '']">
+                                        The Epson receipt printer will be used instead of the receipt printer connected to the IoT Box.
+                                    </div>
+                                </setting>
+                                <setting id="customer_display" string="Customer Display" help="Set the background image of your customer display" documentation="/applications/sales/point_of_sale/shop/customer_display.html">
+                                    <label for="pos_customer_display_bg_img"/>
+                                    <field name="pos_customer_display_bg_img" class="w-100" filename="pos_customer_display_bg_img_name"/>
+                                </setting>
+                                <setting string="IoT Box" help="Connect devices using an IoT Box">
+                                    <field name="pos_is_posbox"/>
+                                    <div class="content-group pos_iot_config" invisible="not pos_is_posbox">
+                                        <div class="row">
+                                            <label string="IoT Box IP Address" for="pos_proxy_ip" class="col-lg-4 o_light_label"/>
+                                            <field name="pos_proxy_ip"/>
+                                        </div>
+                                        <div class="row iot_barcode_scanner">
+                                            <label string="Barcode Scanner/Card Reader" for="pos_iface_scan_via_proxy" class="col-lg-4 o_light_label"/>
+                                            <field name="pos_iface_scan_via_proxy"/>
+                                        </div>
+                                        <div class="row">
+                                            <label string="Electronic Scale" for="pos_iface_electronic_scale" class="col-lg-4 o_light_label"/>
+                                            <field name="pos_iface_electronic_scale"/>
+                                        </div>
+                                        <div class="row">
+                                            <label string="Receipt Printer" for="pos_iface_print_via_proxy" class="col-lg-4 o_light_label"/>
+                                            <field name="pos_iface_print_via_proxy"/>
+                                        </div>
+                                        <div class="row" invisible="not pos_iface_print_via_proxy">
+                                            <label string="Cashdrawer" for="pos_iface_cashdrawer" class="col-lg-4 o_light_label"/>
+                                            <field name="pos_iface_cashdrawer"/>
+                                        </div>
+                                    </div>
+                                </setting>
+                            </block>
+
+                            <block title="Preparation" id="pos_preparation_section">
+                                <setting string="Preparation Printers" help="Print orders at the kitchen, at the bar, etc." id="is_order_printer">
+                                    <field name="pos_is_order_printer"/>
+                                    <div class="content-group" invisible="not pos_is_order_printer">
+                                        <div class="mt16 mb-1">
+                                            <label string="Printers" for="pos_printer_ids" class="o_light_label me-2"/>
+                                            <field name="pos_printer_ids" widget="many2many_tags"/>
+                                        </div>
+                                        <div>
+                                            <button name="action_pos_printer_dialog" context="{'default_pos_config_ids': [pos_config_id]}" icon="oi-arrow-right" type="object" string="Add Printer" class="btn-link"/>
+                                        </div>
+                                        <div>
+                                            <button name="521" icon="oi-arrow-right" type="action" string="Manage Printers" class="btn-link"/>
+                                        </div>
+                                    </div>
+                                </setting>
+                                <setting string="Internal Notes" help="Add internal notes on order lines for the kitchen" id="iface_orderline_notes">
+                                    <div class="content-group">
+                                        <div class="mt16">
+                                            <label string="Note Models" for="pos_note_ids" class="o_light_label me-2"/>
+                                            <field name="pos_note_ids" widget="many2many_tags" readonly="pos_has_active_session" placeholder="All notes"/>
+                                        </div>
+                                        <div>
+                                            <button name="490" icon="oi-arrow-right" type="action" string="Notes" class="btn-link"/>
+                                        </div>
+                                    </div>
+                                </setting>
+                            </block>
+
+                            <block title="Inventory" id="pos_inventory_section">
+                                <setting title="Operation types show up in the Inventory dashboard." string="Operation Type" help="Used to record product pickings. Products are consumed from its default source location.">
+                                    <field name="pos_picking_type_id" domain="[('company_id', '=', company_id)]" required="pos_config_id"/>
+                                </setting>
+                                <setting id="ship_later" string="Allow Ship Later" help="Sell products and deliver them later.">
+                                    <field name="pos_ship_later"/>
+                                    <div class="content-group mt16" invisible="not pos_ship_later">
+                                        <div class="row">
+                                            <label for="pos_warehouse_id" string="Warehouse" class="col-lg-3 o_light_label"/>
+                                            <field name="pos_warehouse_id" required="pos_ship_later"/>
+                                        </div>
+                                        <div groups="stock.group_adv_location" class="row">
+                                            <label for="pos_route_id" string="Specific route" class="col-lg-3 o_light_label"/>
+                                            <field name="pos_route_id"/>
+                                        </div>
+                                        <div class="row">
+                                            <label for="pos_picking_policy" class="col-lg-3 o_light_label"/>
+                                            <field name="pos_picking_policy" required="pos_ship_later"/>
+                                        </div>
+                                    </div>
+                                </setting>
+                                <setting id="barcode_scanner">
+                                    <span class="o_form_label">Barcodes</span>
+                                    <i class="fa fa-info-circle me-1" title="This setting is common to all PoS." pos-data-toggle="tooltip"/>
+                                    <div class="text-muted">
+                                        Use barcodes to scan products, customer cards, etc.
+                                    </div>
+                                    <div class="content-group mt16 row">
+                                        <label for="barcode_nomenclature_id" string="Barcode Nomenclature" class="col-lg-3 o_light_label"/>
+                                        <field name="barcode_nomenclature_id"/>
+                                    </div>
+                                    <div class="content-group mt16 row">
+                                        <label for="pos_fallback_nomenclature_id" string="Fallback Nomenclature" class="col-lg-3 o_light_label"/>
+                                        <field name="pos_fallback_nomenclature_id"/>
+                                    </div>
+                                </setting>
+                                <setting id="update_quantities_stock_setting" groups="base.group_no_one" string="Inventory Management" company_dependent="1" help="Update quantities in stock">
+                                    <field name="update_stock_quantities" colspan="4" widget="radio"/>
+                                </setting>
+                            </block>
+                        </div>
+                    </div>
+                    </div>
+                </app>
+                </form>

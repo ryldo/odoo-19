@@ -1,18 +1,61 @@
+import sys
+import os
 
-move = self.env['account.move'].browse(32)
-print(f"DEBUG: Move {move.id} name: '{move.name}', l10n_latam_number: '{move.l10n_latam_document_number}'")
-doc_type = move.l10n_latam_document_type_id
-print(f"DEBUG: DocType: {doc_type.code} - {doc_type.name}, Prefix: '{doc_type.doc_code_prefix}'")
+server_path = os.path.abspath("server")
+sys.path.append(server_path)
 
-# Force writing document number
-move.write({'l10n_latam_document_number': 'F001-00000012'})
-self.env.cr.commit()
+import odoo
+from odoo.modules.registry import Registry
 
-# Read back
-move.invalidate_recordset()
-print(f"DEBUG POST-WRITE: name: '{move.name}', l10n_latam_number: '{move.l10n_latam_document_number}'")
+db_name = "upgrade"
+config_file = os.path.join(server_path, "odoo.conf")
 
-if not move.name or move.name == '/':
-    print("CRITICAL: Name failed to persist even via shell!")
-else:
-    print("SUCCESS: Name persisted via shell.")
+def fix_all_required():
+    print("=== EMPEZANDO REPARACION GLOBAL DE CAMPOS OBLIGATORIOS ===\n")
+    try:
+        odoo.tools.config.parse_config(['-c', config_file])
+        registry = Registry.new(db_name)
+        
+        with registry.cursor() as cr:
+            env = odoo.api.Environment(cr, odoo.SUPERUSER_ID, {})
+            company = env.company
+            print(f"Compania: {company.name} (ID: {company.id})")
+            
+            updates = {}
+            
+            # Campos base de account
+            if not company.fiscalyear_last_day:
+                updates['fiscalyear_last_day'] = 31
+            if not company.fiscalyear_last_month:
+                updates['fiscalyear_last_month'] = '12'
+            if not company.account_price_include:
+                updates['account_price_include'] = 'tax_excluded'
+                
+            # Campos de account_accountant (migrados)
+            # Usamos getattr por si el modulo no esta cargado o el campo no existe
+            for field in [
+                'generate_deferred_expense_entries_method',
+                'deferred_expense_amount_computation_method',
+                'generate_deferred_revenue_entries_method',
+                'deferred_revenue_amount_computation_method'
+            ]:
+                if hasattr(company, field) and not getattr(company, field):
+                    if 'deferred' in field and 'method' in field:
+                        if 'computation' in field:
+                            updates[field] = 'day'
+                        else:
+                            updates[field] = 'on_validation'
+
+            if updates:
+                print(f"Actualizando campos: {updates}")
+                company.write(updates)
+                cr.commit()
+                print("¡Cambios guardados exitosamente!")
+            else:
+                print("No se encontraron campos obligatorios vacíos en los sospechosos habituales.")
+
+    except Exception as e:
+        print(f"Error: {e}")
+
+if __name__ == "__main__":
+    fix_all_required()

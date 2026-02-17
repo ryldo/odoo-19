@@ -1,0 +1,949 @@
+Found 945 required rules in views:
+
+FIELD                                    | REQUIRED COND                  | VALUE
+----------------------------------------------------------------------------------------------------
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+auth_signup_uninvited                    | True                           | b2b
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+chart_template                           | chart_template                 | pe
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_action               | crm_use_auto_assignment        | manual
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_number      | crm_use_auto_assignment and crm_auto_assignment_action ==  | 1
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+crm_auto_assignment_interval_type        | crm_use_auto_assignment and crm_auto_assignment_action ==  | days
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_ose_id                       | l10n_pe_edi_send_invoice == True | l10n_pe_edi.supplier(1,)
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_interval_unit   | l10n_pe_edi_send_invoice       | daily
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+l10n_pe_edi_send_invoice_next_execution_date | l10n_pe_edi_send_invoice       | 2026-02-17 20:00:51
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+lead_enrich_auto                         | True                           | manual
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_default_preset_id                    | pos_use_presets                | pos.preset()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_fast_payment_method_ids              | pos_use_fast_payment           | pos.payment.method()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_invoice_journal_ids                  | pos_l10n_pe_edi_send_invoice == True | account.journal()
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_journal_id                           | pos_company_has_template       | account.journal(8,)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_payment_method_ids                   | pos_company_has_template       | pos.payment.method(2, 4)
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_policy                       | pos_ship_later                 | direct
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_picking_type_id                      | pos_config_id                  | stock.picking.type(33,)
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_rounding_method                      | pos_cash_rounding              | account.cash.rounding()
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+pos_warehouse_id                         | pos_ship_later                 | stock.warehouse(2,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+resource_calendar_id                     | 1                              | resource.calendar(1,)
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_confirmation_type                  | stock_text_confirmation        | sms
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)
+stock_sms_confirmation_template_id       | stock_text_confirmation and stock_confirmation_type ==  | sms.template(1,)

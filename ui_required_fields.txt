@@ -1,0 +1,25 @@
+NAME: auth_signup_uninvited | REQ: True | VAL: b2b
+NAME: crm_auto_assignment_action | REQ: crm_use_auto_assignment | VAL: manual
+NAME: crm_auto_assignment_interval_number | REQ: crm_use_auto_assignment and crm_auto_assignment_action == 'auto' | VAL: 1
+NAME: crm_auto_assignment_interval_type | REQ: crm_use_auto_assignment and crm_auto_assignment_action == 'auto' | VAL: days
+NAME: lead_enrich_auto | REQ: True | VAL: manual
+NAME: auth_signup_uninvited | REQ: True | VAL: b2b
+NAME: stock_confirmation_type | REQ: stock_text_confirmation | VAL: sms
+NAME: stock_sms_confirmation_template_id | REQ: stock_text_confirmation and stock_confirmation_type == 'sms' | VAL: sms.template(1,)
+NAME: chart_template | REQ: chart_template | VAL: pe
+NAME: l10n_pe_edi_ose_id | REQ: l10n_pe_edi_send_invoice == True | VAL: l10n_pe_edi.supplier(1,)
+NAME: l10n_pe_edi_send_invoice_interval_unit | REQ: l10n_pe_edi_send_invoice | VAL: daily
+NAME: l10n_pe_edi_send_invoice_next_execution_date | REQ: l10n_pe_edi_send_invoice | VAL: 2026-02-17 20:00:51
+NAME: l10n_pe_edi_ose_id | REQ: l10n_pe_edi_send_invoice == True | VAL: l10n_pe_edi.supplier(1,)
+NAME: l10n_pe_edi_send_invoice_interval_unit | REQ: l10n_pe_edi_send_invoice | VAL: daily
+NAME: l10n_pe_edi_send_invoice_next_execution_date | REQ: l10n_pe_edi_send_invoice | VAL: 2026-02-17 20:00:51
+NAME: resource_calendar_id | REQ: 1 | VAL: resource.calendar(1,)
+NAME: pos_default_preset_id | REQ: pos_use_presets | VAL: pos.preset()
+NAME: pos_payment_method_ids | REQ: pos_company_has_template | VAL: pos.payment.method(2, 4)
+NAME: pos_rounding_method | REQ: pos_cash_rounding | VAL: account.cash.rounding()
+NAME: pos_fast_payment_method_ids | REQ: pos_use_fast_payment | VAL: pos.payment.method()
+NAME: pos_journal_id | REQ: pos_company_has_template | VAL: account.journal(8,)
+NAME: pos_invoice_journal_ids | REQ: pos_l10n_pe_edi_send_invoice == True | VAL: account.journal()
+NAME: pos_picking_type_id | REQ: pos_config_id | VAL: stock.picking.type(33,)
+NAME: pos_warehouse_id | REQ: pos_ship_later | VAL: stock.warehouse(2,)
+NAME: pos_picking_policy | REQ: pos_ship_later | VAL: direct

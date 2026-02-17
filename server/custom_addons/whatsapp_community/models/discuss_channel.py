@@ -75,8 +75,8 @@ class DiscussChannel(models.Model):
                 )
         return message
 
-    def _to_store(self, store: Store, **kwargs):
-        super()._to_store(store, **kwargs)
+    def _to_store(self, store, fields=None, **kwargs):
+        super()._to_store(store, fields=fields, **kwargs)
         for channel in self:
             if channel.channel_type == 'whatsapp':
                 store.add(channel, {

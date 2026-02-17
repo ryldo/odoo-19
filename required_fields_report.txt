@@ -1,0 +1,15 @@
+--- MISSING REQUIRED FIELDS ---
+
+
+--- ALL REQUIRED FIELDS ---
+company_id: res.company(1,)
+currency_id: res.currency(156,)
+account_price_include: tax_included
+fiscalyear_last_day: 31
+fiscalyear_last_month: 12
+generate_deferred_expense_entries_method: on_validation
+deferred_expense_amount_computation_method: month
+generate_deferred_revenue_entries_method: on_validation
+deferred_revenue_amount_computation_method: month
+point_of_sale_ticket_portal_url_display_mode: qr_code_and_url
+default_picking_policy: direct
